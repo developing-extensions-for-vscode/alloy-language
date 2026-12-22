@@ -7,7 +7,7 @@
 <p align="center">Suporte completo à linguagem DataForge (<code>.df</code>): realce, servidor de linguagem, custo de cada ação e depuração.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=EstevamSouza.dataforge-language"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Marketplace-1.1.1-0078D4"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=EstevamSouza.dataforge-language"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Marketplace-1.2.0-0078D4"></a>
   <a href="https://github.com/estevam5s/dataforge-language/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/estevam5s/dataforge-language/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-1.75.0%2B-2C2C32">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-2C2C32">
@@ -27,10 +27,11 @@
 - [Enquanto você escreve](#enquanto-você-escreve)
 - [Rodar e medir](#rodar-e-medir)
 - [Depurar: F5](#depurar-f5)
-- [Os 63 comandos](#os-63-comandos)
+- [Os 83 comandos](#os-83-comandos)
 - [O painel lateral](#o-painel-lateral)
 - [Atalhos](#atalhos)
-- [144 snippets](#144-snippets)
+- [177 snippets](#177-snippets)
+- [Tarefas e forge.toml](#tarefas-e-forgetoml)
 - [Dois temas de cor](#dois-temas-de-cor)
 - [A barra de status](#a-barra-de-status)
 - [Os testes no painel do editor](#os-testes-no-painel-do-editor)
@@ -153,9 +154,32 @@ Para depurar onde não há interface gráfica, por `ssh`, num container ,
 o comando **Depurar no terminal** roda `dataforge debug`, que é passo a
 passo em texto.
 
-## Os 63 comandos
+## Os 83 comandos
 
 Abra a paleta (`Ctrl+Shift+P`) e digite **DataForge**.
+
+**Novidades da 1.2.0** · abra **DataForge: Novidades da 1.2.0** para ver
+tudo num menu.
+
+| Comando | Para quê |
+|---|---|
+| **Adotar um módulo…** | procura entre 98 módulos pelo que cada um faz ("planilha", "bot") e escreve o `adopt` no lugar certo |
+| **Rodar a seleção** | só o trecho marcado, com os `adopt` do arquivo |
+| **Segurança** (arquivo ou projeto) | sublinha chave escrita no código, SQL concatenado e outros riscos, com a opção de silenciar a regra na linha |
+| **Esta mudança quebra quem usa?** | compara o arquivo com o último commit e diz se a versão precisa subir |
+| **Testes do projeto…** | todos, em paralelo, só os que falharam, os mais lentos, com cobertura ou com relatório para o CI |
+| **Métricas de objetos** e **Diagrama de classes** | cheiros de SOLID e o desenho em Mermaid |
+| **Onde este programa roda?** | servidor, navegador, WASI, função ou placa |
+| **Como se escreve?** | a gramática, com exemplo aceito pelo parser |
+| **Por dentro do compilador…** | percurso, HIR, MIR, SSA e LIR |
+| **Quem adota quem** · **Pacotes da árvore e conflitos** | imports, ciclos e faixas incompatíveis |
+| **Bot de Telegram…** | criar, conversar no terminal sem token, rodar, diagnosticar |
+| **Versões da linguagem…** | ver, atualizar, instalar outra ao lado, fixar no projeto |
+| **Publicar um pacote…** | empacotar, assinar, publicar e retirar uma versão |
+| **Rodar um script do forge.toml…** · **Empacotar o programa** · **Por que este pacote está instalado?** | o dia a dia do projeto |
+
+Alguns pedem o DataForge 1.2.0. Se a versão instalada não tiver o
+comando, a extensão avisa e oferece atualizar.
 
 **Executar**, rodar · rodar e medir · rodar com `--debug` · medir N
 execuções · depurar · observar e reexecutar · avaliar expressão ·
@@ -191,7 +215,7 @@ sobe?* (o diagnóstico, da causa mais provável para a menos)
 Helm, Terraform, nginx, Prometheus, SBOM, segredos) · *o que falta para
 subir?*
 
-**Projeto**, novo projeto (oito modelos, vindos da própria CLI) ·
+**Projeto**, novo projeto (os modelos vêm da própria CLI) ·
 inventário · gerar documentação · ver o `forge.toml` · limpar caches
 
 **Pacotes**, instalar dependências · acrescentar · procurar no registro
@@ -212,8 +236,8 @@ Um ícone do DataForge na barra de atividades, com duas árvores:
 que o seu código usa. **A senha vai para o cofre do sistema**, nunca
 para o `settings.json`, que costuma acabar num repositório.
 
-**Ferramentas**, oito grupos, a um clique: Executar, Qualidade,
-Vitrine, DevOps, Complexidade, Pacotes, Inspecionar e Projeto.
+**Ferramentas**, nove grupos, a um clique: Executar, Qualidade,
+Vitrine, Telegram, DevOps, Complexidade, Pacotes, Inspecionar e Projeto.
 
 A árvore é **estática** de propósito: nada nela consulta o disco nem
 roda processo ao abrir. Um painel que trava enquanto o editor carrega é
@@ -228,12 +252,14 @@ item apagado ensina quando ele serve.
 | `Ctrl+F5` | rodar |
 | `Ctrl+Shift+F5` | rodar e medir |
 | `Ctrl+Alt+O` | analisar complexidade |
-| `Ctrl+Alt+T` | rodar os testes |
+| `Ctrl+Alt+T` | rodar os testes deste arquivo |
+| `Ctrl+Alt+Enter` | rodar só a seleção |
+| `Ctrl+Alt+A` | adotar um módulo |
 | `Shift+F1` | abrir a documentação do símbolo sob o cursor |
 
 No macOS, `Cmd` no lugar de `Ctrl`.
 
-## 144 snippets
+## 177 snippets
 
 Cobrem a linguagem inteira: `action`, `blueprint` com visibilidade e
 sobrecarga de operadores, `record`, `enum`, `trait`, `match`/`point`,
@@ -251,6 +277,17 @@ E o que a linguagem ganhou desde a primeira versão da extensão:
 | `promises` · `invariant` · `overload` · `bpgen` | contrato, invariante, sobrecarga e blueprint genérico |
 | `adoptraiz` · `adoptall` · `relayfrom` | `adopt @/…`, `adopt * from`, fachada com `relay {…} from` |
 | `resultado` · `quadro` | a falha como valor; `>> onde`/`agrupar`/`resumir`/`ordenar` |
+
+Os que chegaram com a 1.2.0:
+
+| Digite | Sai |
+|---|---|
+| `resto` · `recordinv` · `genericofuncao` | parâmetro do resto, `record` com invariante, itens conferidos pelo tipo |
+| `kseguro` · `khttps` · `ksessoes` · `kproxy` · `kwsgi` · `kcors` · `ktest` | Kiln: cabeçalhos e CSRF, certificado automático, sessão que dura, proxy, WSGI, CORS, teste de rota |
+| `tgbot` · `tgconversa` · `tgbanco` | bot de Telegram, conversa em etapas, memória no banco |
+| `assinar` · `fichaacesso` · `passkey` · `openid` · `csp` · `auditarsite` · `certificado` · `dependencias` | assinatura, token, chave de acesso, login com Google, política de conteúdo e auditorias |
+| `cfuzz` · `cidaevolta` · `cequivale` · `ccarga` · `cpares` · `couro` | testes que procuram o erro sozinhos |
+| `fnuvem` · `vsoma` · `env` · `permitir` · `principal` · `adoptmod` | banco na nuvem, contador atômico, ambiente, silenciar regra |
 
 Os que economizam mais tempo:
 
@@ -275,9 +312,22 @@ Os que economizam mais tempo:
 
 Digite o começo e `Tab`.
 
-**Há um teste que compila os 123.** Um snippet que não compila é pior
+**Há um teste que compila os 177.** Um snippet que não compila é pior
 que um snippet ausente: ele ensina sintaxe errada, e quem o usa
 acredita.
+
+## Tarefas e forge.toml
+
+Cada `[scripts]` do `forge.toml` aparece em **Terminal, Executar tarefa**,
+junto de conferir, testar, formatar e varrer a segurança. No
+`tasks.json`:
+
+```json
+{ "type": "dataforge", "comando": "test", "argumentos": ["--paralelo"] }
+```
+
+No próprio `forge.toml` o editor completa as seções e as chaves, e depois
+de `// df: permitir` ele oferece o nome das regras.
 
 ## Dois temas de cor
 
@@ -303,7 +353,7 @@ Três escolhas que se notam ao usar:
 
 ## A barra de status
 
-Antes havia um botão de rodar, e mais nada, os 63 comandos viviam na
+Antes havia um botão de rodar, e mais nada, os 83 comandos viviam na
 paleta, e **a paleta só serve a quem já sabe que o comando existe**.
 
 Agora ela responde cinco perguntas que se fazem o tempo todo:
@@ -360,6 +410,7 @@ arquivos vazios esconde os que importam.
 | `dataforge.caminho` | `""` | onde está o executável, se não estiver no PATH |
 | `dataforge.idioma` | `automatico` | idioma das mensagens (`pt` ou `en`), vale para o sublinhado E para o terminal |
 | `dataforge.verificar` | `true` | sublinhar erros |
+| `dataforge.seguranca.aoSalvar` | `true` | procurar segredo e risco a cada vez que o arquivo é salvo |
 | `dataforge.servidor.ativo` | `true` | o servidor de linguagem |
 | `dataforge.servidor.log` | `""` | `verbose` para depurar o próprio LSP |
 | `dataforge.complexidade.mostrar` | `true` | Big-O acima das ações |
@@ -405,9 +456,6 @@ não tem o que medir.
 - **Não tem breakpoint condicional** nem watchpoint. Parar e avaliar no
   console cobre o caso; a condição ainda é um `given` com `out`.
 
-MIT · [Código-fonte](https://github.com/estevam5s/DataForge) ·
-[Reportar um problema](https://github.com/estevam5s/DataForge/issues)
-
 ## Desenvolvimento
 
 ```bash
@@ -418,7 +466,7 @@ node scripts/verificar.mjs   # confere arquivos, JSON, comandos e chaves esqueci
 npm run empacotar             # gera o .vsix
 ```
 
-Para testar no editor, abra a pasta no VS Code e aperte `F5`, ou instale o `.vsix` gerado com `code --install-extension dataforge-language-1.1.1.vsix`.
+Para testar no editor, abra a pasta no VS Code e aperte `F5`, ou instale o `.vsix` gerado com `code --install-extension dataforge-language-1.2.0.vsix`.
 
 ## Publicação e CI
 
@@ -431,7 +479,7 @@ npm version patch            # sobe a versão e cria a tag
 git push --follow-tags
 ```
 
-Se a versão do `package.json` ainda não saiu, crie só a tag: `git tag v1.1.1 && git push origin v1.1.1`.
+Se a versão do `package.json` ainda não saiu, crie só a tag: `git tag v1.2.0 && git push origin v1.2.0`.
 
 O fluxo envia o `.vsix` e o código para a [Encaixe](https://lojaextensoes.sysresearch.com.br), que publica no Visual Studio Marketplace, e cria a release aqui com o pacote anexado. O repositório não guarda senha: a loja confere a identidade que o próprio GitHub assina em cada execução e só aceita a extensão deste repositório. Antes de criar a tag, escreva a versão nova no [CHANGELOG.md](CHANGELOG.md).
 

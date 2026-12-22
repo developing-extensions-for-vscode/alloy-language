@@ -1392,5 +1392,315 @@
       "$0"
     ],
     "description": "Tabela de dados com os verbos do pipeline: onde, agrupar, resumir, ordenar"
+  },
+  "Ação com parâmetro do resto (1.2.0)": {
+    "prefix": "resto",
+    "body": [
+      "action ${1:total}(${2:primeiro}, ...${3:outros}):",
+      "    yield ${2:primeiro} + sum(${3:outros})"
+    ],
+    "description": "Ação com parâmetro do resto (1.2.0)"
+  },
+  "Adota um módulo da biblioteca": {
+    "prefix": "adoptmod",
+    "body": [
+      "adopt Arcane.${1|Math,Text,Time,IO,OS,Crypto,Regex,Excel,Database,Quadro,Telegram,Vitrine,Http,Async,Logging|} as ${2:M}"
+    ],
+    "description": "Adota um módulo da biblioteca"
+  },
+  "Lê uma variável do ambiente": {
+    "prefix": "env",
+    "body": [
+      "adopt Arcane.OS as OS",
+      "",
+      "steady ${1:TOKEN} := OS.get_env(\"${2:TOKEN}\", \"\")",
+      "assert ${1:TOKEN} isnt \"\", \"defina ${2:TOKEN} no ambiente\""
+    ],
+    "description": "Lê uma variável do ambiente"
+  },
+  "Record com invariante (1.2.0)": {
+    "prefix": "recordinv",
+    "body": [
+      "record ${1:Periodo}:",
+      "    ${2:de}: ${3:Integer}",
+      "    ${4:ate}: ${3:Integer}",
+      "    invariant self.${2:de} smaller self.${4:ate}, \"${5:o fim vem depois do começo}\""
+    ],
+    "description": "Record com invariante (1.2.0)"
+  },
+  "Ação que confere o tipo dos itens (1.2.0)": {
+    "prefix": "genericofuncao",
+    "body": [
+      "action ${1:somar}(${2:itens}: Cluster<${3:Integer}>) -> ${3:Integer}:",
+      "    yield sum(${2:itens})"
+    ],
+    "description": "Ação que confere o tipo dos itens (1.2.0)"
+  },
+  "Um programa com ponto de entrada": {
+    "prefix": "principal",
+    "body": [
+      "action principal():",
+      "    ${1:out \"pronto\"}",
+      "",
+      "principal()"
+    ],
+    "description": "Um programa com ponto de entrada"
+  },
+  "Silencia uma regra nesta linha": {
+    "prefix": "permitir",
+    "body": [
+      "// df: permitir ${1|segredo-no-codigo,sql-concatenado,division-by-zero,camada-proibida,recurso-vazado|}"
+    ],
+    "description": "Silencia uma regra nesta linha"
+  },
+  "Assina e confere um documento": {
+    "prefix": "assinar",
+    "body": [
+      "adopt Arcane.Assinatura as A",
+      "",
+      "par := A.gerar_par()",
+      "assinatura := A.assinar_com(par, \"${1:documento}\")",
+      "assert A.conferir_com(A.so_publica(par), \"${1:documento}\", assinatura)"
+    ],
+    "description": "Assina e confere um documento"
+  },
+  "Token assinado, com emissor, destino e prazo": {
+    "prefix": "fichaacesso",
+    "body": [
+      "adopt Arcane.Assinatura as A",
+      "",
+      "par := A.gerar_par()",
+      "ficha := A.emitir_token(par, {\"sub\": \"${1:ana}\", \"iss\": \"${2:loja}\", \"aud\": \"${3:estoque}\"}, ${4:600})",
+      "r := A.conferir_token([A.so_publica(par)], ficha, \"${2:loja}\", \"${3:estoque}\")",
+      "assert r[\"valido\"], r[\"motivo\"]"
+    ],
+    "description": "Token assinado, com emissor, destino e prazo"
+  },
+  "Cadastro e entrada com chave de acesso (passkey)": {
+    "prefix": "passkey",
+    "body": [
+      "adopt Arcane.Passkeys as P",
+      "",
+      "steady ORIGEM := \"https://${1:loja.com.br}\"",
+      "aparelho := P.aparelho(ORIGEM)",
+      "pedido := P.opcoes_de_registro(\"${1:loja.com.br}\", \"${2:Loja}\", \"7\", \"ana\")",
+      "credencial := P.conferir_registro(aparelho.cadastrar(pedido), pedido[\"desafio\"], ORIGEM, \"${1:loja.com.br}\")",
+      "ida := P.opcoes_de_entrada(\"${1:loja.com.br}\", [credencial])",
+      "P.conferir_entrada(aparelho.entrar(ida), credencial, ida[\"desafio\"], ORIGEM, \"${1:loja.com.br}\")",
+      "out \"entrou\""
+    ],
+    "description": "Cadastro e entrada com chave de acesso (passkey)"
+  },
+  "Começa o login com Google, Microsoft ou outro": {
+    "prefix": "openid",
+    "body": [
+      "adopt Arcane.OpenID as OpenID",
+      "",
+      "provedor := OpenID.provedor(OpenID.EMISSORES[\"${1|google,microsoft|}\"])",
+      "ida := OpenID.comecar(provedor, \"${2:cliente}\", \"https://${3:meusite.com}/voltar\")"
+    ],
+    "description": "Começa o login com Google, Microsoft ou outro"
+  },
+  "Política de conteúdo com nonce": {
+    "prefix": "csp",
+    "body": [
+      "adopt Arcane.Cabecalhos as Cab",
+      "",
+      "nonce := Cab.nonce()",
+      "politica := Cab.csp({\"default-src\": [\"'self'\"], \"script-src\": [\"'self'\"], \"object-src\": [\"'none'\"], \"base-uri\": [\"'self'\"], \"frame-ancestors\": [\"'none'\"]}, nonce)",
+      "out politica"
+    ],
+    "description": "Política de conteúdo com nonce"
+  },
+  "Dá nota aos cabeçalhos de um site": {
+    "prefix": "auditarsite",
+    "body": [
+      "adopt Arcane.Cabecalhos as Cab",
+      "",
+      "r := Cab.auditar_site(\"https://${1:meusite.com}\")",
+      "out r[\"nota\"], r[\"pontos\"]"
+    ],
+    "description": "Dá nota aos cabeçalhos de um site"
+  },
+  "Confere o certificado de um servidor": {
+    "prefix": "certificado",
+    "body": [
+      "adopt Arcane.Certificados as Cert",
+      "",
+      "cert := Cert.buscar_certificado(\"${1:meusite.com}\")",
+      "cycle p in Cert.problemas(cert, \"${1:meusite.com}\"):",
+      "    out p"
+    ],
+    "description": "Confere o certificado de um servidor"
+  },
+  "Procura falha conhecida nas dependências": {
+    "prefix": "dependencias",
+    "body": [
+      "adopt Arcane.Vulnerabilidades as V",
+      "",
+      "falhas := V.consultar(V.ler_dependencias(\"${1:package-lock.json}\"))",
+      "cycle f in V.priorizar(falhas):",
+      "    out f"
+    ],
+    "description": "Procura falha conhecida nas dependências"
+  },
+  "App Kiln com cabeçalhos, CSRF e limite de pedidos": {
+    "prefix": "kseguro",
+    "body": [
+      "adopt Arcane.Kiln as Kiln",
+      "adopt Arcane.OS as OS",
+      "",
+      "steady SEGREDO := OS.get_env(\"SEGREDO\", \"\")",
+      "app := Kiln.app(\"${1:loja}\")",
+      "Kiln.use(app, Kiln.rate_limit(${2:60}, 60))",
+      "Kiln.use(app, Kiln.csrf(SEGREDO))",
+      "Kiln.after(app, Kiln.secure_headers(hsts := yes))",
+      "Kiln.get(app, \"/\", lambda _r => Kiln.html(\"<h1>${3:oi}</h1>\"))"
+    ],
+    "description": "App Kiln com cabeçalhos, CSRF e limite de pedidos"
+  },
+  "HTTPS com certificado automático (1.2.0)": {
+    "prefix": "khttps",
+    "body": [
+      "Kiln.https_automatico(${1:app}, [\"${2:loja.com.br}\"], {\"email\": \"${3:voce@loja.com.br}\", \"termos\": yes})"
+    ],
+    "description": "HTTPS com certificado automático (1.2.0)"
+  },
+  "Sessões que sobrevivem a um reinício (1.2.0)": {
+    "prefix": "ksessoes",
+    "body": [
+      "Kiln.sessoes(${1:app}, onde := \"${2:sessoes.db}\", dias := ${3:7})"
+    ],
+    "description": "Sessões que sobrevivem a um reinício (1.2.0)"
+  },
+  "O IP certo atrás de um proxy (1.2.0)": {
+    "prefix": "kproxy",
+    "body": [
+      "Kiln.atras_de_proxy(${1:app})"
+    ],
+    "description": "O IP certo atrás de um proxy (1.2.0)"
+  },
+  "Serve o Kiln por WSGI (1.2.0)": {
+    "prefix": "kwsgi",
+    "body": [
+      "aplicacao := Kiln.wsgi(${1:app})"
+    ],
+    "description": "Serve o Kiln por WSGI (1.2.0)"
+  },
+  "Libera outro site a chamar a API": {
+    "prefix": "kcors",
+    "body": [
+      "Kiln.use(${1:app}, Kiln.cors(\"https://${2:painel.loja.com}\"))"
+    ],
+    "description": "Libera outro site a chamar a API"
+  },
+  "Testa uma rota sem abrir porta": {
+    "prefix": "ktest",
+    "body": [
+      "r := Kiln.test(${1:app}, \"${2|GET,POST,PUT,DELETE|}\", \"${3:/}\")",
+      "assert r[\"status\"] is ${4:200}"
+    ],
+    "description": "Testa uma rota sem abrir porta"
+  },
+  "Bot de Telegram com comando e botões": {
+    "prefix": "tgbot",
+    "body": [
+      "adopt Arcane.Telegram as Tg",
+      "adopt Arcane.OS as OS",
+      "",
+      "bot := Tg.app(OS.get_env(\"TELEGRAM_TOKEN\", \"\"))",
+      "",
+      "action inicio(ctx):",
+      "    ctx.responder($\"Olá, {ctx.nome()}!\", teclado := Tg.botoes([[Tg.botao(\"${1:Ver}\", dados := \"${2:ver}\")]]))",
+      "",
+      "bot.comando(\"start\", inicio, ajuda := \"Começar\")",
+      "bot.botao(\"${2:ver}\", lambda ctx => ctx.responder(\"${3:Aqui está}\"))"
+    ],
+    "description": "Bot de Telegram com comando e botões"
+  },
+  "Conversa em etapas no Telegram": {
+    "prefix": "tgconversa",
+    "body": [
+      "${1:pedido} := bot.conversa(\"${1:pedido}\", [",
+      "        {\"guarda\": \"${2:nome}\", \"pergunta\": \"${3:Qual é o seu nome?}\",",
+      "            \"valida\": lambda texto => len(texto.strip()) bigger 1, \"erro\": \"${4:Preciso de um nome.}\"}])",
+      "",
+      "action fechar(ctx, respostas):",
+      "    ctx.responder($\"Certo, {respostas['${2:nome}']}.\")",
+      "",
+      "${1:pedido}.ao_terminar(fechar)"
+    ],
+    "description": "Conversa em etapas no Telegram"
+  },
+  "A memória do bot no banco (1.2.0)": {
+    "prefix": "tgbanco",
+    "body": [
+      "bot := Tg.app(${1:token}, estado := Tg.estado_em_banco(${2:db}))"
+    ],
+    "description": "A memória do bot no banco (1.2.0)"
+  },
+  "Endereço de um banco na nuvem (1.2.0)": {
+    "prefix": "fnuvem",
+    "body": [
+      "endereco := Forge.nuvem(\"${1:neon}\", {",
+      "    \"host\": \"${2:ep-exemplo.sa-east-1.aws.neon.tech}\",",
+      "    \"usuario\": OS.get_env(\"DB_USUARIO\", \"\"), \"senha\": OS.get_env(\"DB_SENHA\", \"\"),",
+      "    \"banco\": \"${3:loja}\", \"pool\": yes,",
+      "})",
+      "db := Forge.esperar(endereco)"
+    ],
+    "description": "Endereço de um banco na nuvem (1.2.0)"
+  },
+  "Fuzz: entradas estragadas (1.2.0)": {
+    "prefix": "cfuzz",
+    "body": [
+      "C.fuzz(${1:ler}, [\"${2:09:30}\"], ${3:300}, 1, [\"${4:Error}\"])"
+    ],
+    "description": "Fuzz: entradas estragadas (1.2.0)"
+  },
+  "Ida e volta: grava e lê igual (1.2.0)": {
+    "prefix": "cidaevolta",
+    "body": [
+      "C.ida_e_volta(${1:gravar}, ${2:ler}, C.clusters(C.textos_dificeis(), 5))"
+    ],
+    "description": "Ida e volta: grava e lê igual (1.2.0)"
+  },
+  "A versão nova responde como a antiga (1.2.0)": {
+    "prefix": "cequivale",
+    "body": [
+      "C.equivalentes(${1:nova}, ${2:antiga}, C.clusters(C.textos_dificeis(), 5))"
+    ],
+    "description": "A versão nova responde como a antiga (1.2.0)"
+  },
+  "Carga com limite de p95 (1.2.0)": {
+    "prefix": "ccarga",
+    "body": [
+      "r := C.carga(lambda => ${1:atender()}, usuarios := ${2:10}, voltas := ${3:20})",
+      "out r[\"pedidos\"], \"pedidos, p95 de\", r[\"p95\"]"
+    ],
+    "description": "Carga com limite de p95 (1.2.0)"
+  },
+  "Combinações que cobrem todo par (1.2.0)": {
+    "prefix": "cpares",
+    "body": [
+      "cycle caso in C.pares({\"${1:navegador}\": [\"${2:chrome}\", \"${3:safari}\"], \"${4:idioma}\": [\"pt\", \"en\"]}):",
+      "    out caso"
+    ],
+    "description": "Combinações que cobrem todo par (1.2.0)"
+  },
+  "Compara com o arquivo aprovado (1.2.0)": {
+    "prefix": "couro",
+    "body": [
+      "C.arquivo_de_ouro(\"${1:tests/ouro/recibo.txt}\", ${2:texto})"
+    ],
+    "description": "Compara com o arquivo aprovado (1.2.0)"
+  },
+  "Contador atômico na Vitrine (1.2.0)": {
+    "prefix": "vsoma",
+    "body": [
+      "given V.botao(\"${1:Somar}\"):",
+      "    V.estado.somar(\"${2:cliques}\")"
+    ],
+    "description": "Contador atômico na Vitrine (1.2.0)"
   }
 }

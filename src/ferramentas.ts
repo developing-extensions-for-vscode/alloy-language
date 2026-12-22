@@ -42,6 +42,8 @@ const GRUPOS: Grupo[] = [
       { titulo: 'Depurar no terminal', descricao: 'passo a passo, serve por ssh', comando: 'dataforge.depurar', icone: 'terminal', precisaDeArquivo: true },
       { titulo: 'Observar', descricao: 'reexecuta ao salvar', comando: 'dataforge.observarArquivo', icone: 'eye', precisaDeArquivo: true },
       { titulo: 'Avaliar', descricao: 'uma expressão', comando: 'dataforge.avaliar', icone: 'symbol-operator' },
+      { titulo: 'Rodar a seleção', descricao: 'só o trecho', comando: 'dataforge.rodarSelecao', icone: 'play', precisaDeArquivo: true },
+      { titulo: 'Scripts…', descricao: 'do forge.toml', comando: 'dataforge.rodarScript', icone: 'list-selection' },
     ],
   },
   {
@@ -50,7 +52,12 @@ const GRUPOS: Grupo[] = [
     itens: [
       { titulo: 'Verificar', descricao: 'análise estática', comando: 'dataforge.verificar', icone: 'search-fuzzy', precisaDeArquivo: true },
       { titulo: 'Formatar', descricao: 'dataforge fmt', comando: 'dataforge.formatar', icone: 'symbol-color', precisaDeArquivo: true },
-      { titulo: 'Testes', descricao: 'dataforge test', comando: 'dataforge.testar', icone: 'beaker' },
+      { titulo: 'Testes deste arquivo', descricao: 'dataforge test', comando: 'dataforge.testar', icone: 'beaker', precisaDeArquivo: true },
+      { titulo: 'Testes do projeto…', descricao: 'paralelo, falhas, lentos', comando: 'dataforge.testarProjeto', icone: 'beaker' },
+      { titulo: 'Segurança do arquivo', descricao: 'segredo e risco', comando: 'dataforge.seguranca', icone: 'shield', precisaDeArquivo: true },
+      { titulo: 'Segurança do projeto', descricao: 'a pasta inteira', comando: 'dataforge.segurancaProjeto', icone: 'shield' },
+      { titulo: 'Métricas de objetos', descricao: 'cheiros de SOLID', comando: 'dataforge.oop', icone: 'symbol-class' },
+      { titulo: 'Isto quebra quem usa?', descricao: 'contra o último commit', comando: 'dataforge.mudancaQuebra', icone: 'git-compare', precisaDeArquivo: true },
       { titulo: 'Crucible', descricao: 'o framework de testes', comando: 'dataforge.crucible', icone: 'beaker', precisaDeArquivo: true },
       { titulo: 'Lint', descricao: 'estilo e higiene', comando: 'dataforge.lint', icone: 'checklist', precisaDeArquivo: true },
       { titulo: 'Corrigir', descricao: 'o que dá para corrigir', comando: 'dataforge.corrigir', icone: 'wand', precisaDeArquivo: true },
@@ -68,11 +75,20 @@ const GRUPOS: Grupo[] = [
     ],
   },
   {
+    titulo: 'Telegram',
+    icone: 'comment-discussion',
+    itens: [
+      { titulo: 'Bot…', descricao: 'criar, simular, rodar', comando: 'dataforge.telegram', icone: 'comment-discussion' },
+    ],
+  },
+  {
     titulo: 'DevOps',
     icone: 'rocket',
     itens: [
       { titulo: 'Gerar artefatos…', descricao: 'Docker, CI, k8s, nginx', comando: 'dataforge.devops', icone: 'rocket' },
       { titulo: 'O que falta para subir?', descricao: 'devops doctor', comando: 'dataforge.devopsDoctor', icone: 'checklist' },
+      { titulo: 'Onde roda?', descricao: 'navegador, função, placa', comando: 'dataforge.ondeRoda', icone: 'globe', precisaDeArquivo: true },
+      { titulo: 'Empacotar', descricao: 'um arquivo só', comando: 'dataforge.empacotar', icone: 'archive', precisaDeArquivo: true },
     ],
   },
   {
@@ -98,6 +114,9 @@ const GRUPOS: Grupo[] = [
       { titulo: 'Instalados', descricao: 'o que já está aqui', comando: 'dataforge.listarPacotes', icone: 'list-flat' },
       { titulo: 'Desatualizados', descricao: 'o que dá para subir', comando: 'dataforge.pacotesDesatualizados', icone: 'arrow-up' },
       { titulo: 'Árvore', descricao: 'quem depende de quem', comando: 'dataforge.arvoreDeDependencias', icone: 'type-hierarchy' },
+      { titulo: 'Por que está aqui?', descricao: 'a cadeia até ele', comando: 'dataforge.porQuePacote', icone: 'question' },
+      { titulo: 'Conflitos na árvore', descricao: 'vários forge.toml', comando: 'dataforge.workspace', icone: 'folder-library' },
+      { titulo: 'Publicar…', descricao: 'empacotar, assinar, enviar', comando: 'dataforge.publicarPacote', icone: 'cloud-upload' },
     ],
   },
   {
@@ -108,13 +127,19 @@ const GRUPOS: Grupo[] = [
       { titulo: 'Árvore sintática', descricao: 'a AST', comando: 'dataforge.verAst', icone: 'list-tree', precisaDeArquivo: true },
       { titulo: 'Inventário', descricao: 'ações, blueprints, o mais longo', comando: 'dataforge.verEstatisticas', icone: 'graph-scatter', precisaDeArquivo: true },
       { titulo: 'Por que isto é assim?', descricao: 'as decisões da linguagem', comando: 'dataforge.porQue', icone: 'lightbulb' },
+      { titulo: 'Como se escreve?', descricao: 'a gramática', comando: 'dataforge.gramatica', icone: 'book' },
+      { titulo: 'Diagrama de classes', descricao: 'em Mermaid', comando: 'dataforge.oopDiagrama', icone: 'type-hierarchy', precisaDeArquivo: true },
+      { titulo: 'Quem adota quem', descricao: 'e os ciclos', comando: 'dataforge.grafoDeImports', icone: 'references' },
+      { titulo: 'Por dentro do compilador…', descricao: 'HIR, MIR, SSA, LIR', comando: 'dataforge.porDentro', icone: 'circuit-board', precisaDeArquivo: true },
     ],
   },
   {
     titulo: 'Projeto',
     icone: 'folder',
     itens: [
-      { titulo: 'Novo projeto…', descricao: '8 modelos', comando: 'dataforge.novoProjeto', icone: 'new-folder' },
+      { titulo: 'Novo projeto…', descricao: 'escolha o modelo', comando: 'dataforge.novoProjeto', icone: 'new-folder' },
+      { titulo: 'Adotar um módulo…', descricao: 'procure pelo que ele faz', comando: 'dataforge.adotarModulo', icone: 'library', precisaDeArquivo: true },
+      { titulo: 'Versões…', descricao: 'atualizar, fixar', comando: 'dataforge.versoes', icone: 'versions' },
       { titulo: 'Explicar um erro', descricao: 'DF0601', comando: 'dataforge.explicarErro', icone: 'question' },
       { titulo: 'Ver o forge.toml', descricao: 'o manifesto', comando: 'dataforge.infoDoProjeto', icone: 'file-code' },
       { titulo: 'Códigos de erro', descricao: 'todos, com explicação', comando: 'dataforge.listarErros', icone: 'error' },

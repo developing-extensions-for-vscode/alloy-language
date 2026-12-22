@@ -38,6 +38,10 @@ import { prepararIndicador, pararTudo, servidorAbrirNavegador,
 import { abrirMenu, Barra } from './barra';
 import * as testes from './testes';
 import * as aprender from './aprender';
+import * as av from './avancado';
+import * as completar from './completar';
+import * as seg from './seguranca';
+import * as tarefas from './tarefas';
 
 let barra: Barra;
 
@@ -83,6 +87,10 @@ export function activate(contexto: vscode.ExtensionContext) {
   testes.registrar(contexto, (passaram, total) =>
     barra.contarTestes(passaram, total));
 
+  tarefas.registrar(contexto);
+  seg.registrar(contexto);
+  completar.registrar(contexto);
+
   // ── comandos ──
   const comandos: [string, (...a: any[]) => any][] = [
     ['dataforge.reiniciarServidor', () => reiniciarServidor(contexto, saida)],
@@ -119,7 +127,7 @@ export function activate(contexto: vscode.ExtensionContext) {
     ['dataforge.medirRepetido', () => comEditor((d) => medirRepetido(d))],
     ['dataforge.verificar', () => comEditor((d) => verificador.verificar(d))],
     ['dataforge.formatar', () => comEditor(formatar)],
-    ['dataforge.testar', () => comEditor((d) => rodarNoTerminal(d, ['crucible']))],
+    ['dataforge.testar', () => comEditor((d) => rodarNoTerminal(d, ['test']))],
     ['dataforge.complexidade', () => comEditor(mostrarComplexidade)],
     ['dataforge.explicarComplexidade', (a) => explicar(a)],
     ['dataforge.escalaBigO', mostrarEscala],
@@ -158,6 +166,27 @@ export function activate(contexto: vscode.ExtensionContext) {
     ['dataforge.servidorParar', () => servidorParar()],
     ['dataforge.servidorReiniciar', servidorReiniciar],
     ['dataforge.servidorAbrir', servidorAbrirNavegador],
+    // ── o que chegou na 1.2.0 ──
+    ['dataforge.adotarModulo', completar.adotarModulo],
+    ['dataforge.rodarSelecao', av.rodarSelecao],
+    ['dataforge.rodarScript', tarefas.rodarScript],
+    ['dataforge.testarProjeto', av.testarProjeto],
+    ['dataforge.seguranca', seg.segurancaDoArquivo],
+    ['dataforge.segurancaProjeto', seg.segurancaDoProjeto],
+    ['dataforge.oop', av.metricasOop],
+    ['dataforge.oopDiagrama', av.diagramaDeClasses],
+    ['dataforge.mudancaQuebra', av.mudancaQuebra],
+    ['dataforge.ondeRoda', av.ondeRoda],
+    ['dataforge.porDentro', av.porDentro],
+    ['dataforge.grafoDeImports', av.grafoDeImports],
+    ['dataforge.workspace', av.pacotesDaArvore],
+    ['dataforge.gramatica', av.consultarGramatica],
+    ['dataforge.telegram', av.telegram],
+    ['dataforge.versoes', av.versoes],
+    ['dataforge.publicarPacote', av.publicarPacote],
+    ['dataforge.porQuePacote', av.porQuePacote],
+    ['dataforge.empacotar', av.empacotarPrograma],
+    ['dataforge.novidades', av.novidades],
   ];
   for (const [nome, fn] of comandos) {
     contexto.subscriptions.push(vscode.commands.registerCommand(nome, fn));

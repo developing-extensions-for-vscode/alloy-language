@@ -1,8 +1,8 @@
 {
   "name": "dataforge-language",
   "displayName": "DataForge Language",
-  "description": "Suporte completo à linguagem DataForge (.df): cores, snippets, erros sublinhados, Big-O acima de cada ação, custo de import, botão de rodar com cronômetro, criação de projetos e painel de bancos de dados.",
-  "version": "1.1.1",
+  "description": "Suporte completo à linguagem DataForge (.df): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
+  "version": "1.2.0",
   "publisher": "EstevamSouza",
   "license": "MIT",
   "engines": {
@@ -123,7 +123,7 @@
       },
       {
         "command": "dataforge.testar",
-        "title": "Rodar os testes (Crucible)",
+        "title": "Rodar os testes deste arquivo",
         "category": "DataForge",
         "icon": "$(beaker)"
       },
@@ -438,6 +438,126 @@
         "title": "Servidor: abrir no navegador",
         "category": "DataForge",
         "icon": "$(globe)"
+      },
+      {
+        "command": "dataforge.adotarModulo",
+        "title": "Adotar um módulo…",
+        "category": "DataForge",
+        "icon": "$(library)"
+      },
+      {
+        "command": "dataforge.rodarSelecao",
+        "title": "Rodar a seleção",
+        "category": "DataForge",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dataforge.rodarScript",
+        "title": "Rodar um script do forge.toml…",
+        "category": "DataForge",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "dataforge.testarProjeto",
+        "title": "Testes do projeto…",
+        "category": "DataForge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dataforge.seguranca",
+        "title": "Segurança: este arquivo",
+        "category": "DataForge",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "dataforge.segurancaProjeto",
+        "title": "Segurança: o projeto inteiro",
+        "category": "DataForge",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "dataforge.oop",
+        "title": "Métricas de objetos (SOLID)",
+        "category": "DataForge",
+        "icon": "$(symbol-class)"
+      },
+      {
+        "command": "dataforge.oopDiagrama",
+        "title": "Diagrama de classes (Mermaid)",
+        "category": "DataForge",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "dataforge.mudancaQuebra",
+        "title": "Esta mudança quebra quem usa?",
+        "category": "DataForge",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "dataforge.ondeRoda",
+        "title": "Onde este programa roda?",
+        "category": "DataForge",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dataforge.porDentro",
+        "title": "Por dentro do compilador…",
+        "category": "DataForge",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "dataforge.grafoDeImports",
+        "title": "Quem adota quem",
+        "category": "DataForge",
+        "icon": "$(references)"
+      },
+      {
+        "command": "dataforge.workspace",
+        "title": "Pacotes da árvore e conflitos",
+        "category": "DataForge",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "dataforge.gramatica",
+        "title": "Como se escreve? (gramática)",
+        "category": "DataForge",
+        "icon": "$(book)"
+      },
+      {
+        "command": "dataforge.telegram",
+        "title": "Bot de Telegram…",
+        "category": "DataForge",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "dataforge.versoes",
+        "title": "Versões da linguagem…",
+        "category": "DataForge",
+        "icon": "$(versions)"
+      },
+      {
+        "command": "dataforge.publicarPacote",
+        "title": "Publicar um pacote…",
+        "category": "DataForge",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "dataforge.porQuePacote",
+        "title": "Por que este pacote está instalado?",
+        "category": "DataForge",
+        "icon": "$(question)"
+      },
+      {
+        "command": "dataforge.empacotar",
+        "title": "Empacotar o programa num arquivo só",
+        "category": "DataForge",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "dataforge.novidades",
+        "title": "Novidades da 1.2.0",
+        "category": "DataForge",
+        "icon": "$(sparkle)"
       }
     ],
     "menus": {
@@ -490,6 +610,16 @@
           "command": "dataforge.abrirDocDoSimbolo",
           "when": "editorLangId == dataforge",
           "group": "navigation@9"
+        },
+        {
+          "command": "dataforge.rodarSelecao",
+          "when": "editorLangId == dataforge && editorHasSelection",
+          "group": "dataforge@0"
+        },
+        {
+          "command": "dataforge.adotarModulo",
+          "when": "editorLangId == dataforge",
+          "group": "dataforge@5"
         }
       ],
       "explorer/context": [
@@ -556,6 +686,18 @@
       {
         "command": "dataforge.abrirDocDoSimbolo",
         "key": "shift+f1",
+        "when": "editorTextFocus && editorLangId == dataforge"
+      },
+      {
+        "command": "dataforge.rodarSelecao",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorTextFocus && editorHasSelection && editorLangId == dataforge"
+      },
+      {
+        "command": "dataforge.adotarModulo",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
         "when": "editorTextFocus && editorLangId == dataforge"
       }
     ],
@@ -689,6 +831,11 @@
           "type": "boolean",
           "default": true,
           "description": "Abrir o navegador depois de subir o servidor."
+        },
+        "dataforge.seguranca.aoSalvar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ao salvar, procura segredo escrito no código e padrão arriscado, e sublinha a linha."
         }
       }
     },
@@ -724,6 +871,13 @@
           "arquivo": {
             "type": "string",
             "description": "o alvo"
+          },
+          "argumentos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "opções, como --paralelo"
           }
         }
       }
@@ -820,6 +974,55 @@
         "label": "DataForge Claro",
         "uiTheme": "vs",
         "path": "./themes/dataforge-claro.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "comecar",
+        "title": "Comece com o DataForge",
+        "description": "Do primeiro programa ao projeto com testes.",
+        "steps": [
+          {
+            "id": "instalar",
+            "title": "Instale a linguagem",
+            "description": "A extensão usa o comando `dataforge`.\n[Como instalar](https://dataforge.estevamsouza.com.br/docs/instalacao)\n[Informar o caminho](command:workbench.action.openSettings?%22dataforge.caminho%22)",
+            "media": {
+              "markdown": "guia/instalar.md"
+            }
+          },
+          {
+            "id": "projeto",
+            "title": "Crie um projeto",
+            "description": "Os modelos rodam e passam nos próprios testes.\n[Novo projeto](command:dataforge.novoProjeto)",
+            "media": {
+              "markdown": "guia/projeto.md"
+            }
+          },
+          {
+            "id": "rodar",
+            "title": "Rode e meça",
+            "description": "`Ctrl+F5` roda; com `Shift`, mede o tempo.\n[Rodar](command:dataforge.rodar)",
+            "media": {
+              "markdown": "guia/rodar.md"
+            }
+          },
+          {
+            "id": "testar",
+            "title": "Teste e confira",
+            "description": "[Testes do projeto](command:dataforge.testarProjeto)\n[Segurança do projeto](command:dataforge.segurancaProjeto)",
+            "media": {
+              "markdown": "guia/testar.md"
+            }
+          },
+          {
+            "id": "descobrir",
+            "title": "Descubra o resto",
+            "description": "[Adotar um módulo](command:dataforge.adotarModulo)\n[Como se escreve?](command:dataforge.gramatica)\n[Novidades](command:dataforge.novidades)",
+            "media": {
+              "markdown": "guia/descobrir.md"
+            }
+          }
+        ]
       }
     ]
   },

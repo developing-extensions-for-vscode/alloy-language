@@ -68,12 +68,16 @@ export function esquecerExecutavel() {
  * sessão, sobre o mesmo arquivo, que é exatamente o defeito que a camada
  * de idioma existe para corrigir.
  */
-function ambiente(): NodeJS.ProcessEnv {
+export function ambienteExtra(): Record<string, string> {
   const escolhido = vscode.workspace
     .getConfiguration('dataforge')
     .get<string>('idioma');
-  if (!escolhido || escolhido === 'automatico') return process.env;
-  return { ...process.env, DF_IDIOMA: escolhido };
+  if (!escolhido || escolhido === 'automatico') return {};
+  return { DF_IDIOMA: escolhido };
+}
+
+function ambiente(): NodeJS.ProcessEnv {
+  return { ...process.env, ...ambienteExtra() };
 }
 
 /** Roda um comando e devolve a saída. Rejeita se o processo falhar. */

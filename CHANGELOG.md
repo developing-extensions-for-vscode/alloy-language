@@ -1,5 +1,32 @@
 # Mudanças
 
+## 1.2.0 (22/12/2026)
+
+Em dia com o **DataForge 1.2.0**, e funcionando com a 1.0.0.
+
+### Novo
+
+- **Adotar um módulo**: procura entre 98 módulos pelo que fazem e escreve o `adopt` no lugar certo.
+- **Rodar a seleção**, com os `adopt` do arquivo.
+- **Segurança**: segredo no código e padrão arriscado sublinhados ao salvar, com correção rápida para silenciar a regra na linha.
+- **Esta mudança quebra quem usa?** compara com o último commit.
+- **Testes do projeto**: paralelo, só os que falharam, os mais lentos, cobertura e relatório para o CI.
+- Métricas de objetos, diagrama de classes, onde o programa roda, gramática com exemplos, fases do compilador, grafo de imports.
+- Menus de Telegram, versões da linguagem e publicação de pacotes; Vercel nos artefatos de DevOps.
+- Tarefas do VS Code, inclusive uma para cada `[scripts]` do `forge.toml`.
+- Autocompletar no `forge.toml` e nas regras de `// df: permitir`.
+- Guia de primeiros passos na tela de boas-vindas.
+- 33 snippets novos (177 no total), todos conferidos pelo parser.
+
+### Corrigido
+
+- O tipo de tarefa `dataforge` era declarado e nada o executava.
+- "Instalar" e "Acrescentar um pacote" mandavam o arquivo aberto como se fosse nome de pacote.
+- "Por que isto é assim?" chamava o comando que explica pacotes.
+- "Rodar os testes" rodava só o Crucible.
+- Saída com códigos de cor no meio do texto.
+- Comando que a versão instalada não tem agora avisa e oferece atualizar.
+
 ## 1.1.1 (21/12/2026)
 
 - Documentação refeita, com logo, índice e a lista completa do que a extensão oferece.

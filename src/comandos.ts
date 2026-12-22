@@ -14,13 +14,15 @@ import * as vscode from 'vscode';
 
 import { exigirExecutavel, raizDe, rodar } from './dataforge';
 import { rodarNoTerminal } from './executar';
+import { executar, exigirRaiz } from './tarefas';
 
 /** Roda e mostra a saída num documento novo, sem sujar o terminal. */
-async function mostrar(
+export async function mostrar(
   args: string[],
   titulo: string,
   linguagem = 'plaintext',
   cwd?: string,
+  ajustar: (texto: string) => string = (t) => t,
 ): Promise<void> {
   const binario = await exigirExecutavel();
   if (!binario) return;
@@ -29,7 +31,16 @@ async function mostrar(
     { location: vscode.ProgressLocation.Window, title: `DataForge: ${titulo}` },
     async () => {
       const r = await rodar(binario, args, 30000, cwd);
-      const texto = (r.saida || r.erro || '(sem saída)').trimEnd();
+      const texto = ajustar((r.saida || r.erro || '(sem saída)')
+        .replace(/\x1b\[[0-9;]*m/g, '').trimEnd());
+      // Quem tem a linguagem mais antiga que a extensão não pode receber
+      // um "não é um comando" como se fosse o resultado.
+      if (/n[aã]o [eé] um comando do DataForge/i.test(texto)) {
+        const atualizar = await vscode.window.showWarningMessage(
+          `O DataForge instalado ainda não tem '${args[0]}'.`, 'Atualizar');
+        if (atualizar) await executar('atualizar', ['atualizar']);
+        return;
+      }
       const doc = await vscode.workspace.openTextDocument({
         content: texto,
         language: linguagem,
@@ -44,7 +55,7 @@ async function mostrar(
   );
 }
 
-function documentoAtual(): vscode.TextDocument | undefined {
+export function documentoAtual(): vscode.TextDocument | undefined {
   const doc = vscode.window.activeTextEditor?.document;
   if (!doc || doc.languageId !== 'dataforge') {
     vscode.window.showWarningMessage('DataForge: abra um arquivo .df primeiro.');
@@ -53,7 +64,7 @@ function documentoAtual(): vscode.TextDocument | undefined {
   return doc;
 }
 
-async function salvarSePreciso(doc: vscode.TextDocument): Promise<void> {
+export async function salvarSePreciso(doc: vscode.TextDocument): Promise<void> {
   // A CLI lê do DISCO. Sem salvar, ela analisaria a versão anterior — e
   // o resultado apontaria para linhas que já mudaram.
   if (doc.isDirty) await doc.save();
@@ -95,7 +106,8 @@ export async function porQue(): Promise<void> {
     placeHolder: 'yield, ~/, monitor, given…',
   });
   if (!escolha) return;
-  await mostrar(['why', escolha], `por que '${escolha}'`, 'markdown');
+  // 'why' explica PACOTE instalado; a decisão da linguagem está na gramática.
+  await mostrar(['gramatica', escolha, '--no-color'], `por que '${escolha}'`);
 }
 
 // ── qualidade ──────────────────────────────────────────────
@@ -183,9 +195,9 @@ export async function depurar(): Promise<void> {
 // ── pacotes ────────────────────────────────────────────────
 
 export async function instalarPacotes(): Promise<void> {
-  const doc = documentoAtual();
-  if (!doc) return;
-  await rodarNoTerminal(doc, ['install']);
+  // Na raiz e sem arquivo: 'install src/main.df' pediria um pacote com esse nome.
+  const raiz = exigirRaiz();
+  if (raiz) await executar('install', ['install'], raiz);
 }
 
 export async function acrescentarPacote(): Promise<void> {
@@ -194,9 +206,8 @@ export async function acrescentarPacote(): Promise<void> {
     placeHolder: 'validador, tabela, datas, cofre…',
   });
   if (!nome) return;
-  const doc = documentoAtual();
-  if (!doc) return;
-  await rodarNoTerminal(doc, ['add', nome]);
+  const raiz = exigirRaiz();
+  if (raiz) await executar('add', ['add', ...nome.trim().split(/\s+/)], raiz);
 }
 
 export async function procurarPacote(): Promise<void> {
@@ -332,6 +343,8 @@ const ARTEFATOS: { rotulo: string; sub: string; detalhe: string }[] = [
     detalhe: 'Docker, CI, e k8s se for servidor' },
   { rotulo: 'Docker', sub: 'docker',
     detalhe: 'Dockerfile, .dockerignore, compose' },
+  { rotulo: 'Vercel', sub: 'vercel',
+    detalhe: 'o site do Kiln sem servidor (1.2.0)' },
   { rotulo: 'CI (GitHub Actions)', sub: 'ci',
     detalhe: '.github/workflows/ci.yml' },
   { rotulo: 'Kubernetes', sub: 'k8s',
