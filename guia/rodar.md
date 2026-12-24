@@ -1,6 +1,6 @@
 # Rodar
 
-```dataforge
+```alloy
 action dobro(n: Integer) -> Integer:
     yield n * 2
 

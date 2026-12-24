@@ -25,7 +25,7 @@
  */
 
 import * as vscode from 'vscode';
-import { exigirExecutavel, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, raizDe, rodar } from './alloy';
 
 /** As curvas, e quanto cada uma custa em n = 1, 10, 100, 1.000, 10.000. */
 const CURVAS: { nome: string; cor: string; f: (n: number) => number }[] = [
@@ -38,18 +38,18 @@ const CURVAS: { nome: string; cor: string; f: (n: number) => number }[] = [
 ];
 
 /**
- * `dataforge big-o --medir` no arquivo aberto, num painel.
+ * `alloy big-o --medir` no arquivo aberto, num painel.
  *
  * Ele roda o programa — e por isso pede confirmação quando o arquivo
- * não é um `_test.df`. Um arquivo de trabalho pode escrever em disco,
+ * não é um `_test.al`. Um arquivo de trabalho pode escrever em disco,
  * subir servidor ou falar com um banco, e "analisar complexidade" não
  * é um nome que prepara alguém para isso acontecer.
  */
 export async function medirComplexidade() {
   const editor = vscode.window.activeTextEditor;
-  if (!editor || editor.document.languageId !== 'dataforge') {
+  if (!editor || editor.document.languageId !== 'alloy') {
     void vscode.window.showWarningMessage(
-      'Abra um arquivo .df para medir a complexidade.');
+      'Abra um arquivo .al para medir a complexidade.');
     return;
   }
   if (!(await exigirExecutavel())) return;
@@ -63,7 +63,7 @@ export async function medirComplexidade() {
   if (escolha !== 'Medir') return;
 
   const painel = vscode.window.createWebviewPanel(
-    'dataforgeBigO', 'Big-O medido', vscode.ViewColumn.Beside,
+    'alloyBigO', 'Big-O medido', vscode.ViewColumn.Beside,
     { enableScripts: false });
   painel.webview.html = esqueleto(
     '<p class="espera">medindo…</p>'
@@ -71,7 +71,7 @@ export async function medirComplexidade() {
     + 'quadrática no maior deles demora.</p>');
 
   const saida = await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Window, title: 'DataForge: medindo' },
+    { location: vscode.ProgressLocation.Window, title: 'Alloy: medindo' },
     () => rodarCapturando(['big-o', '--medir', arquivo], raizDe(editor.document)),
   );
 
@@ -81,7 +81,7 @@ export async function medirComplexidade() {
 /** O desenho das curvas, para dar escala ao que o CodeLens diz. */
 export function abrirCurvas() {
   const painel = vscode.window.createWebviewPanel(
-    'dataforgeCurvas', 'Big-O — as curvas', vscode.ViewColumn.Beside,
+    'alloyCurvas', 'Big-O — as curvas', vscode.ViewColumn.Beside,
     { enableScripts: false });
   painel.webview.html = esqueleto(desenho() + tabelaDeEscala());
 }
@@ -90,7 +90,7 @@ export function abrirCurvas() {
 
 async function rodarCapturando(args: string[], cwd: string): Promise<string> {
   const exe = await exigirExecutavel();
-  if (!exe) return 'não foi possível encontrar o dataforge';
+  if (!exe) return 'não foi possível encontrar o alloy';
   try {
     // Prazo largo: medir roda cada ação em quatro tamanhos, e uma
     // quadrática no maior deles leva segundos. O padrão de 20 s

@@ -1,8 +1,8 @@
 # Instalar
 
 ```bash
-pip install dataforge-lang
-dataforge --version
+pip install alloy-language
+alloy --version
 ```
 
 Sem Python? O site tem um executável para Linux, macOS e Windows.

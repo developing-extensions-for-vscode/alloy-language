@@ -1,8 +1,8 @@
 {
-  "name": "dataforge-language",
-  "displayName": "DataForge Language",
-  "description": "Suporte completo à linguagem DataForge (.df): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
-  "version": "1.2.0",
+  "name": "alloy-language",
+  "displayName": "Alloy Language",
+  "description": "Suporte completo à linguagem Alloy (.al): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
+  "version": "1.2.1",
   "publisher": "EstevamSouza",
   "license": "MIT",
   "engines": {
@@ -17,8 +17,8 @@
     "Other"
   ],
   "keywords": [
-    "dataforge",
-    "df",
+    "alloy",
+    "al",
     "kiln",
     "crucible",
     "forge",
@@ -31,20 +31,20 @@
   "icon": "icone.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/estevam5s/dataforge-language.git"
+    "url": "https://github.com/estevam5s/alloy-language.git"
   },
-  "homepage": "https://github.com/estevam5s/dataforge-language#readme",
+  "homepage": "https://github.com/estevam5s/alloy-language#readme",
   "contributes": {
     "languages": [
       {
-        "id": "dataforge",
+        "id": "alloy",
         "aliases": [
-          "DataForge",
-          "dataforge",
-          "df"
+          "Alloy",
+          "alloy",
+          "al"
         ],
         "extensions": [
-          ".df"
+          ".al"
         ],
         "configuration": "./language-configuration.json",
         "icon": {
@@ -55,19 +55,22 @@
     ],
     "grammars": [
       {
-        "language": "dataforge",
-        "scopeName": "source.dataforge",
-        "path": "./syntaxes/dataforge.tmLanguage.json"
+        "language": "alloy",
+        "scopeName": "source.alloy",
+        "path": "./syntaxes/alloy.tmLanguage.json"
       }
     ],
     "snippets": [
       {
-        "language": "dataforge",
-        "path": "./snippets/dataforge.json"
+        "language": "alloy",
+        "path": "./snippets/alloy.json"
       }
     ],
     "configurationDefaults": {
-      "[dataforge]": {
+      "files.associations": {
+        "*.al": "alloy"
+      },
+      "[alloy]": {
         "editor.insertSpaces": true,
         "editor.tabSize": 4,
         "editor.detectIndentation": false,
@@ -76,650 +79,650 @@
     },
     "iconThemes": [
       {
-        "id": "dataforge",
-        "label": "DataForge",
+        "id": "alloy",
+        "label": "Alloy",
         "path": "./icones-arquivo.json"
       }
     ],
     "commands": [
       {
-        "command": "dataforge.menu",
-        "title": "DataForge: o que a extensão faz",
+        "command": "alloy.menu",
+        "title": "Alloy: o que a extensão faz",
         "icon": "$(flame)"
       },
       {
-        "command": "dataforge.rodar",
+        "command": "alloy.rodar",
         "title": "Rodar arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(play)"
       },
       {
-        "command": "dataforge.rodarComTempo",
+        "command": "alloy.rodarComTempo",
         "title": "Rodar e medir o tempo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(watch)"
       },
       {
-        "command": "dataforge.rodarDepurando",
+        "command": "alloy.rodarDepurando",
         "title": "Rodar com --debug (tokens, AST, traceback)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(bug)"
       },
       {
-        "command": "dataforge.medirRepetido",
+        "command": "alloy.medirRepetido",
         "title": "Medir várias execuções (média, mediana, p95)",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.verificar",
+        "command": "alloy.verificar",
         "title": "Verificar erros neste arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(checklist)"
       },
       {
-        "command": "dataforge.formatar",
+        "command": "alloy.formatar",
         "title": "Formatar",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.testar",
+        "command": "alloy.testar",
         "title": "Rodar os testes deste arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(beaker)"
       },
       {
-        "command": "dataforge.complexidade",
+        "command": "alloy.complexidade",
         "title": "Analisar complexidade (Big-O)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(graph)"
       },
       {
-        "command": "dataforge.escalaBigO",
+        "command": "alloy.escalaBigO",
         "title": "Big-O: a tabela de referência",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.custo",
+        "command": "alloy.custo",
         "title": "Recalcular o custo dos imports",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.novoProjeto",
+        "command": "alloy.novoProjeto",
         "title": "Novo projeto…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(new-folder)"
       },
       {
-        "command": "dataforge.repl",
+        "command": "alloy.repl",
         "title": "Abrir o REPL",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(terminal)"
       },
       {
-        "command": "dataforge.explicarErro",
-        "title": "Explicar um código de erro (DF0601)",
-        "category": "DataForge"
+        "command": "alloy.explicarErro",
+        "title": "Explicar um código de erro (AL0601)",
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.documentacao",
+        "command": "alloy.documentacao",
         "title": "Abrir a documentação",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(book)"
       },
       {
-        "command": "dataforge.conexoes.adicionar",
+        "command": "alloy.conexoes.adicionar",
         "title": "Nova conexão",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(add)"
       },
       {
-        "command": "dataforge.conexoes.atualizar",
+        "command": "alloy.conexoes.atualizar",
         "title": "Atualizar",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(refresh)"
       },
       {
-        "command": "dataforge.conexoes.remover",
+        "command": "alloy.conexoes.remover",
         "title": "Remover",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(trash)"
       },
       {
-        "command": "dataforge.conexoes.testar",
+        "command": "alloy.conexoes.testar",
         "title": "Testar conexão",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(plug)"
       },
       {
-        "command": "dataforge.conexoes.inserir",
+        "command": "alloy.conexoes.inserir",
         "title": "Inserir o código no editor",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(insert)"
       },
       {
-        "command": "dataforge.reiniciarServidor",
+        "command": "alloy.reiniciarServidor",
         "title": "Reiniciar o servidor de linguagem",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.verTokens",
+        "command": "alloy.verTokens",
         "title": "Ver os tokens deste arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(symbol-key)"
       },
       {
-        "command": "dataforge.verAst",
+        "command": "alloy.verAst",
         "title": "Ver a árvore sintática",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(list-tree)"
       },
       {
-        "command": "dataforge.verEstatisticas",
+        "command": "alloy.verEstatisticas",
         "title": "Inventário do projeto",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(graph-scatter)"
       },
       {
-        "command": "dataforge.perfilar",
+        "command": "alloy.perfilar",
         "title": "Perfilar: tempo por ação",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(dashboard)"
       },
       {
-        "command": "dataforge.porQue",
+        "command": "alloy.porQue",
         "title": "Por que isto é assim?",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(lightbulb)"
       },
       {
-        "command": "dataforge.lint",
+        "command": "alloy.lint",
         "title": "Lint deste arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(checklist)"
       },
       {
-        "command": "dataforge.corrigir",
+        "command": "alloy.corrigir",
         "title": "Corrigir o que dá para corrigir",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(wand)"
       },
       {
-        "command": "dataforge.gerarDoc",
+        "command": "alloy.gerarDoc",
         "title": "Gerar a documentação",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(book)"
       },
       {
-        "command": "dataforge.crucible",
+        "command": "alloy.crucible",
         "title": "Rodar o Crucible",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(beaker)"
       },
       {
-        "command": "dataforge.depurarNoEditor",
+        "command": "alloy.depurarNoEditor",
         "title": "Depurar (breakpoints, pilha e variáveis)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(debug-alt)"
       },
       {
-        "command": "dataforge.depurar",
+        "command": "alloy.depurar",
         "title": "Depurar no terminal (passo a passo por ssh)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(debug-alt)"
       },
       {
-        "command": "dataforge.avaliar",
+        "command": "alloy.avaliar",
         "title": "Avaliar expressão",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(terminal)"
       },
       {
-        "command": "dataforge.medirDesempenho",
+        "command": "alloy.medirDesempenho",
         "title": "Medir o desempenho (bench)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(watch)"
       },
       {
-        "command": "dataforge.observarArquivo",
+        "command": "alloy.observarArquivo",
         "title": "Observar e reexecutar ao salvar",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(eye)"
       },
       {
-        "command": "dataforge.instalarPacotes",
+        "command": "alloy.instalarPacotes",
         "title": "Instalar as dependências",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(cloud-download)"
       },
       {
-        "command": "dataforge.acrescentarPacote",
+        "command": "alloy.acrescentarPacote",
         "title": "Acrescentar um pacote…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(add)"
       },
       {
-        "command": "dataforge.procurarPacote",
+        "command": "alloy.procurarPacote",
         "title": "Procurar no registro…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(search)"
       },
       {
-        "command": "dataforge.listarPacotes",
+        "command": "alloy.listarPacotes",
         "title": "Pacotes instalados",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(package)"
       },
       {
-        "command": "dataforge.pacotesDesatualizados",
+        "command": "alloy.pacotesDesatualizados",
         "title": "Pacotes desatualizados",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(arrow-up)"
       },
       {
-        "command": "dataforge.arvoreDeDependencias",
+        "command": "alloy.arvoreDeDependencias",
         "title": "Árvore de dependências",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(type-hierarchy)"
       },
       {
-        "command": "dataforge.infoDoProjeto",
-        "title": "Ver o forge.toml",
-        "category": "DataForge",
+        "command": "alloy.infoDoProjeto",
+        "title": "Ver o alloy.toml",
+        "category": "Alloy",
         "icon": "$(file-code)"
       },
       {
-        "command": "dataforge.limpar",
+        "command": "alloy.limpar",
         "title": "Limpar caches e artefatos",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(trash)"
       },
       {
-        "command": "dataforge.listarErros",
+        "command": "alloy.listarErros",
         "title": "Todos os códigos de erro",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(error)"
       },
       {
-        "command": "dataforge.cobertura",
+        "command": "alloy.cobertura",
         "title": "Cobertura: quais linhas os testes rodaram",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.coberturaMinima",
+        "command": "alloy.coberturaMinima",
         "title": "Cobertura: exigir um mínimo…",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.vitrineDev",
+        "command": "alloy.vitrineDev",
         "title": "Vitrine: subir recarregando ao salvar",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.vitrineDoctor",
+        "command": "alloy.vitrineDoctor",
         "title": "Vitrine: por que não sobe?",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.devops",
+        "command": "alloy.devops",
         "title": "DevOps: gerar artefatos…",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.devopsDoctor",
+        "command": "alloy.devopsDoctor",
         "title": "DevOps: o que falta para subir?",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.bigoMedido",
+        "command": "alloy.bigoMedido",
         "title": "Big-O: medir e comparar com o analisado",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.bigoCurvas",
+        "command": "alloy.bigoCurvas",
         "title": "Big-O: ver as curvas",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.abrirDocDoSimbolo",
+        "command": "alloy.abrirDocDoSimbolo",
         "title": "Abrir a documentação do símbolo sob o cursor",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.palavrasReservadas",
+        "command": "alloy.palavrasReservadas",
         "title": "As palavras da linguagem (com o exemplo que roda)",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.temaDeCores",
-        "title": "Usar o tema de cores do DataForge",
-        "category": "DataForge"
+        "command": "alloy.temaDeCores",
+        "title": "Usar o tema de cores do Alloy",
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.idioma",
+        "command": "alloy.idioma",
         "title": "Idioma das mensagens (português / inglês)",
-        "category": "DataForge"
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.converterArquivo",
-        "title": "Converter este arquivo para DataForge",
-        "category": "DataForge",
+        "command": "alloy.converterArquivo",
+        "title": "Converter este arquivo para Alloy",
+        "category": "Alloy",
         "icon": "$(arrow-swap)"
       },
       {
-        "command": "dataforge.converterSelecao",
-        "title": "Converter a seleção para DataForge",
-        "category": "DataForge"
+        "command": "alloy.converterSelecao",
+        "title": "Converter a seleção para Alloy",
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.converterPasta",
-        "title": "Converter uma pasta inteira para DataForge",
-        "category": "DataForge"
+        "command": "alloy.converterPasta",
+        "title": "Converter uma pasta inteira para Alloy",
+        "category": "Alloy"
       },
       {
-        "command": "dataforge.servidorIniciar",
+        "command": "alloy.servidorIniciar",
         "title": "Servidor: subir",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(radio-tower)"
       },
       {
-        "command": "dataforge.servidorParar",
+        "command": "alloy.servidorParar",
         "title": "Servidor: parar",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(debug-stop)"
       },
       {
-        "command": "dataforge.servidorReiniciar",
+        "command": "alloy.servidorReiniciar",
         "title": "Servidor: reiniciar",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(debug-restart)"
       },
       {
-        "command": "dataforge.servidorAbrir",
+        "command": "alloy.servidorAbrir",
         "title": "Servidor: abrir no navegador",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(globe)"
       },
       {
-        "command": "dataforge.adotarModulo",
+        "command": "alloy.adotarModulo",
         "title": "Adotar um módulo…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(library)"
       },
       {
-        "command": "dataforge.rodarSelecao",
+        "command": "alloy.rodarSelecao",
         "title": "Rodar a seleção",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(play)"
       },
       {
-        "command": "dataforge.rodarScript",
-        "title": "Rodar um script do forge.toml…",
-        "category": "DataForge",
+        "command": "alloy.rodarScript",
+        "title": "Rodar um script do alloy.toml…",
+        "category": "Alloy",
         "icon": "$(list-selection)"
       },
       {
-        "command": "dataforge.testarProjeto",
+        "command": "alloy.testarProjeto",
         "title": "Testes do projeto…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(beaker)"
       },
       {
-        "command": "dataforge.seguranca",
+        "command": "alloy.seguranca",
         "title": "Segurança: este arquivo",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(shield)"
       },
       {
-        "command": "dataforge.segurancaProjeto",
+        "command": "alloy.segurancaProjeto",
         "title": "Segurança: o projeto inteiro",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(shield)"
       },
       {
-        "command": "dataforge.oop",
+        "command": "alloy.oop",
         "title": "Métricas de objetos (SOLID)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(symbol-class)"
       },
       {
-        "command": "dataforge.oopDiagrama",
+        "command": "alloy.oopDiagrama",
         "title": "Diagrama de classes (Mermaid)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(type-hierarchy)"
       },
       {
-        "command": "dataforge.mudancaQuebra",
+        "command": "alloy.mudancaQuebra",
         "title": "Esta mudança quebra quem usa?",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(git-compare)"
       },
       {
-        "command": "dataforge.ondeRoda",
+        "command": "alloy.ondeRoda",
         "title": "Onde este programa roda?",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(globe)"
       },
       {
-        "command": "dataforge.porDentro",
+        "command": "alloy.porDentro",
         "title": "Por dentro do compilador…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(circuit-board)"
       },
       {
-        "command": "dataforge.grafoDeImports",
+        "command": "alloy.grafoDeImports",
         "title": "Quem adota quem",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(references)"
       },
       {
-        "command": "dataforge.workspace",
+        "command": "alloy.workspace",
         "title": "Pacotes da árvore e conflitos",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(folder-library)"
       },
       {
-        "command": "dataforge.gramatica",
+        "command": "alloy.gramatica",
         "title": "Como se escreve? (gramática)",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(book)"
       },
       {
-        "command": "dataforge.telegram",
+        "command": "alloy.telegram",
         "title": "Bot de Telegram…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(comment-discussion)"
       },
       {
-        "command": "dataforge.versoes",
+        "command": "alloy.versoes",
         "title": "Versões da linguagem…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(versions)"
       },
       {
-        "command": "dataforge.publicarPacote",
+        "command": "alloy.publicarPacote",
         "title": "Publicar um pacote…",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(cloud-upload)"
       },
       {
-        "command": "dataforge.porQuePacote",
+        "command": "alloy.porQuePacote",
         "title": "Por que este pacote está instalado?",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(question)"
       },
       {
-        "command": "dataforge.empacotar",
+        "command": "alloy.empacotar",
         "title": "Empacotar o programa num arquivo só",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(archive)"
       },
       {
-        "command": "dataforge.novidades",
+        "command": "alloy.novidades",
         "title": "Novidades da 1.2.0",
-        "category": "DataForge",
+        "category": "Alloy",
         "icon": "$(sparkle)"
       }
     ],
     "menus": {
       "editor/title/run": [
         {
-          "command": "dataforge.rodar",
-          "when": "resourceLangId == dataforge",
+          "command": "alloy.rodar",
+          "when": "resourceLangId == alloy",
           "group": "navigation@1"
         },
         {
-          "command": "dataforge.rodarComTempo",
-          "when": "resourceLangId == dataforge",
+          "command": "alloy.rodarComTempo",
+          "when": "resourceLangId == alloy",
           "group": "navigation@2"
         },
         {
-          "command": "dataforge.rodarDepurando",
-          "when": "resourceLangId == dataforge",
+          "command": "alloy.rodarDepurando",
+          "when": "resourceLangId == alloy",
           "group": "navigation@3"
         }
       ],
       "editor/title": [
         {
-          "command": "dataforge.complexidade",
-          "when": "resourceLangId == dataforge",
+          "command": "alloy.complexidade",
+          "when": "resourceLangId == alloy",
           "group": "navigation@9"
         }
       ],
       "editor/context": [
         {
-          "command": "dataforge.rodar",
-          "when": "resourceLangId == dataforge",
-          "group": "dataforge@1"
+          "command": "alloy.rodar",
+          "when": "resourceLangId == alloy",
+          "group": "alloy@1"
         },
         {
-          "command": "dataforge.rodarComTempo",
-          "when": "resourceLangId == dataforge",
-          "group": "dataforge@2"
+          "command": "alloy.rodarComTempo",
+          "when": "resourceLangId == alloy",
+          "group": "alloy@2"
         },
         {
-          "command": "dataforge.complexidade",
-          "when": "resourceLangId == dataforge",
-          "group": "dataforge@3"
+          "command": "alloy.complexidade",
+          "when": "resourceLangId == alloy",
+          "group": "alloy@3"
         },
         {
-          "command": "dataforge.explicarErro",
-          "when": "resourceLangId == dataforge",
-          "group": "dataforge@4"
+          "command": "alloy.explicarErro",
+          "when": "resourceLangId == alloy",
+          "group": "alloy@4"
         },
         {
-          "command": "dataforge.abrirDocDoSimbolo",
-          "when": "editorLangId == dataforge",
+          "command": "alloy.abrirDocDoSimbolo",
+          "when": "editorLangId == alloy",
           "group": "navigation@9"
         },
         {
-          "command": "dataforge.rodarSelecao",
-          "when": "editorLangId == dataforge && editorHasSelection",
-          "group": "dataforge@0"
+          "command": "alloy.rodarSelecao",
+          "when": "editorLangId == alloy && editorHasSelection",
+          "group": "alloy@0"
         },
         {
-          "command": "dataforge.adotarModulo",
-          "when": "editorLangId == dataforge",
-          "group": "dataforge@5"
+          "command": "alloy.adotarModulo",
+          "when": "editorLangId == alloy",
+          "group": "alloy@5"
         }
       ],
       "explorer/context": [
         {
-          "command": "dataforge.rodar",
-          "when": "resourceExtname == .df",
-          "group": "dataforge@1"
+          "command": "alloy.rodar",
+          "when": "resourceExtname == .al",
+          "group": "alloy@1"
         }
       ],
       "view/title": [
         {
-          "command": "dataforge.conexoes.adicionar",
-          "when": "view == dataforgeConexoes",
+          "command": "alloy.conexoes.adicionar",
+          "when": "view == alloyConexoes",
           "group": "navigation@1"
         },
         {
-          "command": "dataforge.conexoes.atualizar",
-          "when": "view == dataforgeConexoes",
+          "command": "alloy.conexoes.atualizar",
+          "when": "view == alloyConexoes",
           "group": "navigation@2"
         }
       ],
       "view/item/context": [
         {
-          "command": "dataforge.conexoes.testar",
-          "when": "view == dataforgeConexoes && viewItem == conexao",
+          "command": "alloy.conexoes.testar",
+          "when": "view == alloyConexoes && viewItem == conexao",
           "group": "inline@1"
         },
         {
-          "command": "dataforge.conexoes.inserir",
-          "when": "view == dataforgeConexoes && viewItem == tabela",
+          "command": "alloy.conexoes.inserir",
+          "when": "view == alloyConexoes && viewItem == tabela",
           "group": "inline@1"
         },
         {
-          "command": "dataforge.conexoes.remover",
-          "when": "view == dataforgeConexoes && viewItem == conexao"
+          "command": "alloy.conexoes.remover",
+          "when": "view == alloyConexoes && viewItem == conexao"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "dataforge.rodar",
+        "command": "alloy.rodar",
         "key": "ctrl+f5",
         "mac": "cmd+f5",
-        "when": "resourceLangId == dataforge"
+        "when": "resourceLangId == alloy"
       },
       {
-        "command": "dataforge.rodarComTempo",
+        "command": "alloy.rodarComTempo",
         "key": "ctrl+shift+f5",
         "mac": "cmd+shift+f5",
-        "when": "resourceLangId == dataforge"
+        "when": "resourceLangId == alloy"
       },
       {
-        "command": "dataforge.complexidade",
+        "command": "alloy.complexidade",
         "key": "ctrl+alt+o",
         "mac": "cmd+alt+o",
-        "when": "resourceLangId == dataforge"
+        "when": "resourceLangId == alloy"
       },
       {
-        "command": "dataforge.testar",
+        "command": "alloy.testar",
         "key": "ctrl+alt+t",
         "mac": "cmd+alt+t",
-        "when": "resourceLangId == dataforge"
+        "when": "resourceLangId == alloy"
       },
       {
-        "command": "dataforge.abrirDocDoSimbolo",
+        "command": "alloy.abrirDocDoSimbolo",
         "key": "shift+f1",
-        "when": "editorTextFocus && editorLangId == dataforge"
+        "when": "editorTextFocus && editorLangId == alloy"
       },
       {
-        "command": "dataforge.rodarSelecao",
+        "command": "alloy.rodarSelecao",
         "key": "ctrl+alt+enter",
         "mac": "cmd+alt+enter",
-        "when": "editorTextFocus && editorHasSelection && editorLangId == dataforge"
+        "when": "editorTextFocus && editorHasSelection && editorLangId == alloy"
       },
       {
-        "command": "dataforge.adotarModulo",
+        "command": "alloy.adotarModulo",
         "key": "ctrl+alt+a",
         "mac": "cmd+alt+a",
-        "when": "editorTextFocus && editorLangId == dataforge"
+        "when": "editorTextFocus && editorLangId == alloy"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "dataforge",
-          "title": "DataForge",
+          "id": "alloy",
+          "title": "Alloy",
           "icon": "marca.svg"
         }
       ]
     },
     "views": {
-      "dataforge": [
+      "alloy": [
         {
-          "id": "dataforgeFerramentas",
+          "id": "alloyFerramentas",
           "name": "Ferramentas",
           "icon": "$(tools)",
-          "contextualTitle": "Ferramentas do DataForge"
+          "contextualTitle": "Ferramentas do Alloy"
         },
         {
-          "id": "dataforgeConexoes",
+          "id": "alloyConexoes",
           "name": "Bancos de dados",
           "icon": "$(database)",
           "contextualTitle": "Conexões do Forge"
@@ -727,24 +730,24 @@
       ]
     },
     "configuration": {
-      "title": "DataForge",
+      "title": "Alloy",
       "properties": {
-        "dataforge.caminho": {
+        "alloy.caminho": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Caminho do executável `dataforge`. Vazio procura no PATH e em `~/.dataforge/bin`."
+          "markdownDescription": "Caminho do executável `alloy`. Vazio procura no PATH e em `~/.alloy/bin`."
         },
-        "dataforge.verificar": {
+        "alloy.verificar": {
           "type": "boolean",
           "default": true,
           "description": "Sublinha erros e avisos com o analisador da linguagem — o mesmo que roda no CI."
         },
-        "dataforge.complexidade.mostrar": {
+        "alloy.complexidade.mostrar": {
           "type": "boolean",
           "default": true,
           "description": "Mostra a complexidade (Big-O) acima de cada ação."
         },
-        "dataforge.complexidade.avisarAcimaDe": {
+        "alloy.complexidade.avisarAcimaDe": {
           "type": "string",
           "default": "O(n log n)",
           "enum": [
@@ -757,52 +760,52 @@
           ],
           "markdownDescription": "Marca com `⟵ acima do limite` o que passar desta classe."
         },
-        "dataforge.custoDeImport": {
+        "alloy.custoDeImport": {
           "type": "boolean",
           "default": true,
           "description": "Mostra quantos símbolos cada 'adopt' traz, ao lado da linha."
         },
-        "dataforge.formatarAoSalvar": {
+        "alloy.formatarAoSalvar": {
           "type": "boolean",
           "default": false,
-          "description": "Roda 'dataforge fmt' ao salvar."
+          "description": "Roda 'alloy fmt' ao salvar."
         },
-        "dataforge.servidor.ativo": {
+        "alloy.servidor.ativo": {
           "type": "boolean",
           "default": true,
-          "description": "Usa o servidor de linguagem (autocompletar, hover, ir-para-definição, renomear). Desligue para voltar ao diagnóstico simples do 'dataforge check' ao salvar."
+          "description": "Usa o servidor de linguagem (autocompletar, hover, ir-para-definição, renomear). Desligue para voltar ao diagnóstico simples do 'alloy check' ao salvar."
         },
-        "dataforge.servidor.log": {
+        "alloy.servidor.log": {
           "type": "string",
           "default": "",
           "description": "Caminho de um arquivo onde o servidor grava o que acontece. Vazio = não grava."
         },
-        "dataforge.barra.principal": {
+        "alloy.barra.principal": {
           "type": "boolean",
           "default": true,
           "description": "Mostra na barra de status: o item principal, que abre o menu com tudo. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
         },
-        "dataforge.barra.diagnosticos": {
+        "alloy.barra.diagnosticos": {
           "type": "boolean",
           "default": true,
           "description": "Mostra na barra de status: quantos erros e avisos há neste arquivo. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
         },
-        "dataforge.barra.complexidade": {
+        "alloy.barra.complexidade": {
           "type": "boolean",
           "default": true,
           "description": "Mostra na barra de status: o custo da ação onde o cursor está. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
         },
-        "dataforge.barra.rodar": {
+        "alloy.barra.rodar": {
           "type": "boolean",
           "default": true,
           "description": "Mostra na barra de status: o botão de rodar. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
         },
-        "dataforge.barra.testes": {
+        "alloy.barra.testes": {
           "type": "boolean",
           "default": true,
           "description": "Mostra na barra de status: o resultado da última execução de testes. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
         },
-        "dataforge.idioma": {
+        "alloy.idioma": {
           "type": "string",
           "enum": [
             "automatico",
@@ -810,29 +813,29 @@
             "en"
           ],
           "enumDescriptions": [
-            "deixa o DataForge decidir (português, hoje)",
+            "deixa o Alloy decidir (português, hoje)",
             "português",
             "inglês — o texto original, que é o que aparece nas buscas"
           ],
           "default": "automatico",
-          "markdownDescription": "Idioma das mensagens do runtime e do analisador (`DF_IDIOMA`). Vale para tudo o que a extensão rodar: o sublinhado no editor e a saída do terminal falam o mesmo idioma."
+          "markdownDescription": "Idioma das mensagens do runtime e do analisador (`AL_IDIOMA`). Vale para tudo o que a extensão rodar: o sublinhado no editor e a saída do terminal falam o mesmo idioma."
         },
-        "dataforge.servidor.porta": {
+        "alloy.servidor.porta": {
           "type": "number",
           "default": 8000,
           "description": "A porta em que o servidor sobe."
         },
-        "dataforge.servidor.host": {
+        "alloy.servidor.host": {
           "type": "string",
           "default": "127.0.0.1",
           "description": "O endereço em que o servidor escuta. Dentro de um container use 0.0.0.0 — o padrão responde só a si mesmo, e o log diz 'no ar' enquanto o navegador não recebe nada."
         },
-        "dataforge.servidor.abrirNavegador": {
+        "alloy.servidor.abrirNavegador": {
           "type": "boolean",
           "default": true,
           "description": "Abrir o navegador depois de subir o servidor."
         },
-        "dataforge.seguranca.aoSalvar": {
+        "alloy.seguranca.aoSalvar": {
           "type": "boolean",
           "default": true,
           "description": "Ao salvar, procura segredo escrito no código e padrão arriscado, e sublinha a linha."
@@ -841,8 +844,8 @@
     },
     "problemMatchers": [
       {
-        "name": "dataforge",
-        "owner": "dataforge",
+        "name": "alloy",
+        "owner": "alloy",
         "fileLocation": [
           "autoDetect",
           "${workspaceFolder}"
@@ -859,7 +862,7 @@
     ],
     "taskDefinitions": [
       {
-        "type": "dataforge",
+        "type": "alloy",
         "required": [
           "comando"
         ],
@@ -884,15 +887,15 @@
     ],
     "breakpoints": [
       {
-        "language": "dataforge"
+        "language": "alloy"
       }
     ],
     "debuggers": [
       {
-        "type": "dataforge",
-        "label": "DataForge",
+        "type": "alloy",
+        "label": "Alloy",
         "languages": [
-          "dataforge"
+          "alloy"
         ],
         "configurationAttributes": {
           "launch": {
@@ -902,7 +905,7 @@
             "properties": {
               "program": {
                 "type": "string",
-                "description": "O .df a depurar.",
+                "description": "O .al a depurar.",
                 "default": "${file}"
               },
               "args": {
@@ -915,7 +918,7 @@
               },
               "cwd": {
                 "type": "string",
-                "description": "A pasta de trabalho. A do projeto, e nao a do arquivo: e ela que tem o forge.toml.",
+                "description": "A pasta de trabalho. A do projeto, e nao a do arquivo: e ela que tem o alloy.toml.",
                 "default": "${workspaceFolder}"
               },
               "stopOnEntry": {
@@ -928,7 +931,7 @@
         },
         "initialConfigurations": [
           {
-            "type": "dataforge",
+            "type": "alloy",
             "request": "launch",
             "name": "Depurar este arquivo",
             "program": "${file}",
@@ -938,10 +941,10 @@
         ],
         "configurationSnippets": [
           {
-            "label": "DataForge: depurar o arquivo aberto",
+            "label": "Alloy: depurar o arquivo aberto",
             "description": "Para nos breakpoints da margem, com pilha e variaveis no painel.",
             "body": {
-              "type": "dataforge",
+              "type": "alloy",
               "request": "launch",
               "name": "Depurar este arquivo",
               "program": "^\"\\${file}\"",
@@ -950,13 +953,13 @@
             }
           },
           {
-            "label": "DataForge: depurar o entrypoint do projeto",
-            "description": "O 'entry' do forge.toml, normalmente src/main.df.",
+            "label": "Alloy: depurar o entrypoint do projeto",
+            "description": "O 'entry' do alloy.toml, normalmente src/main.al.",
             "body": {
-              "type": "dataforge",
+              "type": "alloy",
               "request": "launch",
               "name": "Depurar o projeto",
-              "program": "^\"\\${workspaceFolder}/src/main.df\"",
+              "program": "^\"\\${workspaceFolder}/src/main.al\"",
               "cwd": "^\"\\${workspaceFolder}\"",
               "stopOnEntry": false
             }
@@ -966,26 +969,26 @@
     ],
     "themes": [
       {
-        "label": "DataForge Escuro",
+        "label": "Alloy Escuro",
         "uiTheme": "vs-dark",
-        "path": "./themes/dataforge-escuro.json"
+        "path": "./themes/alloy-escuro.json"
       },
       {
-        "label": "DataForge Claro",
+        "label": "Alloy Claro",
         "uiTheme": "vs",
-        "path": "./themes/dataforge-claro.json"
+        "path": "./themes/alloy-claro.json"
       }
     ],
     "walkthroughs": [
       {
         "id": "comecar",
-        "title": "Comece com o DataForge",
+        "title": "Comece com o Alloy",
         "description": "Do primeiro programa ao projeto com testes.",
         "steps": [
           {
             "id": "instalar",
             "title": "Instale a linguagem",
-            "description": "A extensão usa o comando `dataforge`.\n[Como instalar](https://dataforge.estevamsouza.com.br/docs/instalacao)\n[Informar o caminho](command:workbench.action.openSettings?%22dataforge.caminho%22)",
+            "description": "A extensão usa o comando `alloy`.\n[Como instalar](https://alloy.estevamsouza.com.br/docs/instalacao)\n[Informar o caminho](command:workbench.action.openSettings?%22alloy.caminho%22)",
             "media": {
               "markdown": "guia/instalar.md"
             }
@@ -993,7 +996,7 @@
           {
             "id": "projeto",
             "title": "Crie um projeto",
-            "description": "Os modelos rodam e passam nos próprios testes.\n[Novo projeto](command:dataforge.novoProjeto)",
+            "description": "Os modelos rodam e passam nos próprios testes.\n[Novo projeto](command:alloy.novoProjeto)",
             "media": {
               "markdown": "guia/projeto.md"
             }
@@ -1001,7 +1004,7 @@
           {
             "id": "rodar",
             "title": "Rode e meça",
-            "description": "`Ctrl+F5` roda; com `Shift`, mede o tempo.\n[Rodar](command:dataforge.rodar)",
+            "description": "`Ctrl+F5` roda; com `Shift`, mede o tempo.\n[Rodar](command:alloy.rodar)",
             "media": {
               "markdown": "guia/rodar.md"
             }
@@ -1009,7 +1012,7 @@
           {
             "id": "testar",
             "title": "Teste e confira",
-            "description": "[Testes do projeto](command:dataforge.testarProjeto)\n[Segurança do projeto](command:dataforge.segurancaProjeto)",
+            "description": "[Testes do projeto](command:alloy.testarProjeto)\n[Segurança do projeto](command:alloy.segurancaProjeto)",
             "media": {
               "markdown": "guia/testar.md"
             }
@@ -1017,7 +1020,7 @@
           {
             "id": "descobrir",
             "title": "Descubra o resto",
-            "description": "[Adotar um módulo](command:dataforge.adotarModulo)\n[Como se escreve?](command:dataforge.gramatica)\n[Novidades](command:dataforge.novidades)",
+            "description": "[Adotar um módulo](command:alloy.adotarModulo)\n[Como se escreve?](command:alloy.gramatica)\n[Novidades](command:alloy.novidades)",
             "media": {
               "markdown": "guia/descobrir.md"
             }
@@ -1028,9 +1031,9 @@
   },
   "main": "./out/extension.js",
   "activationEvents": [
-    "onLanguage:dataforge",
-    "workspaceContains:**/forge.toml",
-    "workspaceContains:**/*.df"
+    "onLanguage:alloy",
+    "workspaceContains:**/alloy.toml",
+    "workspaceContains:**/*.al"
   ],
   "scripts": {
     "vscode:prepublish": "npm run compile",
@@ -1048,6 +1051,6 @@
     "vscode-languageclient": "^9.0.1"
   },
   "bugs": {
-    "url": "https://github.com/estevam5s/dataforge-language/issues"
+    "url": "https://github.com/estevam5s/alloy-language/issues"
   }
 }

@@ -1,16 +1,16 @@
 {
   "_comentario": "Gerado por tools/vetorizar_logo.py — o PNG vem de logo.png.",
   "iconDefinitions": {
-    "_df": {
+    "_al": {
       "iconPath": "./icone-arquivo.png"
     }
   },
   "fileExtensions": {
-    "df": "_df"
+    "al": "_al"
   },
   "fileNames": {
-    "forge.toml": "_df",
-    "forge.lock": "_df"
+    "alloy.toml": "_al",
+    "alloy.lock": "_al"
   },
   "hidesExplorerArrows": false
 }

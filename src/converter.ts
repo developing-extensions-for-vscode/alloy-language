@@ -1,7 +1,7 @@
 /**
- * Python, JavaScript e TypeScript viram DataForge, de dentro do editor.
+ * Python, JavaScript e TypeScript viram Alloy, de dentro do editor.
  *
- * O `dataforge converter` já faz a tradução no terminal. O que falta a
+ * O `alloy converter` já faz a tradução no terminal. O que falta a
  * quem está migrando um projeto é o passo do meio: abrir o arquivo
  * antigo, ver o que sai, e decidir. Fazer isso pelo terminal obriga a
  * sair do editor, rodar, voltar e abrir o resultado — e são dezenas de
@@ -23,7 +23,7 @@
 import * as path from 'path';
 import * as vscode from 'vscode';
 
-import { exigirExecutavel, projetoDe, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, projetoDe, raizDe, rodar } from './alloy';
 
 /** O que o conversor sabe ler. Fora disto, ele nem é oferecido. */
 const CONVERSIVEIS = new Set([
@@ -50,7 +50,7 @@ function pendenciasEm(texto: string): number {
 /**
  * Converte o arquivo aberto e mostra o resultado ao lado.
  *
- * Grava só depois de perguntar: um `.df` criado sem aviso ao lado de um
+ * Grava só depois de perguntar: um `.al` criado sem aviso ao lado de um
  * `.ts` que a pessoa só queria espiar é lixo que alguém vai commitar.
  */
 export async function converterArquivo() {
@@ -88,7 +88,7 @@ export async function converterArquivo() {
   if (traduzido === null) {
     vscode.window.showErrorMessage(
       'O conversor não conseguiu ler este arquivo. ' +
-      'A mensagem completa está no terminal: dataforge converter <arquivo>');
+      'A mensagem completa está no terminal: alloy converter <arquivo>');
     return;
   }
 
@@ -101,7 +101,7 @@ export async function converterArquivo() {
 
   const documento = await vscode.workspace.openTextDocument({
     content: corpo + '\n',
-    language: 'dataforge',
+    language: 'alloy',
   });
   await vscode.window.showTextDocument(documento, {
     viewColumn: vscode.ViewColumn.Beside,
@@ -109,7 +109,7 @@ export async function converterArquivo() {
   });
 
   const pendencias = pendenciasEm(corpo);
-  const destino = origem.uri.fsPath.replace(/\.[^.]+$/, '.df');
+  const destino = origem.uri.fsPath.replace(/\.[^.]+$/, '.al');
   const resumo = pendencias
     ? `${pendencias} ponto(s) precisam de você — procure por TODO(converter).`
     : 'Nada ficou pendente.';
@@ -155,7 +155,7 @@ export async function converterSelecao() {
 
   const temporario = vscode.Uri.joinPath(
     vscode.Uri.file(require('os').tmpdir()),
-    `df-trecho-${Date.now()}${sufixo}`);
+    `al-trecho-${Date.now()}${sufixo}`);
   await vscode.workspace.fs.writeFile(temporario, Buffer.from(trecho, 'utf8'));
 
   try {
@@ -175,7 +175,7 @@ export async function converterSelecao() {
       .trimEnd();
     const documento = await vscode.workspace.openTextDocument({
       content: corpo + '\n',
-      language: 'dataforge',
+      language: 'alloy',
     });
     await vscode.window.showTextDocument(documento, {
       viewColumn: vscode.ViewColumn.Beside,
@@ -203,7 +203,7 @@ export async function converterPasta() {
   if (!escolhida?.length) return;
 
   const terminal = vscode.window.createTerminal({
-    name: 'DataForge — converter',
+    name: 'Alloy — converter',
     iconPath: new vscode.ThemeIcon('arrow-swap'),
   });
   terminal.show(true);

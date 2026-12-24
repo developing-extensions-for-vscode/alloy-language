@@ -25,7 +25,7 @@ concurrency:
 jobs:
   espelhar:
     name: Copiar para developing-extensions-for-vscode
-    if: github.repository == 'estevam5s/dataforge-language'
+    if: github.repository == 'estevam5s/alloy-language'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -33,7 +33,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.ESPELHO_TOKEN }}
           ORIGEM: ${{ github.repository }}
-          DESTINO: developing-extensions-for-vscode/${{ github.event.repository.name || 'dataforge-language' }}
+          DESTINO: developing-extensions-for-vscode/${{ github.event.repository.name || 'alloy-language' }}
           EVENTO: ${{ github.event_name }}
           REF: ${{ github.ref }}
           PUSH_APAGOU: ${{ github.event.deleted }}

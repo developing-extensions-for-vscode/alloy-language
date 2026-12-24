@@ -1,9 +1,9 @@
 /**
  * O autocompletar que o servidor de linguagem não cobre.
  *
- * Nomes, módulos e membros vêm do 'dataforge lsp'. Aqui ficam três lugares
- * fora do alcance dele: o forge.toml (que não é .df), a regra depois de
- * '// df: permitir', e o 'adopt' quando o servidor não subiu.
+ * Nomes, módulos e membros vêm do 'alloy lsp'. Aqui ficam três lugares
+ * fora do alcance dele: o alloy.toml (que não é .al), a regra depois de
+ * '// al: permitir', e o 'adopt' quando o servidor não subiu.
  */
 
 import * as vscode from 'vscode';
@@ -43,9 +43,9 @@ const REGRAS: [string, string][] = [
 
 const SECOES: Record<string, [string, string, string][]> = {
   '': [
-    ['[project]', '[project]\nname = "${1:meu-app}"\nversion = "0.1.0"\nentry = "src/main.df"', 'o manifesto do projeto'],
+    ['[project]', '[project]\nname = "${1:meu-app}"\nversion = "0.1.0"\nentry = "src/main.al"', 'o manifesto do projeto'],
     ['[dependencies]', '[dependencies]\n$0', 'os pacotes e as faixas de versão'],
-    ['[scripts]', '[scripts]\nstart = "run ${1:src/main.df}"\ntest = "test tests/"\ncheck = "check ."', 'atalhos que viram tarefas do editor'],
+    ['[scripts]', '[scripts]\nstart = "run ${1:src/main.al}"\ntest = "test tests/"\ncheck = "check ."', 'atalhos que viram tarefas do editor'],
     ['[build]', '[build]\nout = "dist"\ninclude = ["src"]', 'o que vai para o pacote'],
     ['[lint]', '[lint]\nstrict = false\nignore = []', 'regras silenciadas no projeto inteiro'],
     ['[arquitetura]', '[arquitetura]\ndominio = []\naplicacao = ["dominio"]\ninfra = ["dominio"]\ninterface = ["dominio", "aplicacao"]', 'quem pode adotar quem; o check cobra'],
@@ -57,11 +57,11 @@ const SECOES: Record<string, [string, string, string][]> = {
     ['authors', 'authors = ["$1"]', 'quem escreveu'],
     ['license', 'license = "${1:MIT}"', 'a licença'],
     ['keywords', 'keywords = ["$1"]', 'como o registro acha o pacote'],
-    ['entry', 'entry = "${1:src/main.df}"', "o arquivo do 'dataforge run'"],
-    ['dataforge', 'dataforge = ">=${1:1.0}"', 'a faixa da linguagem; o run cobra'],
+    ['entry', 'entry = "${1:src/main.al}"', "o arquivo do 'alloy run'"],
+    ['alloy', 'alloy = ">=${1:1.0}"', 'a faixa da linguagem; o run cobra'],
   ],
   scripts: [
-    ['start', 'start = "run ${1:src/main.df}"', 'roda o programa'],
+    ['start', 'start = "run ${1:src/main.al}"', 'roda o programa'],
     ['test', 'test = "test tests/"', 'os testes'],
     ['check', 'check = "check ."', 'a análise estática'],
     ['fmt', 'fmt = "fmt . --check"', 'confere a formatação'],
@@ -89,7 +89,7 @@ function item(
   return i;
 }
 
-/** A seção do forge.toml em que a linha está. */
+/** A seção do alloy.toml em que a linha está. */
 function secaoDe(d: vscode.TextDocument, linha: number): string {
   for (let n = linha - 1; n >= 0; n--) {
     const m = /^\s*\[([^\]]+)\]/.exec(d.lineAt(n).text);
@@ -100,7 +100,7 @@ function secaoDe(d: vscode.TextDocument, linha: number): string {
 
 export function registrar(contexto: vscode.ExtensionContext): void {
   contexto.subscriptions.push(
-    vscode.languages.registerCompletionItemProvider({ pattern: '**/forge.toml' }, {
+    vscode.languages.registerCompletionItemProvider({ pattern: '**/alloy.toml' }, {
       provideCompletionItems(d, p) {
         const antes = d.lineAt(p.line).text.slice(0, p.character);
         if (/[=#]/.test(antes)) return [];
@@ -120,10 +120,10 @@ export function registrar(contexto: vscode.ExtensionContext): void {
       },
     }, '['),
 
-    vscode.languages.registerCompletionItemProvider({ language: 'dataforge' }, {
+    vscode.languages.registerCompletionItemProvider({ language: 'alloy' }, {
       provideCompletionItems(d, p) {
         const antes = d.lineAt(p.line).text.slice(0, p.character);
-        if (/\/\/\s*df:\s*permitir\s+[\w-]*$/.test(antes)) {
+        if (/\/\/\s*al:\s*permitir\s+[\w-]*$/.test(antes)) {
           return REGRAS.map(([r, t]) => item(r, r, t, vscode.CompletionItemKind.EnumMember));
         }
         const adopt = /^\s*adopt\s+([\w.]*)$/.exec(antes);
@@ -158,8 +158,8 @@ export function linhaDoAdopt(texto: string): number {
 
 export async function adotarModulo(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
-  if (!editor || editor.document.languageId !== 'dataforge') {
-    vscode.window.showWarningMessage('DataForge: abra um arquivo .df primeiro.');
+  if (!editor || editor.document.languageId !== 'alloy') {
+    vscode.window.showWarningMessage('Alloy: abra um arquivo .al primeiro.');
     return;
   }
   const escolha = await vscode.window.showQuickPick(

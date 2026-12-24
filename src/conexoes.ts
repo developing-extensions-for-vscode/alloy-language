@@ -14,14 +14,14 @@
  */
 
 import * as vscode from 'vscode';
-import { exigirExecutavel, rodar } from './dataforge';
+import { exigirExecutavel, rodar } from './alloy';
 
 export interface Conexao {
   nome: string;
   url: string;
 }
 
-const CHAVE = 'dataforge.conexoes';
+const CHAVE = 'alloy.conexoes';
 const MARCA_SENHA = '***';
 
 /** Troca a senha da URL pelo marcador, para o que é salvo não vazá-la. */
@@ -81,7 +81,7 @@ export class ArvoreDeConexoes implements vscode.TreeDataProvider<Item> {
     const exe = await exigirExecutavel();
     if (!exe || !url) return [];
 
-    // Um programa de três linhas em DataForge lista as tabelas. Usar a
+    // Um programa de três linhas em Alloy lista as tabelas. Usar a
     // própria linguagem aqui é o que garante que o painel e o código
     // vejam o mesmo banco.
     const programa = [

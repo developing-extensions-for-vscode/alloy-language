@@ -1,9 +1,9 @@
 /**
  * Tarefas do VS Code e a execução no terminal sem passar pelo shell.
  *
- * O manifesto declarava o tipo de tarefa 'dataforge' desde a primeira
+ * O manifesto declarava o tipo de tarefa 'alloy' desde a primeira
  * versão, e nada o resolvia: quem escrevia um tasks.json recebia "não há
- * provedor". Aqui ele passa a existir, e lê os [scripts] do forge.toml.
+ * provedor". Aqui ele passa a existir, e lê os [scripts] do alloy.toml.
  *
  * 'ProcessExecution', e não 'sendText': os argumentos vão direto para o
  * processo, então espaço, aspas e acento no caminho não quebram nada.
@@ -13,11 +13,11 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
 
-import { ambienteExtra, exigirExecutavel, projetoDe } from './dataforge';
+import { ambienteExtra, exigirExecutavel, projetoDe } from './alloy';
 
-const TIPO = 'dataforge';
+const TIPO = 'alloy';
 
-/** A pasta do forge.toml mais próximo do arquivo aberto, ou a do espaço. */
+/** A pasta do alloy.toml mais próximo do arquivo aberto, ou a do espaço. */
 export function raizDoTrabalho(): string | undefined {
   const doc = vscode.window.activeTextEditor?.document;
   if (doc?.uri.scheme === 'file') {
@@ -31,23 +31,23 @@ export function raizDoTrabalho(): string | undefined {
 export function exigirRaiz(): string | undefined {
   const raiz = raizDoTrabalho();
   if (!raiz) {
-    vscode.window.showWarningMessage('DataForge: abra a pasta do projeto primeiro.');
+    vscode.window.showWarningMessage('Alloy: abra a pasta do projeto primeiro.');
   }
   return raiz;
 }
 
-/** Separa "run src/main.df --porta 80" respeitando aspas. */
+/** Separa "run src/main.al --porta 80" respeitando aspas. */
 export function separar(linha: string): string[] {
   const partes = linha.match(/"[^"]*"|'[^']*'|\S+/g) ?? [];
   const limpas = partes.map((p) => p.replace(/^(['"])(.*)\1$/, '$2'));
-  return limpas[0] === 'dataforge' ? limpas.slice(1) : limpas;
+  return limpas[0] === 'alloy' ? limpas.slice(1) : limpas;
 }
 
-/** Os [scripts] do forge.toml. Só a forma nome = "comando", que é a única. */
+/** Os [scripts] do alloy.toml. Só a forma nome = "comando", que é a única. */
 export function lerScripts(raiz: string): { nome: string; comando: string }[] {
   let texto: string;
   try {
-    texto = fs.readFileSync(path.join(raiz, 'forge.toml'), 'utf8');
+    texto = fs.readFileSync(path.join(raiz, 'alloy.toml'), 'utf8');
   } catch {
     return [];
   }
@@ -76,9 +76,9 @@ function montar(
     definicao,
     vscode.TaskScope.Workspace,
     nome,
-    'DataForge',
+    'Alloy',
     new vscode.ProcessExecution(exe, args, { cwd, env: ambienteExtra() }),
-    '$dataforge',
+    '$alloy',
   );
   if (args[0] === 'test' || args[0] === 'crucible') tarefa.group = vscode.TaskGroup.Test;
   if (args[0] === 'check') tarefa.group = vscode.TaskGroup.Build;
@@ -112,7 +112,7 @@ export function registrar(contexto: vscode.ExtensionContext): void {
     vscode.tasks.registerTaskProvider(TIPO, {
       async provideTasks() {
         const raiz = raizDoTrabalho();
-        if (!raiz || !fs.existsSync(path.join(raiz, 'forge.toml'))) return [];
+        if (!raiz || !fs.existsSync(path.join(raiz, 'alloy.toml'))) return [];
         const exe = await exigirExecutavel();
         if (!exe) return [];
         const scripts = lerScripts(raiz).map((s) =>
@@ -143,17 +143,17 @@ export function registrar(contexto: vscode.ExtensionContext): void {
   );
 }
 
-/** Escolher e rodar um script do forge.toml. */
+/** Escolher e rodar um script do alloy.toml. */
 export async function rodarScript(): Promise<void> {
   const raiz = exigirRaiz();
   if (!raiz) return;
   const scripts = lerScripts(raiz);
   if (!scripts.length) {
-    vscode.window.showInformationMessage('DataForge: o forge.toml daqui não tem [scripts].');
+    vscode.window.showInformationMessage('Alloy: o alloy.toml daqui não tem [scripts].');
     return;
   }
   const escolha = await vscode.window.showQuickPick(
     scripts.map((s) => ({ label: s.nome, description: s.comando, s })),
-    { title: 'Scripts do forge.toml' });
+    { title: 'Scripts do alloy.toml' });
   if (escolha) await executar(escolha.s.nome, separar(escolha.s.comando), raiz);
 }

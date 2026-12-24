@@ -14,14 +14,14 @@
 
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { exigirExecutavel, projetoDe, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, projetoDe, raizDe, rodar } from './alloy';
 
 let terminal: vscode.Terminal | undefined;
 
 function obterTerminal(): vscode.Terminal {
   if (!terminal || terminal.exitStatus !== undefined) {
     terminal = vscode.window.createTerminal({
-      name: 'DataForge',
+      name: 'Alloy',
       iconPath: new vscode.ThemeIcon('flame'),
     });
   }
@@ -97,7 +97,7 @@ export async function rodarMedindo(
 let canal: vscode.OutputChannel | undefined;
 
 export function obterCanal(): vscode.OutputChannel {
-  if (!canal) canal = vscode.window.createOutputChannel('DataForge');
+  if (!canal) canal = vscode.window.createOutputChannel('Alloy');
   return canal;
 }
 
@@ -126,7 +126,7 @@ export async function rodarEMostrarTempo(documento: vscode.TextDocument) {
   );
 
   if (medida.codigo === 0) {
-    vscode.window.setStatusBarMessage(`DataForge: ${nome} em ${tempo}`, 6000);
+    vscode.window.setStatusBarMessage(`Alloy: ${nome} em ${tempo}`, 6000);
   }
 }
 

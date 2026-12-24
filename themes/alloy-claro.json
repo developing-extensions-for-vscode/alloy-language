@@ -1,0 +1,298 @@
+{
+  "name": "Alloy Claro",
+  "type": "light",
+  "semanticHighlighting": true,
+  "colors": {
+    "editor.background": "#FCFDFF",
+    "editor.foreground": "#1B2330",
+    "editorLineNumber.foreground": "#A3ADBD",
+    "editorLineNumber.activeForeground": "#1450B8",
+    "editorCursor.foreground": "#1450B8",
+    "editor.selectionBackground": "#CFE0FB",
+    "editor.lineHighlightBackground": "#F1F5FB",
+    "editorIndentGuide.background1": "#DDE5F1",
+    "editorIndentGuide.activeBackground1": "#A9BEDF",
+    "editorBracketMatch.background": "#CFE0FB",
+    "editorBracketMatch.border": "#1450B8",
+    "editorWhitespace.foreground": "#DDE5F1",
+    "sideBar.background": "#F1F5FB",
+    "activityBar.background": "#F1F5FB",
+    "activityBar.foreground": "#1450B8",
+    "statusBar.background": "#E4ECF8",
+    "statusBar.foreground": "#4C5668",
+    "titleBar.activeBackground": "#F1F5FB",
+    "titleBar.activeForeground": "#1B2330",
+    "tab.activeBackground": "#FCFDFF",
+    "tab.activeBorderTop": "#1450B8",
+    "tab.inactiveBackground": "#EAF0F9",
+    "panel.background": "#F1F5FB",
+    "terminal.background": "#FCFDFF",
+    "terminal.foreground": "#1B2330",
+    "editorError.foreground": "#B03A28",
+    "editorWarning.foreground": "#8F6200",
+    "editorInfo.foreground": "#005A87",
+    "focusBorder": "#A9BEDF",
+    "list.activeSelectionBackground": "#CFE0FB",
+    "list.activeSelectionForeground": "#0F3E93"
+  },
+  "tokenColors": [
+    {
+      "name": "Alloy · acao",
+      "scope": [
+        "entity.name.function.alloy"
+      ],
+      "settings": {
+        "foreground": "#00527A",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · chamada",
+      "scope": [
+        "entity.name.function.call.alloy"
+      ],
+      "settings": {
+        "foreground": "#00527A"
+      }
+    },
+    {
+      "name": "Alloy · comentario",
+      "scope": [
+        "comment.line.double-slash.alloy",
+        "comment.line.number-sign.alloy"
+      ],
+      "settings": {
+        "foreground": "#6E7888",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Alloy · constante",
+      "scope": [
+        "constant.language.alloy",
+        "constant.language.http.alloy"
+      ],
+      "settings": {
+        "foreground": "#B0491F"
+      }
+    },
+    {
+      "name": "Alloy · controle",
+      "scope": [
+        "keyword.control.conditional.alloy",
+        "keyword.control.flow.alloy",
+        "keyword.control.loop.alloy"
+      ],
+      "settings": {
+        "foreground": "#1450B8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · declaracao",
+      "scope": [
+        "storage.type.alloy"
+      ],
+      "settings": {
+        "foreground": "#1450B8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · decorador",
+      "scope": [
+        "entity.name.function.decorator.alloy"
+      ],
+      "settings": {
+        "foreground": "#6A3BA8",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Alloy · embutida",
+      "scope": [
+        "support.function.builtin.alloy"
+      ],
+      "settings": {
+        "foreground": "#00695C"
+      }
+    },
+    {
+      "name": "Alloy · escape",
+      "scope": [
+        "constant.character.escape.alloy"
+      ],
+      "settings": {
+        "foreground": "#A8502A"
+      }
+    },
+    {
+      "name": "Alloy · excecao",
+      "scope": [
+        "keyword.control.exception.alloy"
+      ],
+      "settings": {
+        "foreground": "#B03A28",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · importacao",
+      "scope": [
+        "keyword.control.import.alloy"
+      ],
+      "settings": {
+        "foreground": "#00695C"
+      }
+    },
+    {
+      "name": "Alloy · kiln",
+      "scope": [
+        "keyword.other.kiln.alloy"
+      ],
+      "settings": {
+        "foreground": "#7B3FA0",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · modificador",
+      "scope": [
+        "storage.modifier.alloy",
+        "storage.modifier.oop.alloy"
+      ],
+      "settings": {
+        "foreground": "#53627C",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Alloy · modulo",
+      "scope": [
+        "support.class.module.alloy"
+      ],
+      "settings": {
+        "foreground": "#00695C",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · numero",
+      "scope": [
+        "constant.numeric.binary.alloy",
+        "constant.numeric.decimal.alloy",
+        "constant.numeric.float.alloy",
+        "constant.numeric.hex.alloy",
+        "constant.numeric.integer.alloy"
+      ],
+      "settings": {
+        "foreground": "#A8502A"
+      }
+    },
+    {
+      "name": "Alloy · operador",
+      "scope": [
+        "keyword.operator.arithmetic.alloy",
+        "keyword.operator.arrow.alloy",
+        "keyword.operator.assignment.alloy",
+        "keyword.operator.comparison.alloy",
+        "keyword.operator.nullish.alloy",
+        "keyword.operator.spread.alloy"
+      ],
+      "settings": {
+        "foreground": "#4C5668"
+      }
+    },
+    {
+      "name": "Alloy · operador-palavra",
+      "scope": [
+        "keyword.operator.word.alloy"
+      ],
+      "settings": {
+        "foreground": "#1D5FC4"
+      }
+    },
+    {
+      "name": "Alloy · palavra",
+      "scope": [
+        "keyword.other.async.alloy",
+        "keyword.other.contract.alloy",
+        "keyword.other.data.alloy",
+        "keyword.other.meta.alloy",
+        "keyword.other.oop.alloy",
+        "keyword.other.tipo.alloy"
+      ],
+      "settings": {
+        "foreground": "#1D5FC4"
+      }
+    },
+    {
+      "name": "Alloy · pipeline",
+      "scope": [
+        "keyword.operator.pipeline.alloy"
+      ],
+      "settings": {
+        "foreground": "#1450B8",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "name": "Alloy · pontuacao",
+      "scope": [
+        "punctuation.section.embedded.alloy"
+      ],
+      "settings": {
+        "foreground": "#4C5668"
+      }
+    },
+    {
+      "name": "Alloy · primeiro-plano",
+      "scope": [
+        "meta.embedded.expression.alloy"
+      ],
+      "settings": {
+        "foreground": "#1B2330"
+      }
+    },
+    {
+      "name": "Alloy · propriedade",
+      "scope": [
+        "variable.other.property.alloy"
+      ],
+      "settings": {
+        "foreground": "#1B2330"
+      }
+    },
+    {
+      "name": "Alloy · texto",
+      "scope": [
+        "string.interpolated.alloy",
+        "string.quoted.double.alloy",
+        "string.quoted.single.alloy",
+        "string.quoted.triple.alloy"
+      ],
+      "settings": {
+        "foreground": "#3F6B2A"
+      }
+    },
+    {
+      "name": "Alloy · tipo",
+      "scope": [
+        "entity.name.type.alloy"
+      ],
+      "settings": {
+        "foreground": "#005A87"
+      }
+    },
+    {
+      "name": "Alloy · tipo-embutido",
+      "scope": [
+        "support.type.alloy"
+      ],
+      "settings": {
+        "foreground": "#005A87",
+        "fontStyle": "italic"
+      }
+    }
+  ]
+}

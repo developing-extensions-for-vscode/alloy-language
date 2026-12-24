@@ -1,8 +1,16 @@
 # Mudanças
 
-## 1.2.0 (22/12/2026)
+## 1.2.1 (24/12/2026)
 
-Em dia com o **DataForge 1.2.0**, e funcionando com a 1.0.0.
+Primeira versão publicada com o nome novo, em dia com o **Alloy 1.2.1**.
+
+## 1.2.0 (24/12/2026)
+
+A linguagem mudou de nome: esta é a antiga **DataForge Language**, agora
+**Alloy Language**. Os arquivos passam de `.df` para `.al`. Se você tinha
+a antiga, desinstale-a.
+
+Em dia com o **Alloy 1.2.0**, e funcionando com a 1.0.0.
 
 ### Novo
 
@@ -13,14 +21,14 @@ Em dia com o **DataForge 1.2.0**, e funcionando com a 1.0.0.
 - **Testes do projeto**: paralelo, só os que falharam, os mais lentos, cobertura e relatório para o CI.
 - Métricas de objetos, diagrama de classes, onde o programa roda, gramática com exemplos, fases do compilador, grafo de imports.
 - Menus de Telegram, versões da linguagem e publicação de pacotes; Vercel nos artefatos de DevOps.
-- Tarefas do VS Code, inclusive uma para cada `[scripts]` do `forge.toml`.
-- Autocompletar no `forge.toml` e nas regras de `// df: permitir`.
+- Tarefas do VS Code, inclusive uma para cada `[scripts]` do `alloy.toml`.
+- Autocompletar no `alloy.toml` e nas regras de `// al: permitir`.
 - Guia de primeiros passos na tela de boas-vindas.
 - 33 snippets novos (177 no total), todos conferidos pelo parser.
 
 ### Corrigido
 
-- O tipo de tarefa `dataforge` era declarado e nada o executava.
+- O tipo de tarefa `alloy` era declarado e nada o executava.
 - "Instalar" e "Acrescentar um pacote" mandavam o arquivo aberto como se fosse nome de pacote.
 - "Por que isto é assim?" chamava o comando que explica pacotes.
 - "Rodar os testes" rodava só o Crucible.
@@ -34,7 +42,7 @@ Em dia com o **DataForge 1.2.0**, e funcionando com a 1.0.0.
 
 A extensão tem numeração própria, como o pacote do PyPI: o Marketplace
 não aceita publicar o mesmo número duas vezes. A linguagem continua
-sendo a **DataForge 1.0.0**.
+sendo a **Alloy 1.0.0**.
 
 ## 1.1.0
 
@@ -58,15 +66,15 @@ Em dia com o que a linguagem ganhou desde a primeira publicação.
 
 Todos são conferidos pelo parser da linguagem a cada mudança do
 repositório (`tests/test_editor.py`), e os que rodam sozinhos foram
-executados com `dataforge run`.
+executados com `alloy run`.
 
 ### Gramática e servidor de linguagem
 
 A coloração é gerada de `tokens.py` e já reconhece as 81 palavras
 reservadas, as contextuais (Kiln, verbos do Quadro, OOP) e o sufixo
 decimal. Hover, autocompletar, diagnósticos e depurador vêm do
-`dataforge lsp` e do `dataforge dap` instalados: atualizar a linguagem
-(`dataforge atualizar`) atualiza o que eles sabem.
+`alloy lsp` e do `alloy dap` instalados: atualizar a linguagem
+(`alloy atualizar`) atualiza o que eles sabem.
 
 ### Contagens
 

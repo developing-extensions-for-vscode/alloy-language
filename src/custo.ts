@@ -11,7 +11,7 @@
  */
 
 import * as vscode from 'vscode';
-import { exigirExecutavel, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, raizDe, rodar } from './alloy';
 
 const ADOPT = /^\s*adopt\s+([A-Za-z_][\w.]*)/;
 
@@ -55,8 +55,8 @@ async function medir(raiz: string, arquivo: string) {
 }
 
 export async function anotar(editor: vscode.TextEditor | undefined) {
-  if (!editor || editor.document.languageId !== 'dataforge') return;
-  if (!vscode.workspace.getConfiguration('dataforge').get('custoDeImport', true)) {
+  if (!editor || editor.document.languageId !== 'alloy') return;
+  if (!vscode.workspace.getConfiguration('alloy').get('custoDeImport', true)) {
     editor.setDecorations(obterDecoracao(), []);
     return;
   }
@@ -85,7 +85,7 @@ export async function anotar(editor: vscode.TextEditor | undefined) {
       hoverMessage: new vscode.MarkdownString(
         `**${casou[1]}** traz ${dados.simbolos} símbolos para o processo.\n\n` +
           (dados.simbolos > 40
-            ? `Traga só o que usa:\n\n\`\`\`dataforge\nadopt ${casou[1]}.{ sqrt, floor }\n\`\`\``
+            ? `Traga só o que usa:\n\n\`\`\`alloy\nadopt ${casou[1]}.{ sqrt, floor }\n\`\`\``
             : 'Módulo pequeno — importar inteiro custa pouco.'),
       ),
     });

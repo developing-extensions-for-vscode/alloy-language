@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "DataForge",
-  "scopeName": "source.dataforge",
+  "name": "Alloy",
+  "scopeName": "source.alloy",
   "fileTypes": [
-    "df"
+    "al"
   ],
   "patterns": [
     {
@@ -53,36 +53,36 @@
     "comentarios": {
       "patterns": [
         {
-          "name": "comment.line.double-slash.dataforge",
+          "name": "comment.line.double-slash.alloy",
           "match": "//(?![\\d(\\s]*[\\d(])[^\\n]*"
         },
         {
-          "name": "comment.line.number-sign.dataforge",
+          "name": "comment.line.number-sign.alloy",
           "match": "#[^\\n]*"
         }
       ]
     },
     "interpolacao": {
-      "name": "string.interpolated.dataforge",
+      "name": "string.interpolated.alloy",
       "begin": "\\$\"",
       "end": "\"",
       "patterns": [
         {
-          "name": "constant.character.escape.dataforge",
+          "name": "constant.character.escape.alloy",
           "match": "\\\\."
         },
         {
-          "name": "meta.embedded.expression.dataforge",
+          "name": "meta.embedded.expression.alloy",
           "begin": "\\{",
           "end": "\\}",
           "beginCaptures": {
             "0": {
-              "name": "punctuation.section.embedded.dataforge"
+              "name": "punctuation.section.embedded.alloy"
             }
           },
           "endCaptures": {
             "0": {
-              "name": "punctuation.section.embedded.dataforge"
+              "name": "punctuation.section.embedded.alloy"
             }
           },
           "patterns": [
@@ -96,28 +96,28 @@
     "textos": {
       "patterns": [
         {
-          "name": "string.quoted.triple.dataforge",
+          "name": "string.quoted.triple.alloy",
           "begin": "\"\"\"",
           "end": "\"\"\""
         },
         {
-          "name": "string.quoted.double.dataforge",
+          "name": "string.quoted.double.alloy",
           "begin": "\"",
           "end": "\"",
           "patterns": [
             {
-              "name": "constant.character.escape.dataforge",
+              "name": "constant.character.escape.alloy",
               "match": "\\\\."
             }
           ]
         },
         {
-          "name": "string.quoted.single.dataforge",
+          "name": "string.quoted.single.alloy",
           "begin": "'",
           "end": "'",
           "patterns": [
             {
-              "name": "constant.character.escape.dataforge",
+              "name": "constant.character.escape.alloy",
               "match": "\\\\."
             }
           ]
@@ -127,23 +127,23 @@
     "numeros": {
       "patterns": [
         {
-          "name": "constant.numeric.hex.dataforge",
+          "name": "constant.numeric.hex.alloy",
           "match": "\\b0[xX][0-9a-fA-F_]+\\b"
         },
         {
-          "name": "constant.numeric.binary.dataforge",
+          "name": "constant.numeric.binary.alloy",
           "match": "\\b0[bB][01_]+\\b"
         },
         {
-          "name": "constant.numeric.decimal.dataforge",
+          "name": "constant.numeric.decimal.alloy",
           "match": "\\b\\d[\\d_]*(\\.\\d[\\d_]*)?[dD]\\b"
         },
         {
-          "name": "constant.numeric.float.dataforge",
+          "name": "constant.numeric.float.alloy",
           "match": "\\b\\d[\\d_]*\\.\\d[\\d_]*([eE][+-]?\\d+)?\\b"
         },
         {
-          "name": "constant.numeric.integer.dataforge",
+          "name": "constant.numeric.integer.alloy",
           "match": "\\b\\d[\\d_]*\\b"
         }
       ]
@@ -151,91 +151,91 @@
     "palavras": {
       "patterns": [
         {
-          "name": "keyword.control.conditional.dataforge",
+          "name": "keyword.control.conditional.alloy",
           "match": "\\b(otherwise|default|given|match|point|orif|when)\\b"
         },
         {
-          "name": "keyword.control.loop.dataforge",
+          "name": "keyword.control.loop.alloy",
           "match": "\\b(perform|persist|cycle|from|halt|skip|step|to)\\b"
         },
         {
-          "name": "keyword.control.flow.dataforge",
+          "name": "keyword.control.flow.alloy",
           "match": "\\b(propagate|trigger|defer|yield|emit|wait|out)\\b"
         },
         {
-          "name": "keyword.control.exception.dataforge",
+          "name": "keyword.control.exception.alloy",
           "match": "\\b(validate|monitor|recover|assert|ensure|handle|guard|retry)\\b"
         },
         {
-          "name": "keyword.control.import.dataforge",
+          "name": "keyword.control.import.alloy",
           "match": "\\b(adopt|relay|using|as)\\b"
         },
         {
-          "name": "storage.type.dataforge",
+          "name": "storage.type.alloy",
           "match": "\\b(blueprint|channel|action|lambda|record|stream|frame|trait|enum)\\b"
         },
         {
-          "name": "storage.modifier.dataforge",
+          "name": "storage.modifier.alloy",
           "match": "\\b(protected|abstract|operator|extends|private|shadow|static|steady|final|slots|with|get|set)\\b"
         },
         {
-          "name": "keyword.other.oop.dataforge",
+          "name": "keyword.other.oop.alloy",
           "match": "\\b(delete|spawn|root|self)\\b"
         },
         {
-          "name": "storage.modifier.oop.dataforge",
+          "name": "storage.modifier.oop.alloy",
           "match": "\\b(exclusive|internal|overload|override|readonly|sealed|lazy|meta)\\b"
         },
         {
-          "name": "keyword.other.contract.dataforge",
+          "name": "keyword.other.contract.alloy",
           "match": "\\b(invariant|contract|promises|augment|expects)\\b"
         },
         {
-          "name": "keyword.other.tipo.dataforge",
+          "name": "keyword.other.tipo.alloy",
           "match": "\\b(comptime|opaque|where|type)\\b"
         },
         {
-          "name": "keyword.other.async.dataforge",
+          "name": "keyword.other.async.alloy",
           "match": "\\b(parallel|observe|thread|async|await|pulse)\\b"
         },
         {
-          "name": "keyword.other.data.dataforge",
+          "name": "keyword.other.data.alloy",
           "match": "\\b(distill|inspect|predict|typeof|forge|morph|train|cast|sift)\\b"
         },
         {
-          "name": "keyword.other.meta.dataforge",
+          "name": "keyword.other.meta.alloy",
           "match": "\\b(mark)\\b"
         },
         {
-          "name": "keyword.other.kiln.dataforge",
+          "name": "keyword.other.kiln.alloy",
           "match": "\\b(middleware|redirect|respond|assets|ignite|render|server|after|mount|route|views)\\b"
         },
         {
-          "name": "keyword.operator.word.dataforge",
+          "name": "keyword.operator.word.alloy",
           "match": "\\b(smaller_eq|bigger_eq|smaller|bigger|isnt|and|not|in|is|or)\\b"
         },
         {
-          "name": "constant.language.dataforge",
+          "name": "constant.language.alloy",
           "match": "\\b(void|yes|no)\\b"
         }
       ]
     },
     "tipos": {
-      "name": "support.type.dataforge",
+      "name": "support.type.alloy",
       "match": "\\b(Boolean|Cluster|Integer|Action|Record|Server|Stream|String|Float|Frame|Vault|Void|Any)\\b"
     },
     "decoradores": {
-      "name": "entity.name.function.decorator.dataforge",
+      "name": "entity.name.function.decorator.alloy",
       "match": "\\bmark\\s+@[A-Za-z_]\\w*"
     },
     "rotas": {
       "match": "\\b(route)\\s+(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|ANY)\\b",
       "captures": {
         "1": {
-          "name": "keyword.other.kiln.dataforge"
+          "name": "keyword.other.kiln.alloy"
         },
         "2": {
-          "name": "constant.language.http.dataforge"
+          "name": "constant.language.http.alloy"
         }
       }
     },
@@ -245,10 +245,10 @@
           "match": "\\b(action|stream\\s+action)\\s+([A-Za-z_]\\w*)",
           "captures": {
             "1": {
-              "name": "storage.type.dataforge"
+              "name": "storage.type.alloy"
             },
             "2": {
-              "name": "entity.name.function.dataforge"
+              "name": "entity.name.function.alloy"
             }
           }
         },
@@ -256,10 +256,10 @@
           "match": "\\b(blueprint|record|enum|trait)\\s+([A-Za-z_]\\w*)",
           "captures": {
             "1": {
-              "name": "storage.type.dataforge"
+              "name": "storage.type.alloy"
             },
             "2": {
-              "name": "entity.name.type.dataforge"
+              "name": "entity.name.type.alloy"
             }
           }
         },
@@ -267,61 +267,61 @@
           "match": "\\b(server)\\s+([A-Za-z_]\\w*)",
           "captures": {
             "1": {
-              "name": "keyword.other.kiln.dataforge"
+              "name": "keyword.other.kiln.alloy"
             },
             "2": {
-              "name": "entity.name.type.dataforge"
+              "name": "entity.name.type.alloy"
             }
           }
         }
       ]
     },
     "globais": {
-      "name": "support.function.builtin.dataforge",
+      "name": "support.function.builtin.alloy",
       "match": "\\b(base64_decode|base64_encode|last_index_of|regex_extract|regex_findall|combinations|permutations|regex_search|removeprefix|removesuffix|assert_type|default_val|frequencies|get_methods|hash_sha256|invert_dict|is_callable|merge_dicts|regex_count|regex_match|regex_split|reverse_str|__expect__|accumulate|capitalize|class_name|complement|constantly|expandtabs|find_first|get_fields|get_parent|has_method|instanceof|interleave|is_boolean|is_integer|percentile|regex_test|repeat_val|rpartition|splitlines|startswith|count_str|deep_copy|enumerate|factorial|find_last|from_json|has_field|is_finite|is_number|is_string|isnumeric|pad_start|partition|regex_sub|substring|timestamp|coalesce|contains|endswith|flat_map|hash_md5|identity|includes|index_of|is_empty|is_float|linhagem|reversed|swapcase|template|validate|variance|zip_with|MAX_INT|MIN_INT|NEWLINE|char_at|cluster|compose|default|degrees|env_var|flatten|get_mro|is_dict|is_list|is_void|isalnum|isalpha|isascii|isdigit|islower|isspace|istitle|isupper|memoize|none_of|pad_end|partial|pipe_fn|product|radians|randint|replace|shuffle|to_json|append|center|choice|concat|decode|encode|exists|filter|format|freeze|insert|is_inf|is_nan|lstrip|median|random|reduce|remove|repeat|rotate|rstrip|sample|sorted|unique|values|EMPTY|atan2|chain|chunk|clamp|count|curry|every|first|float|floor|hypot|index|input|items|lines|ljust|log10|lower|range|rfind|rjust|round|sleep|slice|split|stdev|strip|title|unzip|upper|vault|words|zfill|acos|asin|atan|bool|cast|cbrt|ceil|char|comb|drop|e_um|find|hash|join|keys|last|lerp|log2|mean|mode|omit|once|perm|pick|repr|scan|sign|some|sqrt|take|thaw|time|trim|type|uuid|INF|NAN|TAB|TAU|abs|cos|exp|gcd|int|lcm|len|log|map|max|min|ord|pop|pow|set|sin|str|sum|tan|tap|zip|PI|id|E)\\b(?=\\s*\\()"
     },
     "modulos": {
-      "name": "support.class.module.dataforge",
+      "name": "support.class.module.alloy",
       "match": "\\b(Arcane|Vulnerabilidades|Vulnerabilities|Serialization|Certificados|Certificates|Transacional|Collections|Deprecation|Ecossistema|Integridade|Privacidade|Algorithms|Algoritmos|Assinatura|Cabecalhos|Capacidade|Compilador|Concurrent|Functional|Principios|Analytics|Detection|Estrutura|Gramatica|Integrity|Qualidade|Resultado|Seguranca|Signature|Consulta|Corrente|Crucible|Database|Deteccao|Endereco|Evolucao|Observar|Paralelo|Passkeys|Percurso|Pipeline|Politica|Reactive|Security|Telegram|WebAuthn|Archive|Arduino|Bigorna|Binario|Decimal|Desktop|Dominio|Eventos|Grammar|Headers|Injecao|Interop|Logging|Memoria|Network|Objetos|Observe|Padroes|Parquet|Privacy|Process|Quality|Reativo|Reflexo|Vitrine|Bridge|Chaves|Cortex|Crypto|Domain|GitHub|Inicio|Janela|Nativo|OpenID|Painel|Perfil|Policy|Quadro|Reator|Result|Server|Sinais|Stream|Struct|Async|Banco|Bench|Brasa|Bytes|Color|Email|Exato|Excel|Fluxo|Forge|Lavra|Macro|Malha|Ponte|Posse|Regex|Serde|Tipos|Zynio|Alvo|Data|Html|Http|Iter|Keys|Kiln|Laco|Lago|Lake|Math|Mesh|Meta|OIDC|Rede|Test|Text|Time|Xlsx|API|Abi|Bot|Cli|Cor|DDD|Dsl|Est|IoT|Log|Net|Stm|Url|Web|Zip|DB|DI|IO|JS|OS|C)\\b(?=\\s*\\.)"
     },
     "chamadas": {
-      "name": "entity.name.function.call.dataforge",
+      "name": "entity.name.function.call.alloy",
       "match": "\\b([A-Za-z_]\\w*)\\b(?=\\s*\\()"
     },
     "operadores": {
       "patterns": [
         {
-          "name": "keyword.operator.assignment.dataforge",
+          "name": "keyword.operator.assignment.alloy",
           "match": ":=|\\+=|-=|\\*=|/=|%="
         },
         {
-          "name": "keyword.operator.pipeline.dataforge",
+          "name": "keyword.operator.pipeline.alloy",
           "match": ">>"
         },
         {
-          "name": "keyword.operator.arrow.dataforge",
+          "name": "keyword.operator.arrow.alloy",
           "match": "->|=>"
         },
         {
-          "name": "keyword.operator.nullish.dataforge",
+          "name": "keyword.operator.nullish.alloy",
           "match": "\\?\\?|\\?\\."
         },
         {
-          "name": "keyword.operator.spread.dataforge",
+          "name": "keyword.operator.spread.alloy",
           "match": "\\.\\.\\."
         },
         {
-          "name": "keyword.operator.arithmetic.dataforge",
+          "name": "keyword.operator.arithmetic.alloy",
           "match": "~/|\\*\\*|[+\\-*/%]"
         },
         {
-          "name": "keyword.operator.comparison.dataforge",
+          "name": "keyword.operator.comparison.alloy",
           "match": "==|!=|<=|>=|<|>"
         }
       ]
     },
     "propriedades": {
-      "name": "variable.other.property.dataforge",
+      "name": "variable.other.property.alloy",
       "match": "(?<=\\.)\\s*([A-Za-z_]\\w*)"
     }
   }

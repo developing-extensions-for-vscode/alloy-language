@@ -1,7 +1,7 @@
 /**
  * Big-O acima de cada ação, no editor.
  *
- * Chama `dataforge big-o --json` e desenha o resultado como CodeLens —
+ * Chama `alloy big-o --json` e desenha o resultado como CodeLens —
  * a linha cinza acima da declaração. Ver `O(n²)` ali, enquanto se
  * escreve, é o que transforma complexidade de assunto de entrevista em
  * ferramenta de trabalho.
@@ -15,7 +15,7 @@
  */
 
 import * as vscode from 'vscode';
-import { json } from './dataforge';
+import { json } from './alloy';
 
 interface OrdemJson {
   notacao: string;
@@ -55,7 +55,7 @@ export class LenteDeComplexidade implements vscode.CodeLensProvider {
   async provideCodeLenses(
     documento: vscode.TextDocument,
   ): Promise<vscode.CodeLens[]> {
-    const config = vscode.workspace.getConfiguration('dataforge');
+    const config = vscode.workspace.getConfiguration('alloy');
     if (!config.get('complexidade.mostrar', true)) return [];
     if (documento.isDirty) return this.doCache(documento);
 
@@ -80,7 +80,7 @@ export class LenteDeComplexidade implements vscode.CodeLensProvider {
     acoes: AcaoJson[],
   ): vscode.CodeLens[] {
     const limite = vscode.workspace
-      .getConfiguration('dataforge')
+      .getConfiguration('alloy')
       .get<string>('complexidade.avisarAcimaDe', 'O(n log n)');
     const pesoLimite = peso(limite);
 
@@ -104,7 +104,7 @@ export class LenteDeComplexidade implements vscode.CodeLensProvider {
             ...(a.avisos.length ? [''] : []),
             ...a.avisos.map((w) => `⚠ ${w.texto}\n   ${w.sugestao}`),
           ].join('\n'),
-          command: 'dataforge.explicarComplexidade',
+          command: 'alloy.explicarComplexidade',
           arguments: [a],
         });
       });
@@ -165,7 +165,7 @@ export async function explicar(acao: AcaoJson) {
     '| O(n²) | 100 | 1.000.000 | 10¹² |',
     '| O(2ⁿ) | 1.024 | 10³⁰¹ | — |',
     '',
-    '[A referência completa de Big-O](https://dataforge.estevamsouza.com.br/docs/big-o)',
+    '[A referência completa de Big-O](https://alloy.estevamsouza.com.br/docs/big-o)',
   );
 
   const doc = await vscode.workspace.openTextDocument({

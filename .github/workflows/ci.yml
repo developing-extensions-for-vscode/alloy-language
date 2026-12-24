@@ -36,7 +36,7 @@ jobs:
         id: pacote
         run: |
           versao=$(node -p "require('./package.json').version")
-          npx --yes @vscode/vsce@3 package --out "dataforge-language-$versao.vsix"
+          npx --yes @vscode/vsce@3 package --out "alloy-language-$versao.vsix"
           echo "versao=$versao" >> "$GITHUB_OUTPUT"
       # passa o pacote para o próximo passo pelo cache, que não gasta a cota de arquivos da conta
       - uses: actions/cache/save@v6
@@ -82,7 +82,7 @@ jobs:
           node "$RUNNER_TEMP/encaixe.mjs" enviar ./*.vsix
           mkdir "$RUNNER_TEMP/pacote" && mv ./*.vsix "$RUNNER_TEMP/pacote/"
           node "$RUNNER_TEMP/encaixe.mjs" fonte .
-          node "$RUNNER_TEMP/encaixe.mjs" publicar "EstevamSouza.dataforge-language" --versao "$VERSAO"
+          node "$RUNNER_TEMP/encaixe.mjs" publicar "EstevamSouza.alloy-language" --versao "$VERSAO"
       - name: Criar a release
         if: needs.conferir.result == 'success' && startsWith(github.ref, 'refs/tags/v')
         env:

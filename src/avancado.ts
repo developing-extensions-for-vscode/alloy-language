@@ -13,7 +13,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 
 import { documentoAtual, mostrar, salvarSePreciso } from './comandos';
-import { exigirExecutavel, json, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, json, raizDe, rodar } from './alloy';
 import { executar, exigirRaiz } from './tarefas';
 
 interface Opcao extends vscode.QuickPickItem { fazer: () => unknown }
@@ -94,10 +94,10 @@ export async function mudancaQuebra(): Promise<void> {
   const pasta = path.dirname(doc.fileName);
   const antes = await git(['show', `HEAD:./${path.basename(doc.fileName)}`], pasta);
   if (antes === null) {
-    vscode.window.showWarningMessage('DataForge: este arquivo ainda não está em nenhum commit.');
+    vscode.window.showWarningMessage('Alloy: este arquivo ainda não está em nenhum commit.');
     return;
   }
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dataforge-'));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'alloy-'));
   try {
     const velho = path.join(tmp, path.basename(doc.fileName));
     fs.writeFileSync(velho, antes);
@@ -127,7 +127,7 @@ export async function consultarGramatica(): Promise<void> {
     const { saida } = await rodar(exe, ['gramatica', '--json']);
     regras = JSON.parse(saida.slice(saida.indexOf('['), saida.lastIndexOf(']') + 1));
   } catch {
-    vscode.window.showWarningMessage('DataForge: a gramática não respondeu nesta versão.');
+    vscode.window.showWarningMessage('Alloy: a gramática não respondeu nesta versão.');
     return;
   }
   const e = await vscode.window.showQuickPick(
@@ -136,7 +136,7 @@ export async function consultarGramatica(): Promise<void> {
   if (!e) return;
   const doc = await vscode.workspace.openTextDocument({
     language: 'markdown',
-    content: `# ${e.r.nome}\n\n${e.r.nota}\n\n\`\`\`dataforge\n${e.r.exemplo}\n\`\`\`\n\n\`\`\`ebnf\n${e.r.ebnf}\n\`\`\`\n`,
+    content: `# ${e.r.nome}\n\n${e.r.nota}\n\n\`\`\`alloy\n${e.r.exemplo}\n\`\`\`\n\n\`\`\`ebnf\n${e.r.ebnf}\n\`\`\`\n`,
   });
   await vscode.window.showTextDocument(doc, { viewColumn: vscode.ViewColumn.Beside, preview: true });
 }
@@ -149,7 +149,7 @@ export async function rodarSelecao(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
   if (!doc || !editor) return;
   if (editor.selection.isEmpty) {
-    vscode.window.showInformationMessage('DataForge: selecione o trecho que quer rodar.');
+    vscode.window.showInformationMessage('Alloy: selecione o trecho que quer rodar.');
     return;
   }
   const exe = await exigirExecutavel();
@@ -164,11 +164,11 @@ export async function rodarSelecao(): Promise<void> {
   const adopts = doc.getText().split(/\r?\n/).filter((l) => /^(adopt|bridge)\b/.test(l) && !trecho.includes(l));
 
   // Na mesma pasta, para que 'adopt vizinho' continue achando o vizinho.
-  const tmp = path.join(path.dirname(doc.fileName), `.df-trecho-${process.pid}-${Date.now()}.df`);
+  const tmp = path.join(path.dirname(doc.fileName), `.al-trecho-${process.pid}-${Date.now()}.al`);
   try {
     fs.writeFileSync(tmp, `${adopts.join('\n')}\n${trecho}\n`);
     await mostrar(['run', tmp, '--no-color'], 'trecho', 'plaintext', path.dirname(doc.fileName),
-      (t) => t.split(tmp).join('trecho.df').split(path.basename(tmp)).join('trecho.df'));
+      (t) => t.split(tmp).join('trecho.al').split(path.basename(tmp)).join('trecho.al'));
   } finally {
     fs.rmSync(tmp, { force: true });
   }
@@ -180,7 +180,7 @@ export async function testarProjeto(): Promise<void> {
   const opcao = (label: string, description: string, args: string[]): Opcao => ({
     label, description, fazer: () => executar('testes', ['test', ...args], raiz) });
   await escolher('Testes do projeto', [
-    opcao('Todos', 'dataforge test', []),
+    opcao('Todos', 'alloy test', []),
     opcao('Em paralelo', 'usa os núcleos da máquina', ['--paralelo']),
     opcao('Só os que falharam', 'da última vez', ['--falhas']),
     opcao('Os mais lentos', 'os 10 que mais demoram', ['--lentos=10']),
@@ -222,7 +222,7 @@ export async function versoes(): Promise<void> {
   const raiz = exigirRaiz();
   if (!raiz) return;
   const v = await json<{ rodando: string; exigido: string }>(['versions', '--json'], raiz);
-  await escolher(v ? `DataForge ${v.rodando}${v.exigido ? `, o projeto pede ${v.exigido}` : ''}` : 'Versões', [
+  await escolher(v ? `Alloy ${v.rodando}${v.exigido ? `, o projeto pede ${v.exigido}` : ''}` : 'Versões', [
     { label: 'Ver as instaladas', fazer: () => mostrar(['versions', '--no-color'], 'versões', 'plaintext', raiz) },
     { label: 'Atualizar a linguagem', description: 'do jeito que ela foi instalada',
       fazer: () => executar('atualizar', ['atualizar'], raiz) },
@@ -230,7 +230,7 @@ export async function versoes(): Promise<void> {
       const n = await perguntar('Qual versão? Vazio pega a mais nova', '1.2.0', /^$|^\d+\.\d+(\.\d+)?$/, 'algo como 1.2.0');
       if (n !== undefined) await executar('upgrade', n ? ['upgrade', n] : ['upgrade'], raiz);
     } },
-    { label: 'Fixar neste projeto…', description: 'grava no forge.toml', fazer: async () => {
+    { label: 'Fixar neste projeto…', description: 'grava no alloy.toml', fazer: async () => {
       const n = await perguntar('Versão que este projeto exige', '1.2.0', VERSAO, 'algo como 1.2.0');
       if (n) await executar('use', ['use', n], raiz);
     } },
@@ -288,13 +288,13 @@ export async function novidades(): Promise<void> {
   const c = (label: string, description: string, comando: string): Opcao => ({
     label, description, fazer: () => vscode.commands.executeCommand(comando) });
   await escolher('Novidades da 1.2.0', [
-    c('Adotar um módulo…', 'procure pelo que ele faz', 'dataforge.adotarModulo'),
-    c('Rodar a seleção', 'só o trecho, com os adopt do arquivo', 'dataforge.rodarSelecao'),
-    c('Segurança do projeto', 'segredos e padrões arriscados', 'dataforge.segurancaProjeto'),
-    c('Esta mudança quebra quem usa?', 'compara com o último commit', 'dataforge.mudancaQuebra'),
-    c('Testes do projeto…', 'paralelo, falhas, lentos, cobertura', 'dataforge.testarProjeto'),
-    c('Métricas de objetos', 'cheiros de SOLID', 'dataforge.oop'),
-    c('Bot de Telegram…', 'criar, simular, rodar', 'dataforge.telegram'),
-    c('Como se escreve?', 'a gramática, com exemplos', 'dataforge.gramatica'),
+    c('Adotar um módulo…', 'procure pelo que ele faz', 'alloy.adotarModulo'),
+    c('Rodar a seleção', 'só o trecho, com os adopt do arquivo', 'alloy.rodarSelecao'),
+    c('Segurança do projeto', 'segredos e padrões arriscados', 'alloy.segurancaProjeto'),
+    c('Esta mudança quebra quem usa?', 'compara com o último commit', 'alloy.mudancaQuebra'),
+    c('Testes do projeto…', 'paralelo, falhas, lentos, cobertura', 'alloy.testarProjeto'),
+    c('Métricas de objetos', 'cheiros de SOLID', 'alloy.oop'),
+    c('Bot de Telegram…', 'criar, simular, rodar', 'alloy.telegram'),
+    c('Como se escreve?', 'a gramática, com exemplos', 'alloy.gramatica'),
   ]);
 }

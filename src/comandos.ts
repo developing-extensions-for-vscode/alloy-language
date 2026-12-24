@@ -12,7 +12,7 @@
 
 import * as vscode from 'vscode';
 
-import { exigirExecutavel, raizDe, rodar } from './dataforge';
+import { exigirExecutavel, raizDe, rodar } from './alloy';
 import { rodarNoTerminal } from './executar';
 import { executar, exigirRaiz } from './tarefas';
 
@@ -28,16 +28,16 @@ export async function mostrar(
   if (!binario) return;
 
   await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Window, title: `DataForge: ${titulo}` },
+    { location: vscode.ProgressLocation.Window, title: `Alloy: ${titulo}` },
     async () => {
       const r = await rodar(binario, args, 30000, cwd);
       const texto = ajustar((r.saida || r.erro || '(sem saída)')
         .replace(/\x1b\[[0-9;]*m/g, '').trimEnd());
       // Quem tem a linguagem mais antiga que a extensão não pode receber
       // um "não é um comando" como se fosse o resultado.
-      if (/n[aã]o [eé] um comando do DataForge/i.test(texto)) {
+      if (/n[aã]o [eé] um comando do Alloy/i.test(texto)) {
         const atualizar = await vscode.window.showWarningMessage(
-          `O DataForge instalado ainda não tem '${args[0]}'.`, 'Atualizar');
+          `O Alloy instalado ainda não tem '${args[0]}'.`, 'Atualizar');
         if (atualizar) await executar('atualizar', ['atualizar']);
         return;
       }
@@ -57,8 +57,8 @@ export async function mostrar(
 
 export function documentoAtual(): vscode.TextDocument | undefined {
   const doc = vscode.window.activeTextEditor?.document;
-  if (!doc || doc.languageId !== 'dataforge') {
-    vscode.window.showWarningMessage('DataForge: abra um arquivo .df primeiro.');
+  if (!doc || doc.languageId !== 'alloy') {
+    vscode.window.showWarningMessage('Alloy: abra um arquivo .al primeiro.');
     return undefined;
   }
   return doc;
@@ -102,7 +102,7 @@ export async function perfilar(): Promise<void> {
 
 export async function porQue(): Promise<void> {
   const escolha = await vscode.window.showInputBox({
-    prompt: 'Por que isto é assim, no DataForge?',
+    prompt: 'Por que isto é assim, no Alloy?',
     placeHolder: 'yield, ~/, monitor, given…',
   });
   if (!escolha) return;
@@ -127,7 +127,7 @@ export async function corrigir(): Promise<void> {
   if (!binario) return;
   const r = await rodar(binario, ['fix', doc.fileName], 30000, raizDe(doc));
   vscode.window.showInformationMessage(
-    `DataForge: ${(r.saida || 'nada a corrigir').split('\n')[0]}`);
+    `Alloy: ${(r.saida || 'nada a corrigir').split('\n')[0]}`);
 }
 
 export async function gerarDoc(): Promise<void> {
@@ -149,7 +149,7 @@ export async function crucible(): Promise<void> {
  * A depuração do painel — o mesmo que F5.
  *
  * Existe como comando para ser achável na paleta e na árvore de
- * ferramentas: quem não sabe que F5 funciona num `.df` não descobre por
+ * ferramentas: quem não sabe que F5 funciona num `.al` não descobre por
  * tentativa.
  */
 export async function depurarNoEditor(): Promise<void> {
@@ -159,7 +159,7 @@ export async function depurarNoEditor(): Promise<void> {
 
   const pasta = vscode.workspace.getWorkspaceFolder(doc.uri);
   await vscode.debug.startDebugging(pasta, {
-    type: 'dataforge',
+    type: 'alloy',
     request: 'launch',
     name: 'Depurar este arquivo',
     program: doc.fileName,
@@ -195,7 +195,7 @@ export async function depurar(): Promise<void> {
 // ── pacotes ────────────────────────────────────────────────
 
 export async function instalarPacotes(): Promise<void> {
-  // Na raiz e sem arquivo: 'install src/main.df' pediria um pacote com esse nome.
+  // Na raiz e sem arquivo: 'install src/main.al' pediria um pacote com esse nome.
   const raiz = exigirRaiz();
   if (raiz) await executar('install', ['install'], raiz);
 }
@@ -257,7 +257,7 @@ export async function avaliar(): Promise<void> {
   const editor = vscode.window.activeTextEditor;
   const selecao = editor?.document.getText(editor.selection).trim();
   const expressao = selecao || await vscode.window.showInputBox({
-    prompt: 'Avaliar uma expressão DataForge',
+    prompt: 'Avaliar uma expressão Alloy',
     placeHolder: '2 + 2  ·  [1,2,3] >> morph n: n * 2',
   });
   if (!expressao) return;
@@ -337,7 +337,7 @@ export async function vitrineDoctor(): Promise<void> {
 
 // ── DevOps ─────────────────────────────────────────────────
 
-/** O que 'dataforge devops' sabe gerar, e o que cada um resolve. */
+/** O que 'alloy devops' sabe gerar, e o que cada um resolve. */
 const ARTEFATOS: { rotulo: string; sub: string; detalhe: string }[] = [
   { rotulo: 'Tudo o que faz sentido', sub: 'init',
     detalhe: 'Docker, CI, e k8s se for servidor' },
@@ -390,7 +390,7 @@ export async function devops(): Promise<void> {
 
   if (linhas.length === 0) {
     vscode.window.showInformationMessage(
-      'DataForge: nada a gerar aqui.');
+      'Alloy: nada a gerar aqui.');
     return;
   }
 
@@ -419,6 +419,6 @@ function raizDoProjeto(): string | undefined {
   const pasta = vscode.workspace.workspaceFolders?.[0];
   if (pasta) return pasta.uri.fsPath;
   vscode.window.showWarningMessage(
-    'DataForge: abra a pasta do projeto primeiro.');
+    'Alloy: abra a pasta do projeto primeiro.');
   return undefined;
 }

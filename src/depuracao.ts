@@ -1,7 +1,7 @@
 /**
  * A depuração no painel do editor.
  *
- * O adaptador mora no DataForge — `dataforge dap` fala o protocolo por
+ * O adaptador mora no Alloy — `alloy dap` fala o protocolo por
  * stdio. Aqui não há lógica de depuração nenhuma: só se diz ao VS Code
  * qual processo iniciar e qual configuração usar quando a pessoa aperta
  * F5 sem ter escrito `launch.json`.
@@ -14,15 +14,15 @@
 
 import * as vscode from 'vscode';
 
-import { executavel } from './dataforge';
+import { executavel } from './alloy';
 
 /** O tipo que aparece no `launch.json`. */
-export const TIPO = 'dataforge';
+export const TIPO = 'alloy';
 
 /**
  * F5 sem `launch.json`.
  *
- * Sem isto, apertar F5 num `.df` abre o menu "selecione um
+ * Sem isto, apertar F5 num `.al` abre o menu "selecione um
  * depurador" — que é onde a maioria das pessoas desiste.
  */
 class Padroes implements vscode.DebugConfigurationProvider {
@@ -32,7 +32,7 @@ class Padroes implements vscode.DebugConfigurationProvider {
   ): vscode.ProviderResult<vscode.DebugConfiguration> {
     if (!config.type && !config.request && !config.name) {
       const editor = vscode.window.activeTextEditor;
-      if (editor?.document.languageId !== 'dataforge') {
+      if (editor?.document.languageId !== 'alloy') {
         return undefined;
       }
       config.type = TIPO;
@@ -44,13 +44,13 @@ class Padroes implements vscode.DebugConfigurationProvider {
 
     if (!config.program) {
       void vscode.window.showErrorMessage(
-        'Não sei qual arquivo depurar — abra um .df ou ponha "program" no launch.json.',
+        'Não sei qual arquivo depurar — abra um .al ou ponha "program" no launch.json.',
       );
       return undefined;
     }
     if (!config.cwd) {
       // A pasta do projeto, e não a do arquivo: é ela que tem o
-      // `forge.toml`, e um `adopt ./vizinho` se resolve a partir dela.
+      // `alloy.toml`, e um `adopt ./vizinho` se resolve a partir dela.
       config.cwd = '${workspaceFolder}';
     }
     return config;
@@ -58,9 +58,9 @@ class Padroes implements vscode.DebugConfigurationProvider {
 }
 
 /**
- * Onde está o `dataforge`.
+ * Onde está o `alloy`.
  *
- * O executável é procurado uma vez e lembrado (`dataforge.ts`): há três
+ * O executável é procurado uma vez e lembrado (`alloy.ts`): há três
  * lugares onde ele pode estar instalado, e uma cópia antiga produz erros
  * que não existem no projeto.
  */
@@ -71,8 +71,8 @@ class Fabrica implements vscode.DebugAdapterDescriptorFactory {
     const exe = await executavel();
     if (!exe) {
       void vscode.window.showErrorMessage(
-        'Não encontrei o `dataforge`. Instale-o, ou aponte o caminho em ' +
-          'Configurações → dataforge.caminho.',
+        'Não encontrei o `alloy`. Instale-o, ou aponte o caminho em ' +
+          'Configurações → alloy.caminho.',
       );
       return undefined;
     }

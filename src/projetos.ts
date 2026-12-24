@@ -1,7 +1,7 @@
 /**
  * Criar projetos pelo editor.
  *
- * Os modelos vêm de `dataforge new --listar`, não de uma lista
+ * Os modelos vêm de `alloy new --listar`, não de uma lista
  * escrita aqui. Duplicar a lista garantiria que ela envelhecesse: um
  * modelo novo na CLI não apareceria no editor, e ninguém notaria até
  * alguém procurar por ele.
@@ -10,7 +10,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { exigirExecutavel, rodar } from './dataforge';
+import { exigirExecutavel, rodar } from './alloy';
 
 interface Modelo {
   nome: string;
@@ -62,7 +62,7 @@ export async function criarProjeto() {
 
   const nome = await vscode.window.showInputBox({
     title: 'Nome do projeto',
-    prompt: 'vira o nome da pasta e o do forge.toml',
+    prompt: 'vira o nome da pasta e o do alloy.toml',
     validateInput: (v) =>
       /^[a-z][a-z0-9_-]*$/.test(v)
         ? null
@@ -124,8 +124,8 @@ export async function criarProjeto() {
       'Ver a saída completa',
     );
     if (escolhido) {
-      const canal = vscode.window.createOutputChannel('DataForge');
-      canal.appendLine(`$ dataforge ${argumentos.join(' ')}`);
+      const canal = vscode.window.createOutputChannel('Alloy');
+      canal.appendLine(`$ alloy ${argumentos.join(' ')}`);
       canal.appendLine(`  (em ${destino})`);
       canal.appendLine('');
       canal.appendLine(resultado.saida || '(sem saída)');

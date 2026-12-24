@@ -1,5 +1,5 @@
 /**
- * DataForge no VS Code.
+ * Alloy no VS Code.
  *
  * A extensão não reimplementa nada da linguagem: ela chama a CLI e
  * desenha o resultado. Isso é o que garante que o sublinhado no editor,
@@ -17,7 +17,7 @@ import { ArvoreDeFerramentas } from './ferramentas';
 import { LenteDeComplexidade, acoesDe, explicar } from './complexidade';
 import { abrirCurvas, medirComplexidade } from './bigo';
 import { criarProjeto } from './projetos';
-import { esquecerExecutavel, exigirExecutavel, raizDe, rodar } from './dataforge';
+import { esquecerExecutavel, exigirExecutavel, raizDe, rodar } from './alloy';
 import { Verificador } from './diagnosticos';
 import * as depuracao from './depuracao';
 import { iniciarServidor, reiniciarServidor, servidorAtivo } from './servidor';
@@ -46,10 +46,10 @@ import * as tarefas from './tarefas';
 let barra: Barra;
 
 export function activate(contexto: vscode.ExtensionContext) {
-  const saida = vscode.window.createOutputChannel('DataForge');
+  const saida = vscode.window.createOutputChannel('Alloy');
   contexto.subscriptions.push(saida);
 
-  // A depuração no painel do editor. O adaptador é `dataforge dap`:
+  // A depuração no painel do editor. O adaptador é `alloy dap`:
   // aqui não há lógica de depuração nenhuma.
   depuracao.registrar(contexto);
 
@@ -82,7 +82,7 @@ export function activate(contexto: vscode.ExtensionContext) {
 
   // ── os testes no painel do editor ──
   //
-  // O `dataforge test` já era bom; o que faltava era ele aparecer onde
+  // O `alloy test` já era bom; o que faltava era ele aparecer onde
   // se olha, com o triângulo ao lado de cada `trial`.
   testes.registrar(contexto, (passaram, total) =>
     barra.contarTestes(passaram, total));
@@ -93,100 +93,100 @@ export function activate(contexto: vscode.ExtensionContext) {
 
   // ── comandos ──
   const comandos: [string, (...a: any[]) => any][] = [
-    ['dataforge.reiniciarServidor', () => reiniciarServidor(contexto, saida)],
+    ['alloy.reiniciarServidor', () => reiniciarServidor(contexto, saida)],
 
     // Os que faltavam entre a CLI e o editor. Descobrir um comando de
     // CLI exige ler '--help', e ler '--help' exige já suspeitar que ele
     // existe — a paleta é onde se descobre.
-    ['dataforge.verTokens', cmd.verTokens],
-    ['dataforge.verAst', cmd.verAst],
-    ['dataforge.verEstatisticas', cmd.verEstatisticas],
-    ['dataforge.perfilar', cmd.perfilar],
-    ['dataforge.porQue', cmd.porQue],
-    ['dataforge.lint', cmd.lint],
-    ['dataforge.corrigir', cmd.corrigir],
-    ['dataforge.gerarDoc', cmd.gerarDoc],
-    ['dataforge.crucible', cmd.crucible],
-    ['dataforge.depurarNoEditor', cmd.depurarNoEditor],
-    ['dataforge.depurar', cmd.depurar],
-    ['dataforge.avaliar', cmd.avaliar],
-    ['dataforge.medirDesempenho', cmd.medirDesempenho],
-    ['dataforge.observarArquivo', cmd.observarArquivo],
-    ['dataforge.instalarPacotes', cmd.instalarPacotes],
-    ['dataforge.acrescentarPacote', cmd.acrescentarPacote],
-    ['dataforge.procurarPacote', cmd.procurarPacote],
-    ['dataforge.listarPacotes', cmd.listarPacotes],
-    ['dataforge.pacotesDesatualizados', cmd.pacotesDesatualizados],
-    ['dataforge.arvoreDeDependencias', cmd.arvoreDeDependencias],
-    ['dataforge.infoDoProjeto', cmd.infoDoProjeto],
-    ['dataforge.limpar', cmd.limpar],
-    ['dataforge.listarErros', cmd.listarErros],
-    ['dataforge.rodar', () => comEditor((d) => rodarNoTerminal(d))],
-    ['dataforge.rodarComTempo', () => comEditor((d) => rodarEMostrarTempo(d))],
-    ['dataforge.rodarDepurando', () => comEditor((d) => rodarNoTerminal(d, ['--debug']))],
-    ['dataforge.medirRepetido', () => comEditor((d) => medirRepetido(d))],
-    ['dataforge.verificar', () => comEditor((d) => verificador.verificar(d))],
-    ['dataforge.formatar', () => comEditor(formatar)],
-    ['dataforge.testar', () => comEditor((d) => rodarNoTerminal(d, ['test']))],
-    ['dataforge.complexidade', () => comEditor(mostrarComplexidade)],
-    ['dataforge.explicarComplexidade', (a) => explicar(a)],
-    ['dataforge.escalaBigO', mostrarEscala],
-    ['dataforge.custo', () => anotar(vscode.window.activeTextEditor)],
-    ['dataforge.novoProjeto', criarProjeto],
-    ['dataforge.repl', abrirRepl],
-    ['dataforge.explicarErro', explicarErro],
-    ['dataforge.conexoes.adicionar', () => conexoes.adicionar()],
-    ['dataforge.conexoes.atualizar', () => conexoes.atualizar()],
-    ['dataforge.conexoes.remover', (i: Item) => conexoes.remover(i)],
-    ['dataforge.conexoes.testar', (i: Item) => i.conexao && conexoes.testar(i.conexao)],
-    ['dataforge.conexoes.inserir', (i: Item) => conexoes.inserirCodigo(i)],
-    ['dataforge.cobertura', cmd.cobertura],
-    ['dataforge.coberturaMinima', cmd.coberturaMinima],
-    ['dataforge.vitrineDev', cmd.vitrineDev],
-    ['dataforge.vitrineDoctor', cmd.vitrineDoctor],
-    ['dataforge.devops', cmd.devops],
-    ['dataforge.devopsDoctor', cmd.devopsDoctor],
-    ['dataforge.bigoMedido', medirComplexidade],
-    ['dataforge.bigoCurvas', abrirCurvas],
-    ['dataforge.menu', abrirMenu],
-    ['dataforge.documentacao', () =>
+    ['alloy.verTokens', cmd.verTokens],
+    ['alloy.verAst', cmd.verAst],
+    ['alloy.verEstatisticas', cmd.verEstatisticas],
+    ['alloy.perfilar', cmd.perfilar],
+    ['alloy.porQue', cmd.porQue],
+    ['alloy.lint', cmd.lint],
+    ['alloy.corrigir', cmd.corrigir],
+    ['alloy.gerarDoc', cmd.gerarDoc],
+    ['alloy.crucible', cmd.crucible],
+    ['alloy.depurarNoEditor', cmd.depurarNoEditor],
+    ['alloy.depurar', cmd.depurar],
+    ['alloy.avaliar', cmd.avaliar],
+    ['alloy.medirDesempenho', cmd.medirDesempenho],
+    ['alloy.observarArquivo', cmd.observarArquivo],
+    ['alloy.instalarPacotes', cmd.instalarPacotes],
+    ['alloy.acrescentarPacote', cmd.acrescentarPacote],
+    ['alloy.procurarPacote', cmd.procurarPacote],
+    ['alloy.listarPacotes', cmd.listarPacotes],
+    ['alloy.pacotesDesatualizados', cmd.pacotesDesatualizados],
+    ['alloy.arvoreDeDependencias', cmd.arvoreDeDependencias],
+    ['alloy.infoDoProjeto', cmd.infoDoProjeto],
+    ['alloy.limpar', cmd.limpar],
+    ['alloy.listarErros', cmd.listarErros],
+    ['alloy.rodar', () => comEditor((d) => rodarNoTerminal(d))],
+    ['alloy.rodarComTempo', () => comEditor((d) => rodarEMostrarTempo(d))],
+    ['alloy.rodarDepurando', () => comEditor((d) => rodarNoTerminal(d, ['--debug']))],
+    ['alloy.medirRepetido', () => comEditor((d) => medirRepetido(d))],
+    ['alloy.verificar', () => comEditor((d) => verificador.verificar(d))],
+    ['alloy.formatar', () => comEditor(formatar)],
+    ['alloy.testar', () => comEditor((d) => rodarNoTerminal(d, ['test']))],
+    ['alloy.complexidade', () => comEditor(mostrarComplexidade)],
+    ['alloy.explicarComplexidade', (a) => explicar(a)],
+    ['alloy.escalaBigO', mostrarEscala],
+    ['alloy.custo', () => anotar(vscode.window.activeTextEditor)],
+    ['alloy.novoProjeto', criarProjeto],
+    ['alloy.repl', abrirRepl],
+    ['alloy.explicarErro', explicarErro],
+    ['alloy.conexoes.adicionar', () => conexoes.adicionar()],
+    ['alloy.conexoes.atualizar', () => conexoes.atualizar()],
+    ['alloy.conexoes.remover', (i: Item) => conexoes.remover(i)],
+    ['alloy.conexoes.testar', (i: Item) => i.conexao && conexoes.testar(i.conexao)],
+    ['alloy.conexoes.inserir', (i: Item) => conexoes.inserirCodigo(i)],
+    ['alloy.cobertura', cmd.cobertura],
+    ['alloy.coberturaMinima', cmd.coberturaMinima],
+    ['alloy.vitrineDev', cmd.vitrineDev],
+    ['alloy.vitrineDoctor', cmd.vitrineDoctor],
+    ['alloy.devops', cmd.devops],
+    ['alloy.devopsDoctor', cmd.devopsDoctor],
+    ['alloy.bigoMedido', medirComplexidade],
+    ['alloy.bigoCurvas', abrirCurvas],
+    ['alloy.menu', abrirMenu],
+    ['alloy.documentacao', () =>
       vscode.env.openExternal(
-        vscode.Uri.parse('https://dataforge.estevamsouza.com.br/docs'))],
+        vscode.Uri.parse('https://alloy.estevamsouza.com.br/docs'))],
     // ── aprender: o passo seguinte ao hover ──
-    ['dataforge.abrirDocDoSimbolo', aprender.abrirDocDoSimbolo],
-    ['dataforge.palavrasReservadas', aprender.palavrasReservadas],
-    ['dataforge.temaDeCores', aprender.temaDeCores],
-    ['dataforge.idioma', aprender.idioma],
+    ['alloy.abrirDocDoSimbolo', aprender.abrirDocDoSimbolo],
+    ['alloy.palavrasReservadas', aprender.palavrasReservadas],
+    ['alloy.temaDeCores', aprender.temaDeCores],
+    ['alloy.idioma', aprender.idioma],
     // ── converter de outra linguagem ──
-    ['dataforge.converterArquivo', converterArquivo],
-    ['dataforge.converterSelecao', converterSelecao],
-    ['dataforge.converterPasta', converterPasta],
+    ['alloy.converterArquivo', converterArquivo],
+    ['alloy.converterSelecao', converterSelecao],
+    ['alloy.converterPasta', converterPasta],
     // ── o servidor ──
-    ['dataforge.servidorIniciar', servidorIniciar],
-    ['dataforge.servidorParar', () => servidorParar()],
-    ['dataforge.servidorReiniciar', servidorReiniciar],
-    ['dataforge.servidorAbrir', servidorAbrirNavegador],
+    ['alloy.servidorIniciar', servidorIniciar],
+    ['alloy.servidorParar', () => servidorParar()],
+    ['alloy.servidorReiniciar', servidorReiniciar],
+    ['alloy.servidorAbrir', servidorAbrirNavegador],
     // ── o que chegou na 1.2.0 ──
-    ['dataforge.adotarModulo', completar.adotarModulo],
-    ['dataforge.rodarSelecao', av.rodarSelecao],
-    ['dataforge.rodarScript', tarefas.rodarScript],
-    ['dataforge.testarProjeto', av.testarProjeto],
-    ['dataforge.seguranca', seg.segurancaDoArquivo],
-    ['dataforge.segurancaProjeto', seg.segurancaDoProjeto],
-    ['dataforge.oop', av.metricasOop],
-    ['dataforge.oopDiagrama', av.diagramaDeClasses],
-    ['dataforge.mudancaQuebra', av.mudancaQuebra],
-    ['dataforge.ondeRoda', av.ondeRoda],
-    ['dataforge.porDentro', av.porDentro],
-    ['dataforge.grafoDeImports', av.grafoDeImports],
-    ['dataforge.workspace', av.pacotesDaArvore],
-    ['dataforge.gramatica', av.consultarGramatica],
-    ['dataforge.telegram', av.telegram],
-    ['dataforge.versoes', av.versoes],
-    ['dataforge.publicarPacote', av.publicarPacote],
-    ['dataforge.porQuePacote', av.porQuePacote],
-    ['dataforge.empacotar', av.empacotarPrograma],
-    ['dataforge.novidades', av.novidades],
+    ['alloy.adotarModulo', completar.adotarModulo],
+    ['alloy.rodarSelecao', av.rodarSelecao],
+    ['alloy.rodarScript', tarefas.rodarScript],
+    ['alloy.testarProjeto', av.testarProjeto],
+    ['alloy.seguranca', seg.segurancaDoArquivo],
+    ['alloy.segurancaProjeto', seg.segurancaDoProjeto],
+    ['alloy.oop', av.metricasOop],
+    ['alloy.oopDiagrama', av.diagramaDeClasses],
+    ['alloy.mudancaQuebra', av.mudancaQuebra],
+    ['alloy.ondeRoda', av.ondeRoda],
+    ['alloy.porDentro', av.porDentro],
+    ['alloy.grafoDeImports', av.grafoDeImports],
+    ['alloy.workspace', av.pacotesDaArvore],
+    ['alloy.gramatica', av.consultarGramatica],
+    ['alloy.telegram', av.telegram],
+    ['alloy.versoes', av.versoes],
+    ['alloy.publicarPacote', av.publicarPacote],
+    ['alloy.porQuePacote', av.porQuePacote],
+    ['alloy.empacotar', av.empacotarPrograma],
+    ['alloy.novidades', av.novidades],
   ];
   for (const [nome, fn] of comandos) {
     contexto.subscriptions.push(vscode.commands.registerCommand(nome, fn));
@@ -195,15 +195,15 @@ export function activate(contexto: vscode.ExtensionContext) {
   // ── análise contínua ──
   contexto.subscriptions.push(
     vscode.languages.registerCodeLensProvider(
-      { language: 'dataforge' },
+      { language: 'alloy' },
       lente,
     ),
-    vscode.languages.registerHoverProvider({ language: 'dataforge' }, {
+    vscode.languages.registerHoverProvider({ language: 'alloy' }, {
       provideHover: (documento, posicao) => hoverDeComplexidade(documento, posicao),
     }),
-    vscode.window.registerTreeDataProvider('dataforgeFerramentas',
+    vscode.window.registerTreeDataProvider('alloyFerramentas',
                                             new ArvoreDeFerramentas()),
-    vscode.window.registerTreeDataProvider('dataforgeConexoes', conexoes),
+    vscode.window.registerTreeDataProvider('alloyConexoes', conexoes),
 
     vscode.workspace.onDidSaveTextDocument((d) => {
       verificador.agendar(d, 0);
@@ -223,7 +223,7 @@ export function activate(contexto: vscode.ExtensionContext) {
       }
     }),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('dataforge.caminho')) esquecerExecutavel();
+      if (e.affectsConfiguration('alloy.caminho')) esquecerExecutavel();
       lente.atualizar();
       void anotar(vscode.window.activeTextEditor);
     }),
@@ -251,17 +251,17 @@ export function deactivate() {
 
 function comEditor(acao: (d: vscode.TextDocument) => any) {
   const editor = vscode.window.activeTextEditor;
-  if (!editor || editor.document.languageId !== 'dataforge') {
-    vscode.window.showInformationMessage('Abra um arquivo .df primeiro.');
+  if (!editor || editor.document.languageId !== 'alloy') {
+    vscode.window.showInformationMessage('Abra um arquivo .al primeiro.');
     return;
   }
   return acao(editor.document);
 }
 
 async function avisarSeFaltaOExecutavel() {
-  // Só avisa se houver um .df aberto: quem instalou a extensão e ainda
+  // Só avisa se houver um .al aberto: quem instalou a extensão e ainda
   // não usou a linguagem não precisa de um popup.
-  if (vscode.window.activeTextEditor?.document.languageId !== 'dataforge') return;
+  if (vscode.window.activeTextEditor?.document.languageId !== 'alloy') return;
   await exigirExecutavel();
 }
 
@@ -270,14 +270,14 @@ async function formatar(documento: vscode.TextDocument) {
   if (!exe) return;
   await documento.save();
   await rodar(exe, ['fmt', documento.uri.fsPath], 20000, raizDe(documento));
-  vscode.window.setStatusBarMessage('DataForge: formatado', 3000);
+  vscode.window.setStatusBarMessage('Alloy: formatado', 3000);
 }
 
 async function abrirRepl() {
   const exe = await exigirExecutavel();
   if (!exe) return;
   const t = vscode.window.createTerminal({
-    name: 'DataForge REPL',
+    name: 'Alloy REPL',
     iconPath: new vscode.ThemeIcon('terminal'),
   });
   t.show();
@@ -317,11 +317,11 @@ async function explicarErro() {
 
   const selecionado = editor.document.getText(editor.selection).trim();
   const codigo =
-    /^DF\d{4}$/i.test(selecionado)
+    /^AL\d{4}$/i.test(selecionado)
       ? selecionado
       : await vscode.window.showInputBox({
           title: 'Código do erro',
-          placeHolder: 'DF0601, ou o nome da classe (KeyError)',
+          placeHolder: 'AL0601, ou o nome da classe (KeyError)',
         });
   if (!codigo) return;
 
