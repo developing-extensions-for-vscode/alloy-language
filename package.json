@@ -1,0 +1,1053 @@
+{
+  "name": "dataforge-language",
+  "displayName": "DataForge Language",
+  "description": "Suporte completo à linguagem DataForge (.df): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
+  "version": "1.2.0",
+  "publisher": "EstevamSouza",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Linters",
+    "Debuggers",
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "dataforge",
+    "df",
+    "kiln",
+    "crucible",
+    "forge",
+    "big-o",
+    "complexity",
+    "linguagem",
+    "language",
+    "orm"
+  ],
+  "icon": "icone.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/estevam5s/dataforge-language.git"
+  },
+  "homepage": "https://github.com/estevam5s/dataforge-language#readme",
+  "contributes": {
+    "languages": [
+      {
+        "id": "dataforge",
+        "aliases": [
+          "DataForge",
+          "dataforge",
+          "df"
+        ],
+        "extensions": [
+          ".df"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icone-arquivo.png",
+          "dark": "./icone-arquivo.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dataforge",
+        "scopeName": "source.dataforge",
+        "path": "./syntaxes/dataforge.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "dataforge",
+        "path": "./snippets/dataforge.json"
+      }
+    ],
+    "configurationDefaults": {
+      "[dataforge]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.detectIndentation": false,
+        "files.trimTrailingWhitespace": true
+      }
+    },
+    "iconThemes": [
+      {
+        "id": "dataforge",
+        "label": "DataForge",
+        "path": "./icones-arquivo.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "dataforge.menu",
+        "title": "DataForge: o que a extensão faz",
+        "icon": "$(flame)"
+      },
+      {
+        "command": "dataforge.rodar",
+        "title": "Rodar arquivo",
+        "category": "DataForge",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dataforge.rodarComTempo",
+        "title": "Rodar e medir o tempo",
+        "category": "DataForge",
+        "icon": "$(watch)"
+      },
+      {
+        "command": "dataforge.rodarDepurando",
+        "title": "Rodar com --debug (tokens, AST, traceback)",
+        "category": "DataForge",
+        "icon": "$(bug)"
+      },
+      {
+        "command": "dataforge.medirRepetido",
+        "title": "Medir várias execuções (média, mediana, p95)",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.verificar",
+        "title": "Verificar erros neste arquivo",
+        "category": "DataForge",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "dataforge.formatar",
+        "title": "Formatar",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.testar",
+        "title": "Rodar os testes deste arquivo",
+        "category": "DataForge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dataforge.complexidade",
+        "title": "Analisar complexidade (Big-O)",
+        "category": "DataForge",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "dataforge.escalaBigO",
+        "title": "Big-O: a tabela de referência",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.custo",
+        "title": "Recalcular o custo dos imports",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.novoProjeto",
+        "title": "Novo projeto…",
+        "category": "DataForge",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "dataforge.repl",
+        "title": "Abrir o REPL",
+        "category": "DataForge",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "dataforge.explicarErro",
+        "title": "Explicar um código de erro (DF0601)",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.documentacao",
+        "title": "Abrir a documentação",
+        "category": "DataForge",
+        "icon": "$(book)"
+      },
+      {
+        "command": "dataforge.conexoes.adicionar",
+        "title": "Nova conexão",
+        "category": "DataForge",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dataforge.conexoes.atualizar",
+        "title": "Atualizar",
+        "category": "DataForge",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dataforge.conexoes.remover",
+        "title": "Remover",
+        "category": "DataForge",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "dataforge.conexoes.testar",
+        "title": "Testar conexão",
+        "category": "DataForge",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "dataforge.conexoes.inserir",
+        "title": "Inserir o código no editor",
+        "category": "DataForge",
+        "icon": "$(insert)"
+      },
+      {
+        "command": "dataforge.reiniciarServidor",
+        "title": "Reiniciar o servidor de linguagem",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.verTokens",
+        "title": "Ver os tokens deste arquivo",
+        "category": "DataForge",
+        "icon": "$(symbol-key)"
+      },
+      {
+        "command": "dataforge.verAst",
+        "title": "Ver a árvore sintática",
+        "category": "DataForge",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "dataforge.verEstatisticas",
+        "title": "Inventário do projeto",
+        "category": "DataForge",
+        "icon": "$(graph-scatter)"
+      },
+      {
+        "command": "dataforge.perfilar",
+        "title": "Perfilar: tempo por ação",
+        "category": "DataForge",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "dataforge.porQue",
+        "title": "Por que isto é assim?",
+        "category": "DataForge",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "dataforge.lint",
+        "title": "Lint deste arquivo",
+        "category": "DataForge",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "dataforge.corrigir",
+        "title": "Corrigir o que dá para corrigir",
+        "category": "DataForge",
+        "icon": "$(wand)"
+      },
+      {
+        "command": "dataforge.gerarDoc",
+        "title": "Gerar a documentação",
+        "category": "DataForge",
+        "icon": "$(book)"
+      },
+      {
+        "command": "dataforge.crucible",
+        "title": "Rodar o Crucible",
+        "category": "DataForge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dataforge.depurarNoEditor",
+        "title": "Depurar (breakpoints, pilha e variáveis)",
+        "category": "DataForge",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "dataforge.depurar",
+        "title": "Depurar no terminal (passo a passo por ssh)",
+        "category": "DataForge",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "dataforge.avaliar",
+        "title": "Avaliar expressão",
+        "category": "DataForge",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "dataforge.medirDesempenho",
+        "title": "Medir o desempenho (bench)",
+        "category": "DataForge",
+        "icon": "$(watch)"
+      },
+      {
+        "command": "dataforge.observarArquivo",
+        "title": "Observar e reexecutar ao salvar",
+        "category": "DataForge",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "dataforge.instalarPacotes",
+        "title": "Instalar as dependências",
+        "category": "DataForge",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "dataforge.acrescentarPacote",
+        "title": "Acrescentar um pacote…",
+        "category": "DataForge",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dataforge.procurarPacote",
+        "title": "Procurar no registro…",
+        "category": "DataForge",
+        "icon": "$(search)"
+      },
+      {
+        "command": "dataforge.listarPacotes",
+        "title": "Pacotes instalados",
+        "category": "DataForge",
+        "icon": "$(package)"
+      },
+      {
+        "command": "dataforge.pacotesDesatualizados",
+        "title": "Pacotes desatualizados",
+        "category": "DataForge",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "dataforge.arvoreDeDependencias",
+        "title": "Árvore de dependências",
+        "category": "DataForge",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "dataforge.infoDoProjeto",
+        "title": "Ver o forge.toml",
+        "category": "DataForge",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "dataforge.limpar",
+        "title": "Limpar caches e artefatos",
+        "category": "DataForge",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "dataforge.listarErros",
+        "title": "Todos os códigos de erro",
+        "category": "DataForge",
+        "icon": "$(error)"
+      },
+      {
+        "command": "dataforge.cobertura",
+        "title": "Cobertura: quais linhas os testes rodaram",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.coberturaMinima",
+        "title": "Cobertura: exigir um mínimo…",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.vitrineDev",
+        "title": "Vitrine: subir recarregando ao salvar",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.vitrineDoctor",
+        "title": "Vitrine: por que não sobe?",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.devops",
+        "title": "DevOps: gerar artefatos…",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.devopsDoctor",
+        "title": "DevOps: o que falta para subir?",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.bigoMedido",
+        "title": "Big-O: medir e comparar com o analisado",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.bigoCurvas",
+        "title": "Big-O: ver as curvas",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.abrirDocDoSimbolo",
+        "title": "Abrir a documentação do símbolo sob o cursor",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.palavrasReservadas",
+        "title": "As palavras da linguagem (com o exemplo que roda)",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.temaDeCores",
+        "title": "Usar o tema de cores do DataForge",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.idioma",
+        "title": "Idioma das mensagens (português / inglês)",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.converterArquivo",
+        "title": "Converter este arquivo para DataForge",
+        "category": "DataForge",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "dataforge.converterSelecao",
+        "title": "Converter a seleção para DataForge",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.converterPasta",
+        "title": "Converter uma pasta inteira para DataForge",
+        "category": "DataForge"
+      },
+      {
+        "command": "dataforge.servidorIniciar",
+        "title": "Servidor: subir",
+        "category": "DataForge",
+        "icon": "$(radio-tower)"
+      },
+      {
+        "command": "dataforge.servidorParar",
+        "title": "Servidor: parar",
+        "category": "DataForge",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "dataforge.servidorReiniciar",
+        "title": "Servidor: reiniciar",
+        "category": "DataForge",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "dataforge.servidorAbrir",
+        "title": "Servidor: abrir no navegador",
+        "category": "DataForge",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dataforge.adotarModulo",
+        "title": "Adotar um módulo…",
+        "category": "DataForge",
+        "icon": "$(library)"
+      },
+      {
+        "command": "dataforge.rodarSelecao",
+        "title": "Rodar a seleção",
+        "category": "DataForge",
+        "icon": "$(play)"
+      },
+      {
+        "command": "dataforge.rodarScript",
+        "title": "Rodar um script do forge.toml…",
+        "category": "DataForge",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "dataforge.testarProjeto",
+        "title": "Testes do projeto…",
+        "category": "DataForge",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "dataforge.seguranca",
+        "title": "Segurança: este arquivo",
+        "category": "DataForge",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "dataforge.segurancaProjeto",
+        "title": "Segurança: o projeto inteiro",
+        "category": "DataForge",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "dataforge.oop",
+        "title": "Métricas de objetos (SOLID)",
+        "category": "DataForge",
+        "icon": "$(symbol-class)"
+      },
+      {
+        "command": "dataforge.oopDiagrama",
+        "title": "Diagrama de classes (Mermaid)",
+        "category": "DataForge",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "dataforge.mudancaQuebra",
+        "title": "Esta mudança quebra quem usa?",
+        "category": "DataForge",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "dataforge.ondeRoda",
+        "title": "Onde este programa roda?",
+        "category": "DataForge",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dataforge.porDentro",
+        "title": "Por dentro do compilador…",
+        "category": "DataForge",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "dataforge.grafoDeImports",
+        "title": "Quem adota quem",
+        "category": "DataForge",
+        "icon": "$(references)"
+      },
+      {
+        "command": "dataforge.workspace",
+        "title": "Pacotes da árvore e conflitos",
+        "category": "DataForge",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "dataforge.gramatica",
+        "title": "Como se escreve? (gramática)",
+        "category": "DataForge",
+        "icon": "$(book)"
+      },
+      {
+        "command": "dataforge.telegram",
+        "title": "Bot de Telegram…",
+        "category": "DataForge",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "dataforge.versoes",
+        "title": "Versões da linguagem…",
+        "category": "DataForge",
+        "icon": "$(versions)"
+      },
+      {
+        "command": "dataforge.publicarPacote",
+        "title": "Publicar um pacote…",
+        "category": "DataForge",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "dataforge.porQuePacote",
+        "title": "Por que este pacote está instalado?",
+        "category": "DataForge",
+        "icon": "$(question)"
+      },
+      {
+        "command": "dataforge.empacotar",
+        "title": "Empacotar o programa num arquivo só",
+        "category": "DataForge",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "dataforge.novidades",
+        "title": "Novidades da 1.2.0",
+        "category": "DataForge",
+        "icon": "$(sparkle)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "dataforge.rodar",
+          "when": "resourceLangId == dataforge",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dataforge.rodarComTempo",
+          "when": "resourceLangId == dataforge",
+          "group": "navigation@2"
+        },
+        {
+          "command": "dataforge.rodarDepurando",
+          "when": "resourceLangId == dataforge",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "dataforge.complexidade",
+          "when": "resourceLangId == dataforge",
+          "group": "navigation@9"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "dataforge.rodar",
+          "when": "resourceLangId == dataforge",
+          "group": "dataforge@1"
+        },
+        {
+          "command": "dataforge.rodarComTempo",
+          "when": "resourceLangId == dataforge",
+          "group": "dataforge@2"
+        },
+        {
+          "command": "dataforge.complexidade",
+          "when": "resourceLangId == dataforge",
+          "group": "dataforge@3"
+        },
+        {
+          "command": "dataforge.explicarErro",
+          "when": "resourceLangId == dataforge",
+          "group": "dataforge@4"
+        },
+        {
+          "command": "dataforge.abrirDocDoSimbolo",
+          "when": "editorLangId == dataforge",
+          "group": "navigation@9"
+        },
+        {
+          "command": "dataforge.rodarSelecao",
+          "when": "editorLangId == dataforge && editorHasSelection",
+          "group": "dataforge@0"
+        },
+        {
+          "command": "dataforge.adotarModulo",
+          "when": "editorLangId == dataforge",
+          "group": "dataforge@5"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "dataforge.rodar",
+          "when": "resourceExtname == .df",
+          "group": "dataforge@1"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "dataforge.conexoes.adicionar",
+          "when": "view == dataforgeConexoes",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dataforge.conexoes.atualizar",
+          "when": "view == dataforgeConexoes",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "dataforge.conexoes.testar",
+          "when": "view == dataforgeConexoes && viewItem == conexao",
+          "group": "inline@1"
+        },
+        {
+          "command": "dataforge.conexoes.inserir",
+          "when": "view == dataforgeConexoes && viewItem == tabela",
+          "group": "inline@1"
+        },
+        {
+          "command": "dataforge.conexoes.remover",
+          "when": "view == dataforgeConexoes && viewItem == conexao"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "dataforge.rodar",
+        "key": "ctrl+f5",
+        "mac": "cmd+f5",
+        "when": "resourceLangId == dataforge"
+      },
+      {
+        "command": "dataforge.rodarComTempo",
+        "key": "ctrl+shift+f5",
+        "mac": "cmd+shift+f5",
+        "when": "resourceLangId == dataforge"
+      },
+      {
+        "command": "dataforge.complexidade",
+        "key": "ctrl+alt+o",
+        "mac": "cmd+alt+o",
+        "when": "resourceLangId == dataforge"
+      },
+      {
+        "command": "dataforge.testar",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "resourceLangId == dataforge"
+      },
+      {
+        "command": "dataforge.abrirDocDoSimbolo",
+        "key": "shift+f1",
+        "when": "editorTextFocus && editorLangId == dataforge"
+      },
+      {
+        "command": "dataforge.rodarSelecao",
+        "key": "ctrl+alt+enter",
+        "mac": "cmd+alt+enter",
+        "when": "editorTextFocus && editorHasSelection && editorLangId == dataforge"
+      },
+      {
+        "command": "dataforge.adotarModulo",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus && editorLangId == dataforge"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "dataforge",
+          "title": "DataForge",
+          "icon": "marca.svg"
+        }
+      ]
+    },
+    "views": {
+      "dataforge": [
+        {
+          "id": "dataforgeFerramentas",
+          "name": "Ferramentas",
+          "icon": "$(tools)",
+          "contextualTitle": "Ferramentas do DataForge"
+        },
+        {
+          "id": "dataforgeConexoes",
+          "name": "Bancos de dados",
+          "icon": "$(database)",
+          "contextualTitle": "Conexões do Forge"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DataForge",
+      "properties": {
+        "dataforge.caminho": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Caminho do executável `dataforge`. Vazio procura no PATH e em `~/.dataforge/bin`."
+        },
+        "dataforge.verificar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sublinha erros e avisos com o analisador da linguagem — o mesmo que roda no CI."
+        },
+        "dataforge.complexidade.mostrar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra a complexidade (Big-O) acima de cada ação."
+        },
+        "dataforge.complexidade.avisarAcimaDe": {
+          "type": "string",
+          "default": "O(n log n)",
+          "enum": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)",
+            "O(n^2)",
+            "O(n^3)"
+          ],
+          "markdownDescription": "Marca com `⟵ acima do limite` o que passar desta classe."
+        },
+        "dataforge.custoDeImport": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra quantos símbolos cada 'adopt' traz, ao lado da linha."
+        },
+        "dataforge.formatarAoSalvar": {
+          "type": "boolean",
+          "default": false,
+          "description": "Roda 'dataforge fmt' ao salvar."
+        },
+        "dataforge.servidor.ativo": {
+          "type": "boolean",
+          "default": true,
+          "description": "Usa o servidor de linguagem (autocompletar, hover, ir-para-definição, renomear). Desligue para voltar ao diagnóstico simples do 'dataforge check' ao salvar."
+        },
+        "dataforge.servidor.log": {
+          "type": "string",
+          "default": "",
+          "description": "Caminho de um arquivo onde o servidor grava o que acontece. Vazio = não grava."
+        },
+        "dataforge.barra.principal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra na barra de status: o item principal, que abre o menu com tudo. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
+        },
+        "dataforge.barra.diagnosticos": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra na barra de status: quantos erros e avisos há neste arquivo. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
+        },
+        "dataforge.barra.complexidade": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra na barra de status: o custo da ação onde o cursor está. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
+        },
+        "dataforge.barra.rodar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra na barra de status: o botão de rodar. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
+        },
+        "dataforge.barra.testes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mostra na barra de status: o resultado da última execução de testes. Uma barra cheia é uma barra que ninguém lê — desligue o que não usar."
+        },
+        "dataforge.idioma": {
+          "type": "string",
+          "enum": [
+            "automatico",
+            "pt",
+            "en"
+          ],
+          "enumDescriptions": [
+            "deixa o DataForge decidir (português, hoje)",
+            "português",
+            "inglês — o texto original, que é o que aparece nas buscas"
+          ],
+          "default": "automatico",
+          "markdownDescription": "Idioma das mensagens do runtime e do analisador (`DF_IDIOMA`). Vale para tudo o que a extensão rodar: o sublinhado no editor e a saída do terminal falam o mesmo idioma."
+        },
+        "dataforge.servidor.porta": {
+          "type": "number",
+          "default": 8000,
+          "description": "A porta em que o servidor sobe."
+        },
+        "dataforge.servidor.host": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "O endereço em que o servidor escuta. Dentro de um container use 0.0.0.0 — o padrão responde só a si mesmo, e o log diz 'no ar' enquanto o navegador não recebe nada."
+        },
+        "dataforge.servidor.abrirNavegador": {
+          "type": "boolean",
+          "default": true,
+          "description": "Abrir o navegador depois de subir o servidor."
+        },
+        "dataforge.seguranca.aoSalvar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ao salvar, procura segredo escrito no código e padrão arriscado, e sublinha a linha."
+        }
+      }
+    },
+    "problemMatchers": [
+      {
+        "name": "dataforge",
+        "owner": "dataforge",
+        "fileLocation": [
+          "autoDetect",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.+?):(\\d+):(\\d+):\\s*(erro|aviso|error|warning):\\s*(.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "dataforge",
+        "required": [
+          "comando"
+        ],
+        "properties": {
+          "comando": {
+            "type": "string",
+            "description": "run, check, test, crucible, fmt, big-o"
+          },
+          "arquivo": {
+            "type": "string",
+            "description": "o alvo"
+          },
+          "argumentos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "opções, como --paralelo"
+          }
+        }
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "dataforge"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "dataforge",
+        "label": "DataForge",
+        "languages": [
+          "dataforge"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "O .df a depurar.",
+                "default": "${file}"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Argumentos passados ao programa (os que 'args()' lê).",
+                "default": []
+              },
+              "cwd": {
+                "type": "string",
+                "description": "A pasta de trabalho. A do projeto, e nao a do arquivo: e ela que tem o forge.toml.",
+                "default": "${workspaceFolder}"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Parar na primeira instrucao.",
+                "default": false
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "dataforge",
+            "request": "launch",
+            "name": "Depurar este arquivo",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "stopOnEntry": false
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "DataForge: depurar o arquivo aberto",
+            "description": "Para nos breakpoints da margem, com pilha e variaveis no painel.",
+            "body": {
+              "type": "dataforge",
+              "request": "launch",
+              "name": "Depurar este arquivo",
+              "program": "^\"\\${file}\"",
+              "cwd": "^\"\\${workspaceFolder}\"",
+              "stopOnEntry": false
+            }
+          },
+          {
+            "label": "DataForge: depurar o entrypoint do projeto",
+            "description": "O 'entry' do forge.toml, normalmente src/main.df.",
+            "body": {
+              "type": "dataforge",
+              "request": "launch",
+              "name": "Depurar o projeto",
+              "program": "^\"\\${workspaceFolder}/src/main.df\"",
+              "cwd": "^\"\\${workspaceFolder}\"",
+              "stopOnEntry": false
+            }
+          }
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "label": "DataForge Escuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/dataforge-escuro.json"
+      },
+      {
+        "label": "DataForge Claro",
+        "uiTheme": "vs",
+        "path": "./themes/dataforge-claro.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "comecar",
+        "title": "Comece com o DataForge",
+        "description": "Do primeiro programa ao projeto com testes.",
+        "steps": [
+          {
+            "id": "instalar",
+            "title": "Instale a linguagem",
+            "description": "A extensão usa o comando `dataforge`.\n[Como instalar](https://dataforge.estevamsouza.com.br/docs/instalacao)\n[Informar o caminho](command:workbench.action.openSettings?%22dataforge.caminho%22)",
+            "media": {
+              "markdown": "guia/instalar.md"
+            }
+          },
+          {
+            "id": "projeto",
+            "title": "Crie um projeto",
+            "description": "Os modelos rodam e passam nos próprios testes.\n[Novo projeto](command:dataforge.novoProjeto)",
+            "media": {
+              "markdown": "guia/projeto.md"
+            }
+          },
+          {
+            "id": "rodar",
+            "title": "Rode e meça",
+            "description": "`Ctrl+F5` roda; com `Shift`, mede o tempo.\n[Rodar](command:dataforge.rodar)",
+            "media": {
+              "markdown": "guia/rodar.md"
+            }
+          },
+          {
+            "id": "testar",
+            "title": "Teste e confira",
+            "description": "[Testes do projeto](command:dataforge.testarProjeto)\n[Segurança do projeto](command:dataforge.segurancaProjeto)",
+            "media": {
+              "markdown": "guia/testar.md"
+            }
+          },
+          {
+            "id": "descobrir",
+            "title": "Descubra o resto",
+            "description": "[Adotar um módulo](command:dataforge.adotarModulo)\n[Como se escreve?](command:dataforge.gramatica)\n[Novidades](command:dataforge.novidades)",
+            "media": {
+              "markdown": "guia/descobrir.md"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:dataforge",
+    "workspaceContains:**/forge.toml",
+    "workspaceContains:**/*.df"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "empacotar": "npx @vscode/vsce package",
+    "verificar": "node scripts/verificar.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "bugs": {
+    "url": "https://github.com/estevam5s/dataforge-language/issues"
+  }
+}

@@ -1,0 +1,1706 @@
+{
+  "saída": {
+    "prefix": "out",
+    "body": [
+      "out ${1:valor}"
+    ],
+    "description": "Imprime"
+  },
+  "interpolação": {
+    "prefix": "$\"",
+    "body": [
+      "out $\"${1:texto} {${2:expr}}\""
+    ],
+    "description": "String interpolada"
+  },
+  "variável": {
+    "prefix": ":=",
+    "body": [
+      "${1:nome} := ${2:valor}"
+    ],
+    "description": "Atribuição"
+  },
+  "variável tipada": {
+    "prefix": "var",
+    "body": [
+      "${1:nome}: ${2|Integer,Float,String,Boolean,Cluster,Vault,Any|} := ${3:valor}"
+    ],
+    "description": "Declaração com tipo"
+  },
+  "constante": {
+    "prefix": "steady",
+    "body": [
+      "steady ${1:NOME} := ${2:valor}"
+    ],
+    "description": "Constante"
+  },
+  "desestruturação": {
+    "prefix": "destruct",
+    "body": [
+      "${1:primeiro}, ${2:segundo} := ${3:colecao}"
+    ],
+    "description": "Desestruturação"
+  },
+  "resto": {
+    "prefix": "rest",
+    "body": [
+      "${1:primeiro}, ...${2:resto} := ${3:colecao}"
+    ],
+    "description": "Desestruturação com resto"
+  },
+  "troca": {
+    "prefix": "swap",
+    "body": [
+      "${1:a}, ${2:b} := ${2:b}, ${1:a}"
+    ],
+    "description": "Troca dois valores"
+  },
+  "given": {
+    "prefix": "given",
+    "body": [
+      "given ${1:condicao}:",
+      "    ${2:out \"aqui\"}"
+    ],
+    "description": "Condicional"
+  },
+  "given/otherwise": {
+    "prefix": "gio",
+    "body": [
+      "given ${1:condicao}:",
+      "    ${2:out \"aqui\"}",
+      "otherwise:",
+      "    ${3:out \"aqui\"}"
+    ],
+    "description": "if/else"
+  },
+  "given/orif/otherwise": {
+    "prefix": "gioo",
+    "body": [
+      "given ${1:cond}:",
+      "    ${2:out \"aqui\"}",
+      "orif ${3:outra}:",
+      "    ${4:out \"aqui\"}",
+      "otherwise:",
+      "    ${5:out \"aqui\"}"
+    ],
+    "description": "if/elif/else"
+  },
+  "ternário": {
+    "prefix": "tern",
+    "body": [
+      "${1:valor_se_sim} given ${2:condicao} otherwise ${3:valor_se_nao}"
+    ],
+    "description": "Ternário"
+  },
+  "guarda": {
+    "prefix": "guard",
+    "body": [
+      "given ${1:condicao}:",
+      "    trigger \"${2:motivo}\""
+    ],
+    "description": "Guarda com trigger"
+  },
+  "coalescência": {
+    "prefix": "??",
+    "body": [
+      "${1:valor} ?? ${2:padrao}"
+    ],
+    "description": "Valor padrão se void"
+  },
+  "acesso seguro": {
+    "prefix": "?.",
+    "body": [
+      "${1:obj}?.${2:campo}"
+    ],
+    "description": "Acesso que não estoura em void"
+  },
+  "cycle from": {
+    "prefix": "cyclefrom",
+    "body": [
+      "cycle ${1:i} from ${2:1} to ${3:10}:",
+      "    ${4:out $1}"
+    ],
+    "description": "Laço contado"
+  },
+  "cycle from step": {
+    "prefix": "cyclestep",
+    "body": [
+      "cycle ${1:i} from ${2:0} to ${3:100} step ${4:5}:",
+      "    ${5:out $1}"
+    ],
+    "description": "Laço com passo"
+  },
+  "cycle in": {
+    "prefix": "cyclein",
+    "body": [
+      "cycle ${1:item} in ${2:colecao}:",
+      "    ${3:out $1}"
+    ],
+    "description": "Laço sobre coleção"
+  },
+  "cycle com índice": {
+    "prefix": "cycleidx",
+    "body": [
+      "cycle ${1:i}, ${2:item} in enumerate(${3:colecao}):",
+      "    out ${1:i}, ${2:item}"
+    ],
+    "description": "Laço com índice"
+  },
+  "persist": {
+    "prefix": "persist",
+    "body": [
+      "persist ${1:condicao}:",
+      "    ${2:out \"aqui\"}"
+    ],
+    "description": "While"
+  },
+  "perform/persist": {
+    "prefix": "perform",
+    "body": [
+      "perform:",
+      "    ${1:out \"aqui\"}",
+      "persist ${2:condicao}"
+    ],
+    "description": "do..while"
+  },
+  "laço infinito": {
+    "prefix": "loop",
+    "body": [
+      "persist yes:",
+      "    ${1:out \"aqui\"}",
+      "    given ${2:condicao}:",
+      "        halt"
+    ],
+    "description": "Laço com saída explícita"
+  },
+  "compreensão": {
+    "prefix": "comp",
+    "body": [
+      "[${1:x} cycle ${1:x} in ${2:fonte}]"
+    ],
+    "description": "List comprehension"
+  },
+  "compreensão com filtro": {
+    "prefix": "compif",
+    "body": [
+      "[${1:x} cycle ${1:x} in ${2:fonte} given ${3:condicao}]"
+    ],
+    "description": "Comprehension com guarda"
+  },
+  "compreensão de vault": {
+    "prefix": "compvault",
+    "body": [
+      "{${1:chave}: ${2:valor} cycle ${3:item} in ${4:fonte}}"
+    ],
+    "description": "Vault comprehension"
+  },
+  "pipeline": {
+    "prefix": "pipe",
+    "body": [
+      "${1:colecao}",
+      "    >> sift ${2:x}: ${3:x % 2 is 0}",
+      "    >> morph ${2:x}: ${4:x * 2}"
+    ],
+    "description": "Pipeline sift/morph"
+  },
+  "pipeline com distill": {
+    "prefix": "pipered",
+    "body": [
+      "${1:colecao}",
+      "    >> sift ${2:x}: ${3:cond}",
+      "    >> morph ${2:x}: ${4:expr}",
+      "    >> distill ${5:acc}, ${6:v}: ${5:acc} + ${6:v} 0"
+    ],
+    "description": "Pipeline completo"
+  },
+  "fatia": {
+    "prefix": "slice",
+    "body": [
+      "${1:xs}[${2:0}:${3:5}]"
+    ],
+    "description": "Fatiamento"
+  },
+  "spread": {
+    "prefix": "spread",
+    "body": [
+      "[...${1:xs}, ${2:novo}]"
+    ],
+    "description": "Spread"
+  },
+  "vault": {
+    "prefix": "vault",
+    "body": [
+      "{",
+      "    \"${1:chave}\": ${2:valor},",
+      "    \"${3:outra}\": ${4:valor}",
+      "}"
+    ],
+    "description": "Literal de vault"
+  },
+  "ordenar por campo": {
+    "prefix": "sortby",
+    "body": [
+      "sorted(${1:xs}, chave := lambda ${2:x}: ${2:x}[\"${3:campo}\"])"
+    ],
+    "description": "Ordenação por chave"
+  },
+  "agrupar": {
+    "prefix": "groupby",
+    "body": [
+      "${1:xs}.group_by(lambda ${2:x}: ${2:x}[\"${3:campo}\"])"
+    ],
+    "description": "Agrupamento"
+  },
+  "action": {
+    "prefix": "action",
+    "body": [
+      "action ${1:nome}(${2:params}):",
+      "    ${3:yield void}"
+    ],
+    "description": "Ação"
+  },
+  "action tipada": {
+    "prefix": "actiont",
+    "body": [
+      "action ${1:nome}(${2:a}: ${3:Integer}) -> ${4:Integer}:",
+      "    ${5:yield $2}"
+    ],
+    "description": "Ação com tipos"
+  },
+  "action com padrão": {
+    "prefix": "actiondef",
+    "body": [
+      "action ${1:nome}(${2:obrigatorio}, ${3:opcional} := ${4:padrao}):",
+      "    ${5:yield $2}"
+    ],
+    "description": "Ação com valor padrão"
+  },
+  "stream action": {
+    "prefix": "stream",
+    "body": [
+      "stream action ${1:nome}():",
+      "    cycle ${2:i} from ${3:1} to ${4:10}:",
+      "        emit ${2:i}"
+    ],
+    "description": "Generator"
+  },
+  "lambda": {
+    "prefix": "lambda",
+    "body": [
+      "lambda ${1:x}: ${2:x * 2}"
+    ],
+    "description": "Lambda"
+  },
+  "lambda seta": {
+    "prefix": "lambda2",
+    "body": [
+      "lambda ${1:a}, ${2:b} => ${3:a + b}"
+    ],
+    "description": "Lambda com =>"
+  },
+  "action genérica": {
+    "prefix": "actiongen",
+    "body": [
+      "action ${1:nome}<${2:T}>(${3:x}: ${2:T}) -> ${2:T}:",
+      "    yield ${3:x}"
+    ],
+    "description": "Ação genérica"
+  },
+  "recursão com caso base": {
+    "prefix": "rec",
+    "body": [
+      "action ${1:nome}(${2:n}):",
+      "    given ${2:n} smaller_eq ${3:1}:",
+      "        yield ${4:1}",
+      "    yield ${2:n} * ${1:nome}(${2:n} - 1)"
+    ],
+    "description": "Recursão com caso base"
+  },
+  "memoização": {
+    "prefix": "memo",
+    "body": [
+      "cache := {}",
+      "",
+      "action ${1:nome}(${2:n}):",
+      "    given cache.has(str(${2:n})):",
+      "        yield cache[str(${2:n})]",
+      "    resultado := ${3:n * 2}",
+      "    cache[str(${2:n})] := resultado",
+      "    yield resultado"
+    ],
+    "description": "Memoização — derruba O(2^n) para O(n)"
+  },
+  "blueprint": {
+    "prefix": "blueprint",
+    "body": [
+      "blueprint ${1:Nome}:",
+      "    action setup(${2:params}):",
+      "        self.${2:params} := ${2:params}",
+      "",
+      "    action ${3:metodo}():",
+      "        yield self.${2:params}"
+    ],
+    "description": "Classe"
+  },
+  "blueprint inline": {
+    "prefix": "bpi",
+    "body": [
+      "blueprint ${1:Nome}(${2:a}, ${3:b}):",
+      "    action ${4:metodo}():",
+      "        yield self.${2:a} + self.${3:b}"
+    ],
+    "description": "Classe com construtor inline"
+  },
+  "blueprint completo": {
+    "prefix": "bpfull",
+    "body": [
+      "blueprint ${1:Nome}:",
+      "    private ${2:campo}: ${3:Float} := ${4:0.0}",
+      "    protected ${5:interno}: ${6:String} := \"\"",
+      "",
+      "    action setup(${2:campo}):",
+      "        self.${2:campo} := ${2:campo}",
+      "",
+      "    get ${7:propriedade}():",
+      "        yield self.${2:campo}",
+      "",
+      "    set ${7:propriedade}(valor):",
+      "        given valor smaller 0:",
+      "            trigger \"não pode ser negativo\"",
+      "        self.${2:campo} := valor",
+      "",
+      "    static action ${8:auxiliar}(x):",
+      "        yield x * 2",
+      "",
+      "    operator +(outro):",
+      "        yield spawn ${1:Nome}(self.${2:campo} + outro.${2:campo})"
+    ],
+    "description": "Blueprint com visibilidade, propriedade, estático e operador"
+  },
+  "herança": {
+    "prefix": "extends",
+    "body": [
+      "blueprint ${1:Filho} extends ${2:Pai}:",
+      "    action setup(${3:params}):",
+      "        root.setup(${3:params})",
+      "",
+      "    action ${4:metodo}():",
+      "        yield root.${4:metodo}()"
+    ],
+    "description": "Herança com root"
+  },
+  "trait": {
+    "prefix": "trait",
+    "body": [
+      "trait ${1:Nome}:",
+      "    action ${2:metodo}()"
+    ],
+    "description": "Interface"
+  },
+  "trait com padrão": {
+    "prefix": "traitdef",
+    "body": [
+      "trait ${1:Nome}:",
+      "    action ${2:obrigatorio}()",
+      "",
+      "    action ${3:comum}():",
+      "        yield self.${2:obrigatorio}() * 2"
+    ],
+    "description": "Trait com implementação padrão"
+  },
+  "implementar trait": {
+    "prefix": "with",
+    "body": [
+      "blueprint ${1:Nome} with ${2:Trait}:",
+      "    action ${3:metodo}():",
+      "        yield ${4:0}"
+    ],
+    "description": "Blueprint implementando trait"
+  },
+  "abstrato": {
+    "prefix": "abstract",
+    "body": [
+      "abstract blueprint ${1:Nome}:",
+      "    abstract action ${2:metodo}()",
+      "",
+      "    action ${3:concreto}():",
+      "        yield self.${2:metodo}() + 1"
+    ],
+    "description": "Blueprint abstrato"
+  },
+  "propriedade completa": {
+    "prefix": "getset",
+    "body": [
+      "get ${1:nome}():",
+      "    yield self.${2:_campo}",
+      "",
+      "set ${1:nome}(valor):",
+      "    given ${3:condicao}:",
+      "        trigger \"${4:motivo}\"",
+      "    self.${2:_campo} := valor"
+    ],
+    "description": "Propriedade com validação"
+  },
+  "campo privado": {
+    "prefix": "private",
+    "body": [
+      "private ${1:nome}: ${2:Integer} := ${3:0}"
+    ],
+    "description": "Campo privado"
+  },
+  "campo protegido": {
+    "prefix": "protected",
+    "body": [
+      "protected ${1:nome}: ${2:Integer} := ${3:0}"
+    ],
+    "description": "Campo protegido"
+  },
+  "método estático": {
+    "prefix": "static",
+    "body": [
+      "static action ${1:nome}(${2:params}):",
+      "    yield ${3:void}"
+    ],
+    "description": "Método estático"
+  },
+  "operador": {
+    "prefix": "operator",
+    "body": [
+      "operator ${1|+,-,*,/,==,<,>|}(outro):",
+      "    yield spawn ${2:Nome}(self.${3:campo} ${1:+} outro.${3:campo})"
+    ],
+    "description": "Sobrecarga de operador"
+  },
+  "final": {
+    "prefix": "final",
+    "body": [
+      "final action ${1:nome}():",
+      "    yield ${2:void}"
+    ],
+    "description": "Método que não pode ser sobrescrito"
+  },
+  "record": {
+    "prefix": "record",
+    "body": [
+      "record ${1:Nome}:",
+      "    ${2:campo}: ${3:Integer}",
+      "    ${4:outro}: ${5:String}"
+    ],
+    "description": "Record imutável"
+  },
+  "record com método": {
+    "prefix": "recordm",
+    "body": [
+      "record ${1:Ponto}:",
+      "    x: Float",
+      "    y: Float",
+      "",
+      "    action ${2:distancia}(outro):",
+      "        yield sqrt((self.x - outro.x) ** 2 + (self.y - outro.y) ** 2)"
+    ],
+    "description": "Record com comportamento"
+  },
+  "with": {
+    "prefix": "recwith",
+    "body": [
+      "${1:novo} := ${2:original} with {\"${3:campo}\": ${4:valor}}"
+    ],
+    "description": "Deriva um record novo"
+  },
+  "enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Nome}:",
+      "    ${2:Primeiro}",
+      "    ${3:Segundo}"
+    ],
+    "description": "Enum"
+  },
+  "enum com valores": {
+    "prefix": "enumv",
+    "body": [
+      "enum ${1:Status}:",
+      "    ${2:Ativo} := \"${3:ativo}\"",
+      "    ${4:Inativo} := \"${5:inativo}\""
+    ],
+    "description": "Enum com valores"
+  },
+  "spawn": {
+    "prefix": "spawn",
+    "body": [
+      "spawn ${1:Nome}(${2:args})"
+    ],
+    "description": "Instancia um blueprint"
+  },
+  "decorador": {
+    "prefix": "@",
+    "body": [
+      "@${1:Nome}(${2:args})",
+      "action ${3:alvo}():",
+      "    yield ${4:void}"
+    ],
+    "description": "Decorador"
+  },
+  "match": {
+    "prefix": "match",
+    "body": [
+      "match ${1:valor}:",
+      "    point ${2:padrao}:",
+      "        ${3:out \"aqui\"}",
+      "    default:",
+      "        ${4:out \"aqui\"}"
+    ],
+    "description": "Pattern matching"
+  },
+  "match completo": {
+    "prefix": "matchfull",
+    "body": [
+      "match ${1:valor}:",
+      "    point Integer as ${2:n} when ${2:n} bigger ${3:100}:",
+      "        yield \"grande\"",
+      "    point [${4:a}, ${5:b}]:",
+      "        yield \"par\"",
+      "    point {\"${6:tipo}\": ${7:t}}:",
+      "        yield \"vault\"",
+      "    point ${8:Record}(${9:x}, ${10:y}):",
+      "        yield \"record\"",
+      "    default:",
+      "        yield \"outro\""
+    ],
+    "description": "Match com todos os tipos de padrão"
+  },
+  "monitor": {
+    "prefix": "monitor",
+    "body": [
+      "monitor:",
+      "    ${1:out \"aqui\"}",
+      "handle ${2:e}:",
+      "    out ${2:e}.type, ${2:e}.message"
+    ],
+    "description": "try/catch"
+  },
+  "monitor tipado": {
+    "prefix": "monitort",
+    "body": [
+      "monitor:",
+      "    ${1:out \"aqui\"}",
+      "handle ${2|RuntimeError,TypeError,IndexError,KeyError,DivisionByZeroError,ValidationError,DatabaseError,NetworkError|} as ${3:e}:",
+      "    out ${3:e}.message"
+    ],
+    "description": "catch por tipo"
+  },
+  "monitor completo": {
+    "prefix": "monitorfull",
+    "body": [
+      "monitor:",
+      "    ${1:arriscado()}",
+      "handle ${2:e}:",
+      "    out ${2:e}.message",
+      "ensure:",
+      "    ${3:out \"fim\"}"
+    ],
+    "description": "try/catch/finally"
+  },
+  "trigger": {
+    "prefix": "trigger",
+    "body": [
+      "trigger \"${1:mensagem}\""
+    ],
+    "description": "Lança erro"
+  },
+  "trigger nomeado": {
+    "prefix": "triggern",
+    "body": [
+      "trigger ${1:MeuErro}(\"${2:mensagem}\")"
+    ],
+    "description": "Erro com tipo próprio"
+  },
+  "assert": {
+    "prefix": "assert",
+    "body": [
+      "assert ${1:condicao}, \"${2:mensagem}\""
+    ],
+    "description": "Asserção"
+  },
+  "adopt": {
+    "prefix": "adopt",
+    "body": [
+      "adopt ${1|Arcane.Math,Arcane.IO,Arcane.Text,Arcane.Time,Arcane.Data,Arcane.Http,Arcane.Crypto,Arcane.Collections,Forge,Crucible,Kiln|}"
+    ],
+    "description": "Importa um módulo"
+  },
+  "adopt seletivo": {
+    "prefix": "adoptsel",
+    "body": [
+      "adopt ${1:Arcane.Math}.{${2:sqrt}, ${3:floor}}"
+    ],
+    "description": "Importa só o necessário — menor custo"
+  },
+  "adopt com apelido": {
+    "prefix": "adoptas",
+    "body": [
+      "adopt ${1:Arcane.Math} as ${2:M}"
+    ],
+    "description": "Importa com apelido"
+  },
+  "relay": {
+    "prefix": "relay",
+    "body": [
+      "relay ${1:nome}, ${2:outro}"
+    ],
+    "description": "Exporta"
+  },
+  "crucible": {
+    "prefix": "crucible",
+    "body": [
+      "crucible \"${1:O que você testa}\":",
+      "    trial \"${2:o que deve acontecer}\":",
+      "        expect ${3:valor} is ${4:esperado}"
+    ],
+    "description": "Suíte de testes"
+  },
+  "crucible completo": {
+    "prefix": "cruciblefull",
+    "body": [
+      "crucible \"${1:Nome}\" tagged \"${2:rapido}\":",
+      "    setup:",
+      "        ${3:base} := ${4:valor}",
+      "",
+      "    teardown:",
+      "        ${5:expect 1 is 1}",
+      "",
+      "    fixture ${6:recurso}():",
+      "        ${7:r} := ${8:preparar()}",
+      "        provide ${7:r}",
+      "        ${7:r}.fechar()",
+      "",
+      "    trial \"${9:caso}\":",
+      "        expect ${10:valor} is ${11:esperado}",
+      "",
+      "    trial \"${12:erro esperado}\":",
+      "        expect(lambda => ${13:arriscado()}).to_raise(${14:RuntimeError})",
+      "",
+      "    trial \"${15:adiado}\" pending \"${16:motivo}\":",
+      "        expect 1 is 1"
+    ],
+    "description": "Suíte completa com ganchos e fixture"
+  },
+  "trial": {
+    "prefix": "trial",
+    "body": [
+      "trial \"${1:o que deve acontecer}\":",
+      "    expect ${2:valor} is ${3:esperado}"
+    ],
+    "description": "Um caso de teste"
+  },
+  "trial parametrizado": {
+    "prefix": "trialover",
+    "body": [
+      "trial \"${1:vale para todos}\" over [${2:1, 2, 3}]:",
+      "    expect caso ${3:bigger} 0"
+    ],
+    "description": "Um caso por linha da tabela"
+  },
+  "trial com prazo": {
+    "prefix": "trialwithin",
+    "body": [
+      "trial \"${1:rápido}\" within ${2:100}:",
+      "    ${3:out \"aqui\"}"
+    ],
+    "description": "Falha se passar do prazo"
+  },
+  "expect encadeado": {
+    "prefix": "expect",
+    "body": [
+      "expect(${1:valor}).to_be(${2:esperado})"
+    ],
+    "description": "Expectativa encadeada"
+  },
+  "expect erro": {
+    "prefix": "expectraise",
+    "body": [
+      "expect(lambda => ${1:arriscado()}).to_raise(${2:RuntimeError})"
+    ],
+    "description": "Espera um erro"
+  },
+  "setup": {
+    "prefix": "setup",
+    "body": [
+      "setup:",
+      "    ${1:base} := ${2:valor}"
+    ],
+    "description": "Roda antes de cada trial"
+  },
+  "fixture": {
+    "prefix": "fixture",
+    "body": [
+      "fixture ${1:nome}():",
+      "    ${2:r} := ${3:preparar()}",
+      "    provide ${2:r}",
+      "    ${2:r}.fechar()"
+    ],
+    "description": "Preparo e limpeza juntos"
+  },
+  "bench": {
+    "prefix": "bench",
+    "body": [
+      "bench \"${1:nome}\" times ${2:1000}:",
+      "    ${3:x := 1 + 1}"
+    ],
+    "description": "Benchmark com p95"
+  },
+  "mock": {
+    "prefix": "mock",
+    "body": [
+      "m := Crucible.mock(\"${1:servico}\")",
+      "m.quando(\"${2:metodo}\").devolve(${3:valor})"
+    ],
+    "description": "Dublê programado"
+  },
+  "conectar": {
+    "prefix": "forgeconn",
+    "body": [
+      "adopt Forge",
+      "",
+      "db := Forge.conectar(\"${1|postgres://usuario:senha@localhost:5432/app,mysql://root@localhost/app,mongodb://localhost/app,redis://localhost,dados.db|}\")"
+    ],
+    "description": "Conecta a um banco"
+  },
+  "consulta": {
+    "prefix": "forgequery",
+    "body": [
+      "Forge.de(db, \"${1:tabela}\")",
+      "    .onde(\"${2:coluna}\", \"${3|=,!=,<,<=,>,>=,like,in|}\", ${4:valor})",
+      "    .ordenar(\"${5:coluna}\")",
+      "    .limite(${6:20})",
+      "    .buscar()"
+    ],
+    "description": "Consulta com o construtor"
+  },
+  "paginação": {
+    "prefix": "forgepage",
+    "body": [
+      "pagina := Forge.de(db, \"${1:tabela}\").paginar(${2:1}, ${3:20})",
+      "out pagina[\"linhas\"], pagina[\"paginas\"]"
+    ],
+    "description": "Consulta paginada"
+  },
+  "inserir": {
+    "prefix": "forgeinsert",
+    "body": [
+      "Forge.de(db, \"${1:tabela}\").inserir({",
+      "    \"${2:coluna}\": ${3:valor}",
+      "})"
+    ],
+    "description": "Inserção parametrizada"
+  },
+  "transação": {
+    "prefix": "forgetx",
+    "body": [
+      "Forge.transacao(db, lambda c => ${1:c.executar(\"update contas set saldo = 0\")})"
+    ],
+    "description": "Transação que desfaz sozinha no erro"
+  },
+  "modelo": {
+    "prefix": "forgemodel",
+    "body": [
+      "Usuario := Forge.modelo(\"${1:Usuario}\", {",
+      "    \"id\":    {\"tipo\": \"Serial\"},",
+      "    \"${2:email}\": {\"tipo\": \"Texto\", \"obrigatorio\": yes, \"unico\": yes,",
+      "              \"validacoes\": [\"email\"]},",
+      "    \"${3:idade}\": {\"tipo\": \"Inteiro\", \"padrao\": 0,",
+      "              \"validacoes\": [[\"minimo\", 0], [\"maximo\", 130]]}",
+      "}, {\"conexao\": db, \"marcas_de_tempo\": yes})",
+      "",
+      "Forge.migrar_tudo(db)"
+    ],
+    "description": "Modelo do ORM com validação"
+  },
+  "pool": {
+    "prefix": "forgepool",
+    "body": [
+      "pool := Forge.pool(\"${1:postgres://localhost/app}\", ${2:5})"
+    ],
+    "description": "Pool de conexões"
+  },
+  "server": {
+    "prefix": "server",
+    "body": [
+      "server ${1:app} on ${2:8080}:",
+      "    route GET \"/\":",
+      "        respond \"${3:olá}\"",
+      "",
+      "ignite ${1:app}"
+    ],
+    "description": "Servidor web"
+  },
+  "route": {
+    "prefix": "route",
+    "body": [
+      "route ${1|GET,POST,PUT,PATCH,DELETE|} \"${2:/caminho}\":",
+      "    respond ${3:json} ${4:dados}"
+    ],
+    "description": "Rota"
+  },
+  "route com parâmetro": {
+    "prefix": "routep",
+    "body": [
+      "route GET \"/${1:recurso}/:${2:id}\":",
+      "    respond json ${3:buscar}(params.${2:id})"
+    ],
+    "description": "Rota com parâmetro"
+  },
+  "CRUD REST": {
+    "prefix": "crud",
+    "body": [
+      "route GET \"/${1:itens}\":",
+      "    respond json ${2:listar}()",
+      "",
+      "route GET \"/${1:itens}/:id\":",
+      "    ${3:item} := ${4:buscar}(params.id)",
+      "    given ${3:item} is void:",
+      "        respond 404, {\"erro\": \"não encontrado\"}",
+      "    respond json ${3:item}",
+      "",
+      "route POST \"/${1:itens}\":",
+      "    dados := req.json()",
+      "    respond 201, json ${5:criar}(dados)",
+      "",
+      "route PUT \"/${1:itens}/:id\":",
+      "    respond json ${6:atualizar}(params.id, req.json())",
+      "",
+      "route DELETE \"/${1:itens}/:id\":",
+      "    ${7:remover}(params.id)",
+      "    respond 204, \"\""
+    ],
+    "description": "CRUD REST completo"
+  },
+  "middleware": {
+    "prefix": "middleware",
+    "body": [
+      "action ${1:registrar}(req, proximo):",
+      "    ${2:out req.caminho}",
+      "    yield proximo(req)",
+      "",
+      "server ${3:app} on ${4:8080}:",
+      "    middleware ${1:registrar}"
+    ],
+    "description": "Middleware: uma ação, ligada no bloco server"
+  },
+  "render": {
+    "prefix": "render",
+    "body": [
+      "render \"${1:pagina.html}\" with {\"${2:chave}\": ${3:valor}}"
+    ],
+    "description": "Renderiza template"
+  },
+  "planilha": {
+    "prefix": "excel",
+    "body": [
+      "adopt Arcane.Excel as Excel",
+      "",
+      "livro := Excel.novo()",
+      "Excel.escrever(livro, \"${1:Planilha}\", [",
+      "    [\"${2:Nome}\", \"${3:Valor}\"],",
+      "    [\"${4:a}\", ${5:1}]",
+      "])",
+      "Excel.salvar(livro, \"${6:saida.xlsx}\")"
+    ],
+    "description": "Gera .xlsx"
+  },
+  "thread": {
+    "prefix": "thread",
+    "body": [
+      "thread:",
+      "    ${1:out \"em paralelo\"}"
+    ],
+    "description": "Thread"
+  },
+  "canal": {
+    "prefix": "channel",
+    "body": [
+      "channel ${1:fila}",
+      "",
+      "thread:",
+      "    ${1:fila}.enviar(${2:valor})",
+      "",
+      "out ${1:fila}.receber()"
+    ],
+    "description": "Canal entre threads"
+  },
+  "teste por propriedade": {
+    "prefix": "forall",
+    "body": [
+      "Crucible.forall(Crucible.integers(0, 1000), lambda ${1:n}: ${2:condicao})"
+    ],
+    "description": "Teste por propriedade"
+  },
+  "propriedade (get)": {
+    "prefix": "get",
+    "body": [
+      "get ${1:nome}():",
+      "    yield self.${2:campo}"
+    ],
+    "description": "Propriedade só de leitura"
+  },
+  "painel Vitrine": {
+    "prefix": "vitrine",
+    "body": [
+      "adopt Arcane.Vitrine as V",
+      "",
+      "action ${1:painel}():",
+      "    V.titulo(\"${2:Título}\", icone := \"📊\")",
+      "    ${3:regiao} := V.escolha(\"${4:Região}\", ${5:opcoes})",
+      "",
+      "    colunas := V.colunas(3)",
+      "    colunas[0].metrica(\"${6:Receita}\", ${7:valor})",
+      "",
+      "    V.grafico_barras(${8:dados}, x := \"${9:mes}\")",
+      "",
+      "V.rodar(${1:painel}, porta := 8501)"
+    ],
+    "description": "Um painel Vitrine completo"
+  },
+  "componente Vitrine": {
+    "prefix": "vcomp",
+    "body": [
+      "action ${1:cartao_de}(${2:dados}):",
+      "    caixa := V.cartao(\"${3:Título}\")",
+      "    caixa.metrica(\"${4:Rótulo}\", ${2:dados}[\"${5:campo}\"])"
+    ],
+    "description": "Um componente reaproveitável"
+  },
+  "cache da Vitrine": {
+    "prefix": "vcache",
+    "body": [
+      "mark @V.cache(validade := ${1:120})",
+      "action ${2:carregar}(${3:chave}):",
+      "    yield ${4:consultar(chave)}"
+    ],
+    "description": "Uma consulta em cache — o painel roda inteiro a cada clique"
+  },
+  "formulário Vitrine": {
+    "prefix": "vform",
+    "body": [
+      "forma := V.formulario(\"${1:cadastro}\")",
+      "${2:nome} := forma.entrada(\"${3:Nome}\")",
+      "",
+      "given forma.enviar(\"${4:Salvar}\"):",
+      "    ${5:salvar(nome)}",
+      "    V.sucesso(\"${6:Pronto.}\")"
+    ],
+    "description": "Um formulário — os valores só chegam no envio"
+  },
+  "login da Vitrine": {
+    "prefix": "vlogin",
+    "body": [
+      "action ${1:conferir}(usuario, senha):",
+      "    linha := Banco.query_one(db,",
+      "        \"SELECT * FROM usuarios WHERE email = ?\", [usuario])",
+      "    given linha is not void and Crypto.conferir_senha(senha, linha[\"hash\"]):",
+      "        yield {\"nome\": linha[\"nome\"], \"papel\": linha[\"papel\"]}",
+      "    yield void",
+      "",
+      "V.autenticacao(${1:conferir}, {\"admin\": [\"ver\", \"editar\"]})"
+    ],
+    "description": "Autenticação da Vitrine"
+  },
+  "teste de painel": {
+    "prefix": "vteste",
+    "body": [
+      "t := V.testar(${1:painel})",
+      "t.selecionar(\"${2:Região}\", \"${3:Norte}\")",
+      "assert t.metrica(\"${4:Receita}\") is not void",
+      "assert not t.falhou()"
+    ],
+    "description": "Testar uma página sem navegador"
+  },
+  "upload no Kiln": {
+    "prefix": "kupload",
+    "body": [
+      "route POST \"${1:/importar}\":",
+      "    arquivo := Kiln.upload(req, \"${2:planilha}\")",
+      "    given arquivo is void:",
+      "        respond 400 json {\"erro\": \"nenhum arquivo\"}",
+      "",
+      "    gravado := Kiln.salvar_upload(arquivo, \"${3:envios}\",",
+      "                                  tipos := [\"${4:.csv}\"],",
+      "                                  limite := 5242880)",
+      "    respond json {\"em\": gravado[\"caminho\"]}"
+    ],
+    "description": "Receber arquivo, com as três recusas"
+  },
+  "SSE no Kiln": {
+    "prefix": "ksse",
+    "body": [
+      "action ${1:progresso}(fluxo):",
+      "    cycle i from 1 to ${2:total}:",
+      "        given not fluxo.aberto:",
+      "            halt",
+      "        fluxo.enviar({\"feitos\": i}, tipo := \"${3:progresso}\")",
+      "    fluxo.enviar({\"ok\": yes}, tipo := \"fim\")",
+      "",
+      "server ${4:app} on 8080:",
+      "    route GET \"${5:/eventos}\":",
+      "        respond Kiln.sse(${1:progresso})"
+    ],
+    "description": "Uma resposta que não termina — o servidor empurra"
+  },
+  "WebSocket no Kiln": {
+    "prefix": "kws",
+    "body": [
+      "sala := Kiln.sala(\"${1:chat}\")",
+      "",
+      "action ${2:conversa}(req, ws):",
+      "    sala.entrar(ws)",
+      "    ws.enviar({\"bem_vindo\": ws.id, \"na_sala\": sala.quantos()})",
+      "    persist ws.aberto:",
+      "        msg := ws.receber(prazo := 60)",
+      "        given msg is void or msg is \"sair\":",
+      "            halt",
+      "        sala.transmitir({\"de\": ws.id, \"texto\": msg}, exceto := ws)",
+      "    sala.sair(ws)",
+      "",
+      "Kiln.ws(app, \"${3:/ws}\", ${2:conversa})"
+    ],
+    "description": "WebSocket com sala — os dois falam"
+  },
+  "stream no Kiln": {
+    "prefix": "kstream",
+    "body": [
+      "action ${1:exportar}(fluxo):",
+      "    fluxo.escrever(\"${2:id,valor}\\n\")",
+      "    cycle linha in ${3:linhas}:",
+      "        fluxo.escrever($\"{linha[\"id\"]},{linha[\"valor\"]}\\n\")",
+      "",
+      "server ${4:app} on 8080:",
+      "    route GET \"${5:/export.csv}\":",
+      "        respond Kiln.stream(${1:exportar}, \"text/csv\")"
+    ],
+    "description": "Um arquivo grande, sem montar na memória"
+  },
+  "transação de banco": {
+    "prefix": "btrans",
+    "body": [
+      "action ${1:operacao}(${2:args}):",
+      "    action corpo():",
+      "        // erro aqui desfaz TUDO",
+      "        yield ${3:resultado}",
+      "",
+      "    yield Banco.transacao(db, corpo)"
+    ],
+    "description": "A operação inteira, ou nenhuma"
+  },
+  "upsert": {
+    "prefix": "bupsert",
+    "body": [
+      "Banco.upsert(db, \"${1:produtos}\", {",
+      "    \"${2:sku}\": ${3:sku},",
+      "    \"${4:nome}\": ${5:nome}",
+      "}, \"${2:sku}\")"
+    ],
+    "description": "Insere ou atualiza — não duplica"
+  },
+  "baixa de estoque": {
+    "prefix": "bincr",
+    "body": [
+      "Banco.increment(db, \"${1:produtos}\", \"${2:estoque}\",",
+      "                -${3:quantidade}, {\"id\": ${4:id}})"
+    ],
+    "description": "A soma no banco, não na memória"
+  },
+  "relatório agrupado": {
+    "prefix": "bagg",
+    "body": [
+      "Banco.aggregate(db, \"${1:vendas}\", {",
+      "    \"${2:receita}\": [\"sum\", \"${3:valor}\"],",
+      "    \"${4:quantas}\": [\"count\", \"*\"]",
+      "}, group_by := \"${5:vendedor}\", order_by := \"${2:receita} DESC\")"
+    ],
+    "description": "Relatório sem escrever SQL"
+  },
+  "listagem paginada": {
+    "prefix": "bpag",
+    "body": [
+      "pagina := Banco.paginate(db, \"${1:produtos}\",",
+      "                         ${2:numero}, ${3:20},",
+      "                         order_by := \"${4:nome}\")",
+      "// pagina[\"itens\"], [\"total\"], [\"paginas\"], [\"tem_proxima\"]"
+    ],
+    "description": "Uma fatia, com o que a tela precisa"
+  },
+  "busca textual": {
+    "prefix": "bbusca",
+    "body": [
+      "Banco.create_search(db, \"${1:produtos}\", [\"${2:nome}\"])",
+      "achados := Banco.search(db, \"${1:produtos}\", ${3:termo})"
+    ],
+    "description": "FTS5 — LIKE %x% varre a tabela inteira"
+  },
+  "migração": {
+    "prefix": "bmig",
+    "body": [
+      "steady MIGRACOES := [",
+      "    {",
+      "        \"version\": ${1:1},",
+      "        \"description\": \"${2:o que muda}\",",
+      "        \"up\": \"${3:CREATE TABLE x (id INTEGER PRIMARY KEY);}\",",
+      "        \"down\": \"${4:DROP TABLE x;}\"",
+      "    }",
+      "]",
+      "",
+      "Banco.migrate(db, MIGRACOES)"
+    ],
+    "description": "Mudar o schema sem perder dado"
+  },
+  "instantâneo": {
+    "prefix": "snapshot",
+    "body": [
+      "trial \"${1:o relatorio nao muda sem aviso}\":",
+      "    Crucible.snapshot(\"${2:relatorio}\", ${3:gerar_relatorio()})"
+    ],
+    "description": "Para o que é grande demais para escrever à mão"
+  },
+  "banco isolado": {
+    "prefix": "cbanco",
+    "body": [
+      "crucible \"${1:cadastro}\":",
+      "    Crucible.before(lambda suite: Crucible.banco(db))",
+      "",
+      "    trial \"${2:grava}\":",
+      "        // a transação se desfaz no fim do trial",
+      "        Crucible.expect(${3:Banco.count(db, \"livros\")}).to_be(${4:1})"
+    ],
+    "description": "Um teste que grava não é visto pelo seguinte"
+  },
+  "teste instável": {
+    "prefix": "cflaky",
+    "body": [
+      "r := Crucible.flaky(lambda: ${1:consultar()}, ${2:3}, ${3:0.5})",
+      "Crucible.expect(r[\"ok\"]).to_be(yes)"
+    ],
+    "description": "Para rede e relógio — não para esconder bug"
+  },
+  "tipo refinado": {
+    "prefix": "type",
+    "body": [
+      "type ${1:Positivo} := ${2:Integer} where ${3:valor bigger 0}",
+      "$0"
+    ],
+    "description": "Tipo com regra (where): conferido em toda fronteira — declaração, parâmetro, retorno e campo"
+  },
+  "tipo opaco": {
+    "prefix": "opaque",
+    "body": [
+      "opaque type ${1:Cpf} := ${2:String} where ${3:len(valor) is 11}",
+      "${4:doc} := ${1:Cpf}(${5:\"12345678901\"})",
+      "$0"
+    ],
+    "description": "Tipo opaco: embrulha o valor, e um String comum não passa onde se pede um Cpf"
+  },
+  "tipo união de literais": {
+    "prefix": "typeu",
+    "body": [
+      "type ${1:Estado} := \"${2:ativo}\" | \"${3:inativo}\"",
+      "$0"
+    ],
+    "description": "Só aceita estes valores; o check acusa um literal fora da lista"
+  },
+  "tupla tipada": {
+    "prefix": "tupla",
+    "body": [
+      "${1:par}: Tuple<${2:Integer}, ${3:String}> := (${4:1}, ${5:\"a\"})",
+      "$0"
+    ],
+    "description": "Tupla: uma forma com um tipo por posição"
+  },
+  "conjunto": {
+    "prefix": "conjunto",
+    "body": [
+      "${1:vistos} := {${2:1, 2, 3}}",
+      "$0"
+    ],
+    "description": "Set: {1, 2}. O conjunto vazio é set(); {} é vault"
+  },
+  "decimal exato": {
+    "prefix": "dec",
+    "body": [
+      "${1:preco} := ${2:19.99}d",
+      "$0"
+    ],
+    "description": "Literal Decimal (sufixo d): 0.1d + 0.2d is 0.3d, sem arredondamento binário"
+  },
+  "laço sobre chave e valor": {
+    "prefix": "cyclekv",
+    "body": [
+      "cycle ${1:chave}, ${2:valor} in ${3:{\"a\": 1}}:",
+      "\tout $\"{${1:chave}} = {${2:valor}}\"",
+      "$0"
+    ],
+    "description": "Percorre os pares de um vault"
+  },
+  "laço com rótulo": {
+    "prefix": "cyclelabel",
+    "body": [
+      "cycle ${1:linha} in ${2:[[1, 2], [3, 4]]} as ${3:fora}:",
+      "\tcycle ${4:valor} in ${1:linha}:",
+      "\t\tgiven ${5:valor bigger 2}:",
+      "\t\t\thalt ${3:fora}",
+      "$0"
+    ],
+    "description": "halt/skip com rótulo: sai do laço de fora de dentro do laço de dentro"
+  },
+  "defer": {
+    "prefix": "defer",
+    "body": [
+      "defer ${1:out \"limpeza\"}",
+      "$0"
+    ],
+    "description": "Roda na saída da ação (ou do programa), mesmo se houver erro"
+  },
+  "parallel": {
+    "prefix": "parallel",
+    "body": [
+      "parallel:",
+      "\t${1:a} := ${2:len([1, 2])}",
+      "\t${3:b} := ${4:len([3])}",
+      "$0"
+    ],
+    "description": "Cada instrução numa thread; espera todas, e o erro sobe na linha do bloco"
+  },
+  "parallel em processos": {
+    "prefix": "parallelp",
+    "body": [
+      "parallel processos:",
+      "\t${1:a} := ${2:abs(-1)}",
+      "\t${3:b} := ${4:abs(-2)}",
+      "$0"
+    ],
+    "description": "Cada chamada num processo: usa os núcleos de verdade para trabalho de CPU"
+  },
+  "ação assíncrona": {
+    "prefix": "async",
+    "body": [
+      "async action ${1:buscar}(${2:id}):",
+      "\tyield ${3:{\"id\": id}}",
+      "",
+      "${4:r} := await ${1:buscar}(${5:7})",
+      "$0"
+    ],
+    "description": "async/await: concorrência real para entrada e saída"
+  },
+  "contrato da ação": {
+    "prefix": "promises",
+    "body": [
+      "action ${1:dobro}(${2:x}):",
+      "\tpromises outcome ${3:bigger_eq x}",
+      "\tyield ${4:x * 2}",
+      "$0"
+    ],
+    "description": "Pós-condição: conferida na saída, com 'outcome' e 'before(expr)'"
+  },
+  "invariante": {
+    "prefix": "invariant",
+    "body": [
+      "blueprint ${1:Conta}:",
+      "\tinvariant ${2:self.saldo bigger_eq 0.0}",
+      "",
+      "\taction setup(${3:inicial}):",
+      "\t\tself.saldo := ${3:inicial}",
+      "$0"
+    ],
+    "description": "Invariante do blueprint: cobrada ao fim de cada chamada de fora"
+  },
+  "sobrecarga": {
+    "prefix": "overload",
+    "body": [
+      "overload action ${1:formatar}(${2:valor}: Integer):",
+      "\tyield $\"{${2:valor}}\"",
+      "overload action ${1:formatar}(${2:valor}: Float):",
+      "\tyield $\"{${2:valor}:.2f}\"",
+      "$0"
+    ],
+    "description": "A mesma ação com tipos de parâmetro diferentes"
+  },
+  "blueprint genérico": {
+    "prefix": "bpgen",
+    "body": [
+      "blueprint ${1:Pilha}<T>:",
+      "\titens: Cluster<T> := []",
+      "",
+      "\taction por(${2:x}):",
+      "\t\tself.itens.append(${2:x})",
+      "$0"
+    ],
+    "description": "Blueprint com parâmetro de tipo: Pilha<Integer> é cobrado em execução e no check"
+  },
+  "adopt da raiz": {
+    "prefix": "adoptraiz",
+    "body": [
+      "adopt @/${1:lib/util} as ${2:U}",
+      "$0"
+    ],
+    "description": "Importa a partir da raiz do projeto (a pasta do forge.toml)"
+  },
+  "adopt tudo": {
+    "prefix": "adoptall",
+    "body": [
+      "adopt * from ${1:./modulo}",
+      "$0"
+    ],
+    "description": "Traz todos os nomes exportados (nunca os que começam com _)"
+  },
+  "relay de outro módulo": {
+    "prefix": "relayfrom",
+    "body": [
+      "relay {${1:a}, ${2:b} as ${3:c}} from ${4:./modulo}",
+      "$0"
+    ],
+    "description": "Fachada: reexporta nomes de outro arquivo, com ou sem apelido"
+  },
+  "resultado como valor": {
+    "prefix": "resultado",
+    "body": [
+      "adopt Arcane.Resultado as Res",
+      "",
+      "action ${1:dividir}(a, b):",
+      "\tgiven b is 0:",
+      "\t\tyield Res.falha(\"${2:divisao por zero}\")",
+      "\tyield Res.ok(a / b)",
+      "",
+      "${3:r} := ${1:dividir}(10, 2)",
+      "given ${3:r}.deu_certo():",
+      "\tout ${3:r}.valor()",
+      "$0"
+    ],
+    "description": "A falha como valor (ok/falha), sem monitor em volta de cada chamada"
+  },
+  "quadro: agrupar e resumir": {
+    "prefix": "quadro",
+    "body": [
+      "adopt Arcane.Quadro as Q",
+      "",
+      "${1:vendas} := Q.de_vaults([",
+      "\t{\"${2:produto}\": \"cafe\", \"${3:valor}\": 120.0},",
+      "\t{\"${2:produto}\": \"cha\", \"${3:valor}\": 60.0}",
+      "])",
+      "${4:resumo} := ${1:vendas}",
+      "\t>> onde ${3:valor} bigger 0",
+      "\t>> agrupar ${2:produto}",
+      "\t>> resumir {\"${3:valor}\": \"soma\"}",
+      "\t>> ordenar ${3:valor} desc",
+      "$0"
+    ],
+    "description": "Tabela de dados com os verbos do pipeline: onde, agrupar, resumir, ordenar"
+  },
+  "Ação com parâmetro do resto (1.2.0)": {
+    "prefix": "resto",
+    "body": [
+      "action ${1:total}(${2:primeiro}, ...${3:outros}):",
+      "    yield ${2:primeiro} + sum(${3:outros})"
+    ],
+    "description": "Ação com parâmetro do resto (1.2.0)"
+  },
+  "Adota um módulo da biblioteca": {
+    "prefix": "adoptmod",
+    "body": [
+      "adopt Arcane.${1|Math,Text,Time,IO,OS,Crypto,Regex,Excel,Database,Quadro,Telegram,Vitrine,Http,Async,Logging|} as ${2:M}"
+    ],
+    "description": "Adota um módulo da biblioteca"
+  },
+  "Lê uma variável do ambiente": {
+    "prefix": "env",
+    "body": [
+      "adopt Arcane.OS as OS",
+      "",
+      "steady ${1:TOKEN} := OS.get_env(\"${2:TOKEN}\", \"\")",
+      "assert ${1:TOKEN} isnt \"\", \"defina ${2:TOKEN} no ambiente\""
+    ],
+    "description": "Lê uma variável do ambiente"
+  },
+  "Record com invariante (1.2.0)": {
+    "prefix": "recordinv",
+    "body": [
+      "record ${1:Periodo}:",
+      "    ${2:de}: ${3:Integer}",
+      "    ${4:ate}: ${3:Integer}",
+      "    invariant self.${2:de} smaller self.${4:ate}, \"${5:o fim vem depois do começo}\""
+    ],
+    "description": "Record com invariante (1.2.0)"
+  },
+  "Ação que confere o tipo dos itens (1.2.0)": {
+    "prefix": "genericofuncao",
+    "body": [
+      "action ${1:somar}(${2:itens}: Cluster<${3:Integer}>) -> ${3:Integer}:",
+      "    yield sum(${2:itens})"
+    ],
+    "description": "Ação que confere o tipo dos itens (1.2.0)"
+  },
+  "Um programa com ponto de entrada": {
+    "prefix": "principal",
+    "body": [
+      "action principal():",
+      "    ${1:out \"pronto\"}",
+      "",
+      "principal()"
+    ],
+    "description": "Um programa com ponto de entrada"
+  },
+  "Silencia uma regra nesta linha": {
+    "prefix": "permitir",
+    "body": [
+      "// df: permitir ${1|segredo-no-codigo,sql-concatenado,division-by-zero,camada-proibida,recurso-vazado|}"
+    ],
+    "description": "Silencia uma regra nesta linha"
+  },
+  "Assina e confere um documento": {
+    "prefix": "assinar",
+    "body": [
+      "adopt Arcane.Assinatura as A",
+      "",
+      "par := A.gerar_par()",
+      "assinatura := A.assinar_com(par, \"${1:documento}\")",
+      "assert A.conferir_com(A.so_publica(par), \"${1:documento}\", assinatura)"
+    ],
+    "description": "Assina e confere um documento"
+  },
+  "Token assinado, com emissor, destino e prazo": {
+    "prefix": "fichaacesso",
+    "body": [
+      "adopt Arcane.Assinatura as A",
+      "",
+      "par := A.gerar_par()",
+      "ficha := A.emitir_token(par, {\"sub\": \"${1:ana}\", \"iss\": \"${2:loja}\", \"aud\": \"${3:estoque}\"}, ${4:600})",
+      "r := A.conferir_token([A.so_publica(par)], ficha, \"${2:loja}\", \"${3:estoque}\")",
+      "assert r[\"valido\"], r[\"motivo\"]"
+    ],
+    "description": "Token assinado, com emissor, destino e prazo"
+  },
+  "Cadastro e entrada com chave de acesso (passkey)": {
+    "prefix": "passkey",
+    "body": [
+      "adopt Arcane.Passkeys as P",
+      "",
+      "steady ORIGEM := \"https://${1:loja.com.br}\"",
+      "aparelho := P.aparelho(ORIGEM)",
+      "pedido := P.opcoes_de_registro(\"${1:loja.com.br}\", \"${2:Loja}\", \"7\", \"ana\")",
+      "credencial := P.conferir_registro(aparelho.cadastrar(pedido), pedido[\"desafio\"], ORIGEM, \"${1:loja.com.br}\")",
+      "ida := P.opcoes_de_entrada(\"${1:loja.com.br}\", [credencial])",
+      "P.conferir_entrada(aparelho.entrar(ida), credencial, ida[\"desafio\"], ORIGEM, \"${1:loja.com.br}\")",
+      "out \"entrou\""
+    ],
+    "description": "Cadastro e entrada com chave de acesso (passkey)"
+  },
+  "Começa o login com Google, Microsoft ou outro": {
+    "prefix": "openid",
+    "body": [
+      "adopt Arcane.OpenID as OpenID",
+      "",
+      "provedor := OpenID.provedor(OpenID.EMISSORES[\"${1|google,microsoft|}\"])",
+      "ida := OpenID.comecar(provedor, \"${2:cliente}\", \"https://${3:meusite.com}/voltar\")"
+    ],
+    "description": "Começa o login com Google, Microsoft ou outro"
+  },
+  "Política de conteúdo com nonce": {
+    "prefix": "csp",
+    "body": [
+      "adopt Arcane.Cabecalhos as Cab",
+      "",
+      "nonce := Cab.nonce()",
+      "politica := Cab.csp({\"default-src\": [\"'self'\"], \"script-src\": [\"'self'\"], \"object-src\": [\"'none'\"], \"base-uri\": [\"'self'\"], \"frame-ancestors\": [\"'none'\"]}, nonce)",
+      "out politica"
+    ],
+    "description": "Política de conteúdo com nonce"
+  },
+  "Dá nota aos cabeçalhos de um site": {
+    "prefix": "auditarsite",
+    "body": [
+      "adopt Arcane.Cabecalhos as Cab",
+      "",
+      "r := Cab.auditar_site(\"https://${1:meusite.com}\")",
+      "out r[\"nota\"], r[\"pontos\"]"
+    ],
+    "description": "Dá nota aos cabeçalhos de um site"
+  },
+  "Confere o certificado de um servidor": {
+    "prefix": "certificado",
+    "body": [
+      "adopt Arcane.Certificados as Cert",
+      "",
+      "cert := Cert.buscar_certificado(\"${1:meusite.com}\")",
+      "cycle p in Cert.problemas(cert, \"${1:meusite.com}\"):",
+      "    out p"
+    ],
+    "description": "Confere o certificado de um servidor"
+  },
+  "Procura falha conhecida nas dependências": {
+    "prefix": "dependencias",
+    "body": [
+      "adopt Arcane.Vulnerabilidades as V",
+      "",
+      "falhas := V.consultar(V.ler_dependencias(\"${1:package-lock.json}\"))",
+      "cycle f in V.priorizar(falhas):",
+      "    out f"
+    ],
+    "description": "Procura falha conhecida nas dependências"
+  },
+  "App Kiln com cabeçalhos, CSRF e limite de pedidos": {
+    "prefix": "kseguro",
+    "body": [
+      "adopt Arcane.Kiln as Kiln",
+      "adopt Arcane.OS as OS",
+      "",
+      "steady SEGREDO := OS.get_env(\"SEGREDO\", \"\")",
+      "app := Kiln.app(\"${1:loja}\")",
+      "Kiln.use(app, Kiln.rate_limit(${2:60}, 60))",
+      "Kiln.use(app, Kiln.csrf(SEGREDO))",
+      "Kiln.after(app, Kiln.secure_headers(hsts := yes))",
+      "Kiln.get(app, \"/\", lambda _r => Kiln.html(\"<h1>${3:oi}</h1>\"))"
+    ],
+    "description": "App Kiln com cabeçalhos, CSRF e limite de pedidos"
+  },
+  "HTTPS com certificado automático (1.2.0)": {
+    "prefix": "khttps",
+    "body": [
+      "Kiln.https_automatico(${1:app}, [\"${2:loja.com.br}\"], {\"email\": \"${3:voce@loja.com.br}\", \"termos\": yes})"
+    ],
+    "description": "HTTPS com certificado automático (1.2.0)"
+  },
+  "Sessões que sobrevivem a um reinício (1.2.0)": {
+    "prefix": "ksessoes",
+    "body": [
+      "Kiln.sessoes(${1:app}, onde := \"${2:sessoes.db}\", dias := ${3:7})"
+    ],
+    "description": "Sessões que sobrevivem a um reinício (1.2.0)"
+  },
+  "O IP certo atrás de um proxy (1.2.0)": {
+    "prefix": "kproxy",
+    "body": [
+      "Kiln.atras_de_proxy(${1:app})"
+    ],
+    "description": "O IP certo atrás de um proxy (1.2.0)"
+  },
+  "Serve o Kiln por WSGI (1.2.0)": {
+    "prefix": "kwsgi",
+    "body": [
+      "aplicacao := Kiln.wsgi(${1:app})"
+    ],
+    "description": "Serve o Kiln por WSGI (1.2.0)"
+  },
+  "Libera outro site a chamar a API": {
+    "prefix": "kcors",
+    "body": [
+      "Kiln.use(${1:app}, Kiln.cors(\"https://${2:painel.loja.com}\"))"
+    ],
+    "description": "Libera outro site a chamar a API"
+  },
+  "Testa uma rota sem abrir porta": {
+    "prefix": "ktest",
+    "body": [
+      "r := Kiln.test(${1:app}, \"${2|GET,POST,PUT,DELETE|}\", \"${3:/}\")",
+      "assert r[\"status\"] is ${4:200}"
+    ],
+    "description": "Testa uma rota sem abrir porta"
+  },
+  "Bot de Telegram com comando e botões": {
+    "prefix": "tgbot",
+    "body": [
+      "adopt Arcane.Telegram as Tg",
+      "adopt Arcane.OS as OS",
+      "",
+      "bot := Tg.app(OS.get_env(\"TELEGRAM_TOKEN\", \"\"))",
+      "",
+      "action inicio(ctx):",
+      "    ctx.responder($\"Olá, {ctx.nome()}!\", teclado := Tg.botoes([[Tg.botao(\"${1:Ver}\", dados := \"${2:ver}\")]]))",
+      "",
+      "bot.comando(\"start\", inicio, ajuda := \"Começar\")",
+      "bot.botao(\"${2:ver}\", lambda ctx => ctx.responder(\"${3:Aqui está}\"))"
+    ],
+    "description": "Bot de Telegram com comando e botões"
+  },
+  "Conversa em etapas no Telegram": {
+    "prefix": "tgconversa",
+    "body": [
+      "${1:pedido} := bot.conversa(\"${1:pedido}\", [",
+      "        {\"guarda\": \"${2:nome}\", \"pergunta\": \"${3:Qual é o seu nome?}\",",
+      "            \"valida\": lambda texto => len(texto.strip()) bigger 1, \"erro\": \"${4:Preciso de um nome.}\"}])",
+      "",
+      "action fechar(ctx, respostas):",
+      "    ctx.responder($\"Certo, {respostas['${2:nome}']}.\")",
+      "",
+      "${1:pedido}.ao_terminar(fechar)"
+    ],
+    "description": "Conversa em etapas no Telegram"
+  },
+  "A memória do bot no banco (1.2.0)": {
+    "prefix": "tgbanco",
+    "body": [
+      "bot := Tg.app(${1:token}, estado := Tg.estado_em_banco(${2:db}))"
+    ],
+    "description": "A memória do bot no banco (1.2.0)"
+  },
+  "Endereço de um banco na nuvem (1.2.0)": {
+    "prefix": "fnuvem",
+    "body": [
+      "endereco := Forge.nuvem(\"${1:neon}\", {",
+      "    \"host\": \"${2:ep-exemplo.sa-east-1.aws.neon.tech}\",",
+      "    \"usuario\": OS.get_env(\"DB_USUARIO\", \"\"), \"senha\": OS.get_env(\"DB_SENHA\", \"\"),",
+      "    \"banco\": \"${3:loja}\", \"pool\": yes,",
+      "})",
+      "db := Forge.esperar(endereco)"
+    ],
+    "description": "Endereço de um banco na nuvem (1.2.0)"
+  },
+  "Fuzz: entradas estragadas (1.2.0)": {
+    "prefix": "cfuzz",
+    "body": [
+      "C.fuzz(${1:ler}, [\"${2:09:30}\"], ${3:300}, 1, [\"${4:Error}\"])"
+    ],
+    "description": "Fuzz: entradas estragadas (1.2.0)"
+  },
+  "Ida e volta: grava e lê igual (1.2.0)": {
+    "prefix": "cidaevolta",
+    "body": [
+      "C.ida_e_volta(${1:gravar}, ${2:ler}, C.clusters(C.textos_dificeis(), 5))"
+    ],
+    "description": "Ida e volta: grava e lê igual (1.2.0)"
+  },
+  "A versão nova responde como a antiga (1.2.0)": {
+    "prefix": "cequivale",
+    "body": [
+      "C.equivalentes(${1:nova}, ${2:antiga}, C.clusters(C.textos_dificeis(), 5))"
+    ],
+    "description": "A versão nova responde como a antiga (1.2.0)"
+  },
+  "Carga com limite de p95 (1.2.0)": {
+    "prefix": "ccarga",
+    "body": [
+      "r := C.carga(lambda => ${1:atender()}, usuarios := ${2:10}, voltas := ${3:20})",
+      "out r[\"pedidos\"], \"pedidos, p95 de\", r[\"p95\"]"
+    ],
+    "description": "Carga com limite de p95 (1.2.0)"
+  },
+  "Combinações que cobrem todo par (1.2.0)": {
+    "prefix": "cpares",
+    "body": [
+      "cycle caso in C.pares({\"${1:navegador}\": [\"${2:chrome}\", \"${3:safari}\"], \"${4:idioma}\": [\"pt\", \"en\"]}):",
+      "    out caso"
+    ],
+    "description": "Combinações que cobrem todo par (1.2.0)"
+  },
+  "Compara com o arquivo aprovado (1.2.0)": {
+    "prefix": "couro",
+    "body": [
+      "C.arquivo_de_ouro(\"${1:tests/ouro/recibo.txt}\", ${2:texto})"
+    ],
+    "description": "Compara com o arquivo aprovado (1.2.0)"
+  },
+  "Contador atômico na Vitrine (1.2.0)": {
+    "prefix": "vsoma",
+    "body": [
+      "given V.botao(\"${1:Somar}\"):",
+      "    V.estado.somar(\"${2:cliques}\")"
+    ],
+    "description": "Contador atômico na Vitrine (1.2.0)"
+  }
+}

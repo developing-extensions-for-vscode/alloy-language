@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  conferir:
+    name: Conferir e empacotar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      versao: ${{ steps.pacote.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Compilar
+        run: npm run vscode:prepublish
+      - name: Conferir a extensão
+        run: node scripts/verificar.mjs
+      - name: Empacotar
+        id: pacote
+        run: |
+          versao=$(node -p "require('./package.json').version")
+          npx --yes @vscode/vsce@3 package --out "dataforge-language-$versao.vsix"
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+      # passa o pacote para o próximo passo pelo cache, que não gasta a cota de arquivos da conta
+      - uses: actions/cache/save@v6
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          path: "*.vsix"
+          key: vsix-${{ github.run_id }}-${{ github.run_attempt }}
+
+  encaixe:
+    name: Encaixe
+    needs: conferir
+    if: always() && github.event_name != 'pull_request' && needs.conferir.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      id-token: write
+    env:
+      ENCAIXE_URL: https://lojaextensoes.sysresearch.com.br
+      VERSAO: ${{ needs.conferir.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v7
+      # O GitHub assina a identidade deste repositório e a loja devolve um token de 30 minutos.
+      # Nenhuma senha fica guardada aqui.
+      - name: Entrar na loja
+        run: |
+          jwt=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=encaixe" | jq -r .value)
+          echo "::add-mask::$jwt"
+          token=$(curl -fsS -X POST -H "Authorization: Bearer $jwt" "$ENCAIXE_URL/api/v1/ci/entrar" | jq -r .token)
+          echo "::add-mask::$token"
+          echo "ENCAIXE_TOKEN=$token" >> "$GITHUB_ENV"
+      - name: Baixar o pacote
+        if: needs.conferir.result == 'success' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/cache/restore@v6
+        with:
+          path: "*.vsix"
+          key: vsix-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Publicar no Marketplace pela Encaixe
+        if: needs.conferir.result == 'success' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          curl -fsS -H "Authorization: Bearer $ENCAIXE_TOKEN" "$ENCAIXE_URL/cli/encaixe.mjs" -o "$RUNNER_TEMP/encaixe.mjs"
+          node "$RUNNER_TEMP/encaixe.mjs" enviar ./*.vsix
+          mkdir "$RUNNER_TEMP/pacote" && mv ./*.vsix "$RUNNER_TEMP/pacote/"
+          node "$RUNNER_TEMP/encaixe.mjs" fonte .
+          node "$RUNNER_TEMP/encaixe.mjs" publicar "EstevamSouza.dataforge-language" --versao "$VERSAO"
+      - name: Criar a release
+        if: needs.conferir.result == 'success' && startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          awk -v v="$VERSAO" '/^## /{p=index($0,v)>0;next} p' CHANGELOG.md > "$RUNNER_TEMP/notas.md"
+          gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP"/pacote/*.vsix --title "$VERSAO" --notes-file "$RUNNER_TEMP/notas.md"
+      - name: Avisar o resultado
+        if: always() && env.ENCAIXE_TOKEN != ''
+        env:
+          CONFERIR: ${{ needs.conferir.result }}
+          ESTE: ${{ job.status }}
+        run: |
+          r=$ESTE; [ "$CONFERIR" = success ] || r=$CONFERIR
+          jq -n --arg e "$GITHUB_RUN_ID" --argjson t "$GITHUB_RUN_ATTEMPT" --arg r "$r" --arg v "$VERSAO" '{execucao:$e,tentativa:$t,resultado:$r,versao:$v}' |
+            curl -fsS -X POST -H "Authorization: Bearer $ENCAIXE_TOKEN" -H "content-type: application/json" -d @- "$ENCAIXE_URL/api/v1/ci/concluir"
