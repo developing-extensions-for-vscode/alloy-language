@@ -430,6 +430,7 @@ arquivos vazios esconde os que importam.
 |---|---|---|
 | `alloy.caminho` | `""` | onde está o executável, se não estiver no PATH |
 | `alloy.idioma` | `automatico` | idioma das mensagens (`pt` ou `en`), vale para o sublinhado E para o terminal |
+| `alloy.reconhecerMicrosoft` | `true` | Entrega os `.al` do Business Central à extensão da Microsoft |
 | `alloy.verificar` | `true` | sublinhar erros |
 | `alloy.seguranca.aoSalvar` | `true` | procurar segredo e risco a cada vez que o arquivo é salvo |
 | `alloy.servidor.ativo` | `true` | o servidor de linguagem |

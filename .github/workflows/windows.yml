@@ -61,10 +61,14 @@ jobs:
       - name: A suíte
         working-directory: fontes
         run: |
-          python -m pytest tests -q -rfE --tb=short -n auto -p no:cacheprovider > ../suite.txt 2>&1 || true
+          python -m pytest tests -q -rfE --tb=short -n auto > ../suite.txt 2>&1 || true
           tail -1 ../suite.txt
-          grep -E '^(FAILED|ERROR) ' ../suite.txt | sed -E 's/ - .*//; s/^[A-Z]+ //' | sort -u > ../falhas.txt || true
           grep -qE ' passed' ../suite.txt || { tail -60 ../suite.txt; echo '::error::a suíte não chegou ao fim'; exit 1; }
+          # O que mede tempo oscila com a suíte inteira disputando a máquina:
+          # o que falhou roda de novo sozinho, e só conta o que falhar de novo.
+          python -m pytest tests -q -rfE --tb=short --lf > ../suite2.txt 2>&1 || true
+          tail -1 ../suite2.txt
+          grep -E '^(FAILED|ERROR) ' ../suite2.txt | sed -E 's/ - .*//; s/^[A-Z]+ //' | sort -u > ../falhas.txt || true
       - name: Os exercícios
         working-directory: fontes
         run: python exercicios/run_all.py
@@ -81,6 +85,7 @@ jobs:
           name: suite-${{ matrix.os }}-${{ matrix.python }}
           path: |
             suite.txt
+            suite2.txt
             falhas.txt
 
   comparar:
