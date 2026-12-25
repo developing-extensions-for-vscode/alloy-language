@@ -7,7 +7,7 @@
 <p align="center">Suporte completo à linguagem Alloy (<code>.al</code>): realce, servidor de linguagem, custo de cada ação e depuração.</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=EstevamSouza.alloy-language"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Marketplace-1.2.0-0078D4"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=EstevamSouza.alloy-language"><img alt="Visual Studio Marketplace" src="https://img.shields.io/badge/Marketplace-1.3.0-0078D4"></a>
   <a href="https://github.com/estevam5s/alloy-language/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/estevam5s/alloy-language/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="VS Code" src="https://img.shields.io/badge/VS%20Code-1.75.0%2B-2C2C32">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-2C2C32">
@@ -33,7 +33,7 @@
 - [Atalhos](#atalhos)
 - [177 snippets](#177-snippets)
 - [Tarefas e alloy.toml](#tarefas-e-forgetoml)
-- [Dois temas de cor](#dois-temas-de-cor)
+- [Três temas de cor](#três-temas-de-cor)
 - [A barra de status](#a-barra-de-status)
 - [Os testes no painel do editor](#os-testes-no-painel-do-editor)
 - [Configuração](#configuração)
@@ -55,7 +55,7 @@
 | Atalhos de código | 177 |
 | Linguagens dos atalhos | Alloy |
 | Comandos | 83 |
-| Temas de cor | 2 (1 claro, 1 escuro) |
+| Temas de cor | 3 (1 claro, 2 escuros) |
 | Definições de ícone | 1 |
 | Extensões de arquivo reconhecidas | 1 |
 | Configurações | 18 |
@@ -350,12 +350,18 @@ junto de conferir, testar, formatar e varrer a segurança. No
 No próprio `alloy.toml` o editor completa as seções e as chaves, e depois
 de `// al: permitir` ele oferece o nome das regras.
 
-## Dois temas de cor
+## Três temas de cor
 
-`Alloy Escuro` e `Alloy Claro`, na lista de temas do VS Code, ou
-pela paleta, em *usar o tema de cores do Alloy*.
+`Alloy Escuro`, `Alloy Claro` e `Alloy Meia-noite`, na lista de temas do
+VS Code ou pela paleta, em *usar o tema de cores do Alloy*. O azul é a cor
+principal, e cada família de palavra reservada tem a cor dela.
 
-Eles são **gerados da gramática**, e o gerador recusa rodar se um dos 43
+![Os três temas: Escuro, Claro e Meia-noite](https://raw.githubusercontent.com/estevam5s/alloy-language/main/docs/temas.png)
+
+Eles pintam a janela inteira (abas, busca, terminal, Git, depurador e
+testes) e também servem para as outras linguagens.
+
+Eles são **gerados da gramática**, e o gerador recusa rodar se um dos 49
 escopos ficar sem cor. Um tema escrito à mão pinta o que o autor lembrou,
 e o que ele esquece herda a cor do tema anterior: o sintoma é `record` e
 `enum` saindo cinza no meio de código colorido, o mesmo defeito que a
@@ -508,7 +514,7 @@ alloy-language/
 ├── snippets/              atalhos em JSON (1 arquivo)
 ├── src/                   código da extensão (22 arquivos)
 ├── syntaxes/              realce de sintaxe (1 arquivo)
-├── themes/                temas de cor (2 arquivos)
+├── themes/                temas de cor (3 arquivos)
 ├── CHANGELOG.md           o que mudou em cada versão
 ├── LICENSE                licença MIT
 └── package.json           manifesto: nome, versão e o que a extensão oferece

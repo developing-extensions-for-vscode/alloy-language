@@ -1,5 +1,21 @@
 # Mudanças
 
+## 1.3.0 (25/12/2026)
+
+### Novo
+
+- **Terceiro tema, `Alloy Meia-noite`**, em fundo azul-marinho. Os três temas (Escuro, Claro e Meia-noite) agora pintam a janela inteira: abas, listas, busca, terminal, Git, depurador, testes, sugestões e notificações.
+- Os temas também servem para as outras linguagens: Python, JavaScript, JSON, HTML, CSS e Markdown deixam de sair em uma cor só.
+- Cada família de palavra tem a cor dela: controle e declaração em azul, erro, importação, tarefa assíncrona, dados, contrato, tipo, Kiln e teste. Todas com contraste de pelo menos 4,5:1, conferido por teste.
+- As palavras de teste do Crucible (`trial`, `expect`, `fixture`, `setup`...) ganharam cor.
+
+### Corrigido
+
+- O nome de uma ação, de um `blueprint`, de um `record` ou de um `server` sai com cor própria na declaração. Antes, a ação parecia uma chamada e o resto ficava sem cor.
+- `x.get()`, `self.type` e `v.match()` não são mais pintados como palavra reservada: depois do ponto é sempre membro.
+- `route GET` e `mark @cache` voltaram a destacar o verbo e o decorador.
+- Palavras que só valem em um lugar (`final`, `type`, `route`, `meta`...) não ganham mais cor de reservada quando são nome de variável ou chave.
+
 ## 1.2.2 (24/12/2026)
 
 - **Convive com a AL da Microsoft.** O Business Central também usa `.al`. Com as duas extensões instaladas, cada arquivo abre na linguagem em que foi escrito, pelo conteúdo e pelo projeto (`alloy.toml` ou `app.json`). Desligue em `alloy.reconhecerMicrosoft`.

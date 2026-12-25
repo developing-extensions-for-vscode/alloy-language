@@ -2,7 +2,7 @@
   "name": "alloy-language",
   "displayName": "Alloy Language",
   "description": "Suporte completo à linguagem Alloy (.al): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
-  "version": "1.2.2",
+  "version": "1.3.0",
   "publisher": "EstevamSouza",
   "license": "MIT",
   "engines": {
@@ -982,6 +982,11 @@
         "label": "Alloy Claro",
         "uiTheme": "vs",
         "path": "./themes/alloy-claro.json"
+      },
+      {
+        "label": "Alloy Meia-noite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/alloy-meia-noite.json"
       }
     ],
     "walkthroughs": [

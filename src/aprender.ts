@@ -157,16 +157,17 @@ export async function palavrasReservadas(): Promise<void> {
   });
 }
 
-/** Aplica um dos dois temas de cor do Alloy. */
+/** Aplica um dos três temas de cor do Alloy. */
 export async function temaDeCores(): Promise<void> {
   const escolha = await vscode.window.showQuickPick(
     [
       { label: '$(color-mode) Alloy Escuro', tema: 'Alloy Escuro' },
       { label: '$(color-mode) Alloy Claro', tema: 'Alloy Claro' },
+      { label: '$(color-mode) Alloy Meia-noite', tema: 'Alloy Meia-noite' },
     ],
     {
       title: 'Tema de cores do Alloy',
-      placeHolder: 'as 43 marcas da gramática têm cor própria nos dois',
+      placeHolder: 'cada família de palavra tem a cor dela nos três',
     },
   );
   if (!escolha) return;

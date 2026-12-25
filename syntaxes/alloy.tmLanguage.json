@@ -19,10 +19,10 @@
       "include": "#numeros"
     },
     {
-      "include": "#palavras"
+      "include": "#modulos"
     },
     {
-      "include": "#tipos"
+      "include": "#membros"
     },
     {
       "include": "#decoradores"
@@ -34,19 +34,19 @@
       "include": "#declaracoes"
     },
     {
-      "include": "#globais"
+      "include": "#palavras"
     },
     {
-      "include": "#modulos"
+      "include": "#tipos"
+    },
+    {
+      "include": "#globais"
     },
     {
       "include": "#chamadas"
     },
     {
       "include": "#operadores"
-    },
-    {
-      "include": "#propriedades"
     }
   ],
   "repository": {
@@ -176,7 +176,15 @@
         },
         {
           "name": "storage.modifier.alloy",
-          "match": "\\b(protected|abstract|operator|extends|private|shadow|static|steady|final|slots|with|get|set)\\b"
+          "match": "\\b(extends|shadow|static|steady|with)\\b"
+        },
+        {
+          "name": "storage.modifier.alloy",
+          "match": "\\b(protected|abstract|operator|private|final)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
+        },
+        {
+          "name": "storage.modifier.alloy",
+          "match": "\\b(slots|get|set)\\b(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
         },
         {
           "name": "keyword.other.oop.alloy",
@@ -184,15 +192,15 @@
         },
         {
           "name": "storage.modifier.oop.alloy",
-          "match": "\\b(exclusive|internal|overload|override|readonly|sealed|lazy|meta)\\b"
+          "match": "\\b(exclusive|internal|overload|override|readonly|sealed|lazy|meta)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
         },
         {
           "name": "keyword.other.contract.alloy",
-          "match": "\\b(invariant|contract|promises|augment|expects)\\b"
+          "match": "\\b(invariant|contract|promises|augment|expects)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
         },
         {
           "name": "keyword.other.tipo.alloy",
-          "match": "\\b(comptime|opaque|where|type)\\b"
+          "match": "\\b(comptime|opaque|where|type)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
         },
         {
           "name": "keyword.other.async.alloy",
@@ -208,7 +216,19 @@
         },
         {
           "name": "keyword.other.kiln.alloy",
-          "match": "\\b(middleware|redirect|respond|assets|ignite|render|server|after|mount|route|views)\\b"
+          "match": "\\b(middleware|redirect|respond|ignite|render|server|after|mount|route)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
+        },
+        {
+          "name": "keyword.other.kiln.alloy",
+          "match": "\\b(assets|views)\\b(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
+        },
+        {
+          "name": "keyword.other.crucible.alloy",
+          "match": "\\b(crucible|fixture|pending|provide|expect|repeat|tagged|within|bench|trial|only)\\b(?!\\s*:|\\[)(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
+        },
+        {
+          "name": "keyword.other.crucible.alloy",
+          "match": "\\b(teardown|setup)\\b(?!\\(|\\s*(?::=|=(?!=)|[-+*/%]=|[.,)\\]}+*%<>?]|$)|\\s+(?:is|isnt|bigger|smaller|bigger_eq|smaller_eq|and|or|in|given|otherwise)\\b)"
         },
         {
           "name": "keyword.operator.word.alloy",
@@ -225,8 +245,15 @@
       "match": "\\b(Boolean|Cluster|Integer|Action|Record|Server|Stream|String|Float|Frame|Vault|Void|Any)\\b"
     },
     "decoradores": {
-      "name": "entity.name.function.decorator.alloy",
-      "match": "\\bmark\\s+@[A-Za-z_]\\w*"
+      "match": "\\b(mark)\\s+(@[A-Za-z_][\\w.]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.meta.alloy"
+        },
+        "2": {
+          "name": "entity.name.function.decorator.alloy"
+        }
+      }
     },
     "rotas": {
       "match": "\\b(route)\\s+(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS|ANY)\\b",
@@ -242,7 +269,7 @@
     "declaracoes": {
       "patterns": [
         {
-          "match": "\\b(action|stream\\s+action)\\s+([A-Za-z_]\\w*)",
+          "match": "\\b(action)\\s+([^\\W\\d]\\w*)",
           "captures": {
             "1": {
               "name": "storage.type.alloy"
@@ -253,7 +280,7 @@
           }
         },
         {
-          "match": "\\b(blueprint|record|enum|trait)\\s+([A-Za-z_]\\w*)",
+          "match": "\\b(blueprint|record|enum|trait)\\s+([^\\W\\d]\\w*)",
           "captures": {
             "1": {
               "name": "storage.type.alloy"
@@ -264,7 +291,62 @@
           }
         },
         {
-          "match": "\\b(server)\\s+([A-Za-z_]\\w*)",
+          "match": "\\b(contract|augment)\\s+([^\\W\\d]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.contract.alloy"
+            },
+            "2": {
+              "name": "entity.name.type.alloy"
+            }
+          }
+        },
+        {
+          "match": "\\b(type)\\s+([^\\W\\d]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.tipo.alloy"
+            },
+            "2": {
+              "name": "entity.name.type.alloy"
+            }
+          }
+        },
+        {
+          "match": "\\b(extends)\\s+([^\\W\\d]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.alloy"
+            },
+            "2": {
+              "name": "entity.name.type.alloy"
+            }
+          }
+        },
+        {
+          "match": "\\b(spawn)\\s+([^\\W\\d]\\w*)",
+          "captures": {
+            "1": {
+              "name": "keyword.other.oop.alloy"
+            },
+            "2": {
+              "name": "entity.name.type.alloy"
+            }
+          }
+        },
+        {
+          "match": "\\b(steady)\\s+([^\\W\\d]\\w*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.alloy"
+            },
+            "2": {
+              "name": "variable.other.constant.alloy"
+            }
+          }
+        },
+        {
+          "match": "\\b(server)\\s+([^\\W\\d]\\w*)",
           "captures": {
             "1": {
               "name": "keyword.other.kiln.alloy"
@@ -281,8 +363,28 @@
       "match": "\\b(base64_decode|base64_encode|last_index_of|regex_extract|regex_findall|combinations|permutations|regex_search|removeprefix|removesuffix|assert_type|default_val|frequencies|get_methods|hash_sha256|invert_dict|is_callable|merge_dicts|regex_count|regex_match|regex_split|reverse_str|__expect__|accumulate|capitalize|class_name|complement|constantly|expandtabs|find_first|get_fields|get_parent|has_method|instanceof|interleave|is_boolean|is_integer|percentile|regex_test|repeat_val|rpartition|splitlines|startswith|count_str|deep_copy|enumerate|factorial|find_last|from_json|has_field|is_finite|is_number|is_string|isnumeric|pad_start|partition|regex_sub|substring|timestamp|coalesce|contains|endswith|flat_map|hash_md5|identity|includes|index_of|is_empty|is_float|linhagem|reversed|swapcase|template|validate|variance|zip_with|MAX_INT|MIN_INT|NEWLINE|char_at|cluster|compose|default|degrees|env_var|flatten|get_mro|is_dict|is_list|is_void|isalnum|isalpha|isascii|isdigit|islower|isspace|istitle|isupper|memoize|none_of|pad_end|partial|pipe_fn|product|radians|randint|replace|shuffle|to_json|append|center|choice|concat|decode|encode|exists|filter|format|freeze|insert|is_inf|is_nan|lstrip|median|random|reduce|remove|repeat|rotate|rstrip|sample|sorted|unique|values|EMPTY|atan2|chain|chunk|clamp|count|curry|every|first|float|floor|hypot|index|input|items|lines|ljust|log10|lower|range|rfind|rjust|round|sleep|slice|split|stdev|strip|title|unzip|upper|vault|words|zfill|acos|asin|atan|bool|cast|cbrt|ceil|char|comb|drop|e_um|find|hash|join|keys|last|lerp|log2|mean|mode|omit|once|perm|pick|repr|scan|sign|some|sqrt|take|thaw|time|trim|type|uuid|INF|NAN|TAB|TAU|abs|cos|exp|gcd|int|lcm|len|log|map|max|min|ord|pop|pow|set|sin|str|sum|tan|tap|zip|PI|id|E)\\b(?=\\s*\\()"
     },
     "modulos": {
-      "name": "support.class.module.alloy",
-      "match": "\\b(Arcane|Vulnerabilidades|Vulnerabilities|Serialization|Certificados|Certificates|Transacional|Collections|Deprecation|Ecossistema|Integridade|Privacidade|Algorithms|Algoritmos|Assinatura|Cabecalhos|Capacidade|Compilador|Concurrent|Functional|Principios|Analytics|Detection|Estrutura|Gramatica|Integrity|Qualidade|Resultado|Seguranca|Signature|Consulta|Corrente|Crucible|Database|Deteccao|Endereco|Evolucao|Observar|Paralelo|Passkeys|Percurso|Pipeline|Politica|Reactive|Security|Telegram|WebAuthn|Archive|Arduino|Bigorna|Binario|Decimal|Desktop|Dominio|Eventos|Grammar|Headers|Injecao|Interop|Logging|Memoria|Network|Objetos|Observe|Padroes|Parquet|Privacy|Process|Quality|Reativo|Reflexo|Vitrine|Bridge|Chaves|Cortex|Crypto|Domain|GitHub|Inicio|Janela|Nativo|OpenID|Painel|Perfil|Policy|Quadro|Reator|Result|Server|Sinais|Stream|Struct|Async|Banco|Bench|Brasa|Bytes|Color|Email|Exato|Excel|Fluxo|Forge|Lavra|Macro|Malha|Ponte|Posse|Regex|Serde|Tipos|Zynio|Alvo|Data|Html|Http|Iter|Keys|Kiln|Laco|Lago|Lake|Math|Mesh|Meta|OIDC|Rede|Test|Text|Time|Xlsx|API|Abi|Bot|Cli|Cor|DDD|Dsl|Est|IoT|Log|Net|Stm|Url|Web|Zip|DB|DI|IO|JS|OS|C)\\b(?=\\s*\\.)"
+      "patterns": [
+        {
+          "name": "support.class.module.alloy",
+          "match": "(?<=\\bArcane\\.)(Vulnerabilidades|Vulnerabilities|Serialization|Certificados|Certificates|Transacional|Collections|Deprecation|Ecossistema|Integridade|Privacidade|Algorithms|Algoritmos|Assinatura|Cabecalhos|Capacidade|Compilador|Concurrent|Functional|Principios|Analytics|Detection|Estrutura|Gramatica|Integrity|Qualidade|Resultado|Seguranca|Signature|Consulta|Corrente|Crucible|Database|Deteccao|Endereco|Evolucao|Observar|Paralelo|Passkeys|Percurso|Pipeline|Politica|Reactive|Security|Telegram|WebAuthn|Archive|Arduino|Bigorna|Binario|Decimal|Desktop|Dominio|Eventos|Grammar|Headers|Injecao|Interop|Logging|Memoria|Network|Objetos|Observe|Padroes|Parquet|Privacy|Process|Quality|Reativo|Reflexo|Vitrine|Bridge|Chaves|Cortex|Crypto|Domain|GitHub|Inicio|Janela|Nativo|OpenID|Painel|Perfil|Policy|Quadro|Reator|Result|Server|Sinais|Stream|Struct|Async|Banco|Bench|Brasa|Bytes|Color|Email|Exato|Excel|Fluxo|Forge|Lavra|Macro|Malha|Ponte|Posse|Regex|Serde|Tipos|Zynio|Alvo|Data|Html|Http|Iter|Keys|Kiln|Laco|Lago|Lake|Math|Mesh|Meta|OIDC|Rede|Test|Text|Time|Xlsx|API|Abi|Bot|Cli|Cor|DDD|Dsl|Est|IoT|Log|Net|Stm|Url|Web|Zip|DB|DI|IO|JS|OS|C)\\b"
+        },
+        {
+          "name": "support.class.module.alloy",
+          "match": "(?<!\\.)\\b(Arcane|Vulnerabilidades|Vulnerabilities|Serialization|Certificados|Certificates|Transacional|Collections|Deprecation|Ecossistema|Integridade|Privacidade|Algorithms|Algoritmos|Assinatura|Cabecalhos|Capacidade|Compilador|Concurrent|Functional|Principios|Analytics|Detection|Estrutura|Gramatica|Integrity|Qualidade|Resultado|Seguranca|Signature|Consulta|Corrente|Crucible|Database|Deteccao|Endereco|Evolucao|Observar|Paralelo|Passkeys|Percurso|Pipeline|Politica|Reactive|Security|Telegram|WebAuthn|Archive|Arduino|Bigorna|Binario|Decimal|Desktop|Dominio|Eventos|Grammar|Headers|Injecao|Interop|Logging|Memoria|Network|Objetos|Observe|Padroes|Parquet|Privacy|Process|Quality|Reativo|Reflexo|Vitrine|Bridge|Chaves|Cortex|Crypto|Domain|GitHub|Inicio|Janela|Nativo|OpenID|Painel|Perfil|Policy|Quadro|Reator|Result|Server|Sinais|Stream|Struct|Async|Banco|Bench|Brasa|Bytes|Color|Email|Exato|Excel|Fluxo|Forge|Lavra|Macro|Malha|Ponte|Posse|Regex|Serde|Tipos|Zynio|Alvo|Data|Html|Http|Iter|Keys|Kiln|Laco|Lago|Lake|Math|Mesh|Meta|OIDC|Rede|Test|Text|Time|Xlsx|API|Abi|Bot|Cli|Cor|DDD|Dsl|Est|IoT|Log|Net|Stm|Url|Web|Zip|DB|DI|IO|JS|OS|C)\\b(?=\\s*\\.)"
+        }
+      ]
+    },
+    "membros": {
+      "patterns": [
+        {
+          "name": "entity.name.function.call.alloy",
+          "match": "(?<=\\.)(?<!\\.\\.)([^\\W\\d]\\w*)(?=\\s*\\()"
+        },
+        {
+          "name": "variable.other.property.alloy",
+          "match": "(?<=\\.)(?<!\\.\\.)([^\\W\\d]\\w*)"
+        }
+      ]
     },
     "chamadas": {
       "name": "entity.name.function.call.alloy",
@@ -319,10 +421,6 @@
           "match": "==|!=|<=|>=|<|>"
         }
       ]
-    },
-    "propriedades": {
-      "name": "variable.other.property.alloy",
-      "match": "(?<=\\.)\\s*([A-Za-z_]\\w*)"
     }
   }
 }
