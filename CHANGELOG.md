@@ -1,5 +1,11 @@
 # Mudanças
 
+## 1.2.2 (24/12/2026)
+
+- **Convive com a AL da Microsoft.** O Business Central também usa `.al`. Com as duas extensões instaladas, cada arquivo abre na linguagem em que foi escrito, pelo conteúdo e pelo projeto (`alloy.toml` ou `app.json`). Desligue em `alloy.reconhecerMicrosoft`.
+- Quem definiu `files.associations` para `*.al`, ou trocou a linguagem no canto da janela, manda.
+- Num projeto do Business Central, o servidor do Alloy não sobe nem avisa nada.
+
 ## 1.2.1 (24/12/2026)
 
 Primeira versão publicada com o nome novo, em dia com o **Alloy 1.2.1**.

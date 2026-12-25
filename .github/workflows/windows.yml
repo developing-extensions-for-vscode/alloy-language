@@ -1,0 +1,153 @@
+# A linguagem no Windows: a suíte, os exercícios, o executável e o instalador.
+#
+# O pacote vem do PyPI (ou do kit de uma versão candidata, antes de publicar).
+# Uma parte dos testes confere arquivos que só existem no repositório da
+# linguagem e não vão no pacote. Por isso o Linux roda o mesmo pacote, e o que
+# reprova aqui é o que falha SÓ no Windows.
+name: Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: Versão da linguagem
+        required: true
+      candidata:
+        description: Usar o kit da versão candidata, e não o PyPI
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 9 * * 1'
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: '1'
+  NO_COLOR: '1'
+  GH_TOKEN: ${{ github.token }}
+  VERSAO: ${{ inputs.versao }}
+  CANDIDATA: ${{ inputs.candidata }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  testes:
+    name: testes · ${{ matrix.os }} · py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: '3.13' }
+          - { os: windows-latest, python: '3.10' }
+          - { os: windows-latest, python: '3.13' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Baixar as fontes
+        run: bash scripts/fontes-da-linguagem.sh fontes
+      - name: Instalar
+        working-directory: fontes
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q -e ".[dev]" pytest-xdist
+          python -m alloy --version
+      - name: A suíte
+        working-directory: fontes
+        run: |
+          python -m pytest tests -q -rfE --tb=short -n auto -p no:cacheprovider > ../suite.txt 2>&1 || true
+          tail -1 ../suite.txt
+          grep -E '^(FAILED|ERROR) ' ../suite.txt | sed -E 's/ - .*//; s/^[A-Z]+ //' | sort -u > ../falhas.txt || true
+          grep -qE ' passed' ../suite.txt || { tail -60 ../suite.txt; echo '::error::a suíte não chegou ao fim'; exit 1; }
+      - name: Os exercícios
+        working-directory: fontes
+        run: python exercicios/run_all.py
+      # O defeito da 1.2.0: terminava certo e caía ao encerrar (0xC0000005).
+      - name: Encerrar sem cair
+        working-directory: fontes
+        run: |
+          for i in $(seq 1 12); do
+            python -m alloy check exercicios/ > ../check.txt 2>&1 || { c=$?; tail -20 ../check.txt; echo "::error::volta $i saiu com $c"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: suite-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            suite.txt
+            falhas.txt
+
+  comparar:
+    name: o que falha só no Windows
+    needs: testes
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+      - run: |
+          pior=0
+          for p in 3.10 3.13; do
+            [ -f suite-windows-latest-$p/falhas.txt ] || { echo "::error::sem resultado do Windows $p"; pior=1; continue; }
+            tail -1 suite-windows-latest-$p/suite.txt
+            comm -13 suite-ubuntu-latest-3.13/falhas.txt suite-windows-latest-$p/falhas.txt > so.txt
+            if [ -s so.txt ]; then
+              pior=1; echo "::error::Python $p: $(wc -l < so.txt) teste(s) falham só no Windows"; cat so.txt
+            fi
+          done
+          tail -1 suite-ubuntu-latest-3.13/suite.txt
+          exit $pior
+
+  instalador:
+    name: executável e instalador
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+      - run: bash scripts/fontes-da-linguagem.sh fontes
+      - name: Construir e provar
+        working-directory: fontes
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q -e . pyinstaller
+          python scripts/gerar_binario.py --verificar
+      - name: Os exercícios pelo executável
+        working-directory: fontes
+        run: bash scripts/exercicios_pelo_binario.sh
+      - name: O instalador
+        working-directory: fontes
+        shell: cmd
+        run: |
+          where iscc || choco install innosetup -y --no-progress
+          set "PATH=%PATH%;C:\Program Files (x86)\Inno Setup 6"
+          iscc /Q packaging\windows\alloy.iss
+      - name: Instalar, rodar e desinstalar
+        working-directory: fontes
+        shell: pwsh
+        run: |
+          $exe = (Get-ChildItem dist/pacotes/*.exe)[0].FullName
+          $pasta = "$env:RUNNER_TEMP\alloy-instalado"
+          $p = Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$pasta" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "o instalador saiu com $($p.ExitCode)" }
+          Set-Content prova.al 'out "olá, " + str(6 * 7)' -Encoding utf8
+          $saida = & "$pasta\alloy.exe" run prova.al
+          Write-Host $saida
+          if ("$saida" -notmatch '42') { throw 'o programa instalado não rodou' }
+          & "$pasta\alloy.exe" --version
+          Start-Process "$pasta\unins000.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES' -Wait
+          if (Test-Path "$pasta\alloy.exe") { throw 'a desinstalação deixou o programa' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: alloy-windows-x64
+          path: |
+            fontes/dist/bin/*.zip
+            fontes/dist/pacotes/*.exe
+          if-no-files-found: error

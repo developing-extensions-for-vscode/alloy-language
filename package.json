@@ -2,7 +2,7 @@
   "name": "alloy-language",
   "displayName": "Alloy Language",
   "description": "Suporte completo à linguagem Alloy (.al): cores, autocompletar, 177 snippets, erros e riscos sublinhados, depurador, testes, tarefas, Big-O acima de cada ação e 83 comandos.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "publisher": "EstevamSouza",
   "license": "MIT",
   "engines": {
@@ -737,6 +737,11 @@
           "default": "",
           "markdownDescription": "Caminho do executável `alloy`. Vazio procura no PATH e em `~/.alloy/bin`."
         },
+        "alloy.reconhecerMicrosoft": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Reconhece os `.al` da linguagem AL da Microsoft (Business Central) pelo conteúdo e os entrega à extensão dela. Quem já definiu `files.associations` para `*.al` não é afetado."
+        },
         "alloy.verificar": {
           "type": "boolean",
           "default": true,
@@ -1032,6 +1037,7 @@
   "main": "./out/extension.js",
   "activationEvents": [
     "onLanguage:alloy",
+    "onLanguage:al",
     "workspaceContains:**/alloy.toml",
     "workspaceContains:**/*.al"
   ],

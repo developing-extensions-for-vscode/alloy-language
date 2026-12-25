@@ -42,12 +42,16 @@ import * as av from './avancado';
 import * as completar from './completar';
 import * as seg from './seguranca';
 import * as tarefas from './tarefas';
+import * as vizinha from './vizinha';
 
 let barra: Barra;
 
 export function activate(contexto: vscode.ExtensionContext) {
   const saida = vscode.window.createOutputChannel('Alloy');
   contexto.subscriptions.push(saida);
+
+  // Antes de tudo: um `.al` da Microsoft não pode chegar ao analisador.
+  vizinha.registrar(contexto, saida);
 
   // A depuração no painel do editor. O adaptador é `alloy dap`:
   // aqui não há lógica de depuração nenhuma.
@@ -61,7 +65,11 @@ export function activate(contexto: vscode.ExtensionContext) {
   // tecla, e o Verificador só ao salvar. Com os dois ligados, o mesmo
   // erro apareceria duas vezes no painel de problemas — e um deles
   // ficaria desatualizado, que é pior que não estar lá.
-  iniciarServidor(contexto, saida).then((subiu) => {
+  // Num projeto do Business Central não há o que analisar, e avisar que
+  // falta o executável do Alloy seria ruído para quem não o usa ali.
+  const subir = vizinha.soDaMicrosoft()
+    ? Promise.resolve(false) : iniciarServidor(contexto, saida);
+  subir.then((subiu) => {
     if (subiu) {
       verificador.desligar();
     } else {

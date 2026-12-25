@@ -6,7 +6,7 @@
 .markdownlint.json
 .prettierignore
 .env*
-scripts/verificar.mjs
+scripts/**
 docs/**
 **/*.map
 **/*.vsix

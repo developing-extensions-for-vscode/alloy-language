@@ -451,10 +451,11 @@ Uma barra cheia é uma barra que ninguém lê, desligue o que não usar.
 
 ## Se algo não funcionar
 
-**O arquivo `.al` abre como "AL Language".** A Microsoft usa a mesma
-extensão na linguagem do Business Central (`ms-dynamics-smb.al`). Esta
-extensão já pede os `.al` para o Alloy; se as duas estiverem instaladas e
-a outra vencer, escreva no `settings.json` do projeto:
+**O arquivo `.al` é da Microsoft ou do Alloy?** A AL, do Business Central
+(`ms-dynamics-smb.al`), usa a mesma extensão. Com as duas instaladas, cada
+arquivo abre na linguagem em que foi escrito: decide o conteúdo e, num
+arquivo vazio, o projeto (`alloy.toml` ou `app.json`). Para fixar uma
+resposta só, escreva no `settings.json`:
 
 ```json
 { "files.associations": { "*.al": "alloy" } }
